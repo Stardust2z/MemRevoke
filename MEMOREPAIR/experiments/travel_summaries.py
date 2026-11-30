@@ -15,6 +15,7 @@ import unicodedata
 import requests
 
 from artifact_bench import travel
+from experiments.chat_models import add_chat_arguments, chat_settings, default_server
 from experiments.travel_corrections import CASES, DATA, ROOT, SPLITS, build_system, load_fixture, venue, verify_annotations
 from operators import regenerate
 
@@ -72,7 +73,7 @@ def classify(answer, expected, old=None):
 
 @contextmanager
 def local_server(binary, weights, out, *, model=MODEL, context_size=8192,
-                 extra=(), log_name="server.log"):
+                 extra=(), log_name="server.log", startup_timeout=120):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -83,7 +84,7 @@ def local_server(binary, weights, out, *, model=MODEL, context_size=8192,
         proc = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         try:
-            deadline = time.monotonic() + 120
+            deadline = time.monotonic() + startup_timeout
             while time.monotonic() < deadline:
                 if proc.poll() is not None:
                     raise RuntimeError(f"llama-server exited with {proc.returncode}; see {log_name}")
@@ -252,15 +253,16 @@ def summarize(events, calls):
                 arms=stats, cost_by_stage=dict(costs))
 
 
-def run(out, binary, weights, profile="plain", cases_path=CASES):
+def run(out, binary, weights, profile="plain", cases_path=CASES, *, model=MODEL, extra=(), model_info=None):
     out.mkdir(parents=True, exist_ok=False)
     fixture, source = cases_path.read_bytes(), DATA.read_bytes()
     cases = load_fixture(cases_path, source)["events"]
     rows = {r["id"]: (i,r) for i, line in enumerate(source.splitlines(),1) if (r:=json.loads(line))}
     events = []
-    with local_server(binary.resolve(), weights.resolve(), out) as url:
+    with local_server(binary, weights.resolve(), out, model=model, extra=extra,
+                      startup_timeout=600 if model_info else 120) as url:
         with (out/"calls.jsonl").open("x", encoding="utf-8") as log:
-            ask = LocalCalls(url, log)
+            ask = LocalCalls(url, log, model=model)
             for case in cases:
                 i, row = rows[case["task_id"]]
                 verify_annotations(case, row)
@@ -270,7 +272,7 @@ def run(out, binary, weights, profile="plain", cases_path=CASES):
                     raise RuntimeError("Transport/completion failure; inspect calls.jsonl")
                 events.append(result)
                 print(f"Task {case['task_id']} complete ({len(ask.records)} calls)", flush=True)
-    report = dict(protocol="travel-summary-regen/1", model=MODEL, summary_prompt_profile=profile,
+    report = dict(protocol="travel-summary-regen/1", model=model, chat_profile=model_info, summary_prompt_profile=profile,
                   model_file=weights.name, binary=str(binary), seed=20261128,temperature=0,
                   annotations_sha256=hashlib.sha256(fixture).hexdigest(),
                   source_sha256=hashlib.sha256(source).hexdigest(),
@@ -285,10 +287,11 @@ def main():
     cli.add_argument("--split", choices=SPLITS, default="dev")
     cli.add_argument("--out", required=True, type=Path)
     cli.add_argument("--profile", choices=tuple(PROFILES), default="plain")
-    cli.add_argument("--server", type=Path, default=ROOT.parent/"runtime/llama-b11778-cuda12/llama-server.exe")
-    cli.add_argument("--weights", type=Path, default=ROOT.parent/"models/Qwen2.5-7B-Instruct-GGUF/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf")
+    cli.add_argument("--server", type=Path, default=default_server())
+    add_chat_arguments(cli)
     args = cli.parse_args()
-    run(args.out, args.server, args.weights, args.profile, SPLITS[args.split])
+    model, weights, extra, info = chat_settings(cli, args, MODEL)
+    run(args.out, args.server, weights, args.profile, SPLITS[args.split], model=model, extra=extra, model_info=info)
 
 
 if __name__ == "__main__":

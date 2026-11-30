@@ -16,9 +16,8 @@ import os
 from pathlib import Path
 import tempfile
 
-import numpy as np
-
 from artifact_bench import travel
+from experiments.chat_models import BGE, BGE_SHA, add_chat_arguments, chat_settings, default_server
 from experiments.travel_corrections import DATA, ROOT, SPLITS, build_system, load_fixture, venue, verify_annotations
 from experiments.travel_summaries import (
     MODEL, QUOTED_PROMPT, SUMMARY, LocalCalls, classify, evidence_rows, local_server,
@@ -27,8 +26,6 @@ from experiments.travel_summaries import (
 from operators import regenerate
 
 
-BGE = "bge-small-en-v1.5-q8_0"
-BGE_SHA = "ec38e8da142596baa913124ae50550de284b6916bf59577ef2f0cb9660c2f514"
 READER = ("Answer the traveller's question using only the retrieved itinerary memories. "
           "Return just the full venue name and location as written. If the memories do not say, "
           "return UNKNOWN.")
@@ -83,6 +80,8 @@ def native_items(response):
 
 
 def rank(items, query, embedder, cache, k):
+    import numpy as np
+
     def unit(text):
         if text not in cache:
             vec = np.asarray(embedder.embed(text), dtype=float)
@@ -93,7 +92,20 @@ def rank(items, query, embedder, cache, k):
     return sorted(scored, key=lambda r: (-r["score"], r["id"]))[:k]
 
 
-def run_case(case, row, sdk, ask, k, out, sdk_stage):
+def reader_control(task, day, probes, ask):
+    """Ask the same questions against gold post-event bookings, outside both stores."""
+    evidence = [f'{p["person"]} has {p["activity"]} on day {day} at "{p["expected"]}".'
+                for p in probes]
+    results = []
+    for p in probes:
+        user = json.dumps({"memories": evidence, "question": p["question"]}, ensure_ascii=False)
+        answer = ask(task, "reader_control", p["role"], READER, user)
+        results.append(dict(role=p["role"], expected=p["expected"], answer=answer,
+                            grade=classify(answer, p["expected"])))
+    return results
+
+
+def run_case(case, row, sdk, ask, k, out, sdk_stage, *, check_reader=False):
     task, day = case["task_id"], case["day"]
     user = USER + str(task)
     slots, control = prepare(case, row)
@@ -180,6 +192,10 @@ def run_case(case, row, sdk, ask, k, out, sdk_stage):
                 dump(result_path, result)
         print(f"Task {task} {phase}: " + str({a: [p["grade"] for p in v["probes"]]
                                               for a,v in checkpoint.items()}), flush=True)
+    if check_reader:
+        probes = result["checkpoints"]["after"]["memorepair"]["probes"]
+        result["reader_control"] = reader_control(task, day, probes, ask)
+        dump(result_path, result)
     return result
 
 
@@ -190,11 +206,11 @@ def main():
     cli.add_argument("--tasks", type=int, nargs="+", help="Optional subset of IDs in the selected split")
     cli.add_argument("--out", type=Path, required=True, help="New directory for this run")
     cli.add_argument("--top-k", type=int, default=3)
-    cli.add_argument("--server", type=Path, default=ROOT.parent/"runtime/llama-b11778-cuda12/llama-server.exe")
-    cli.add_argument("--model", default=MODEL)
-    cli.add_argument("--weights", type=Path, default=ROOT.parent/"models/Qwen2.5-7B-Instruct-GGUF/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf")
+    cli.add_argument("--server", type=Path, default=default_server())
+    add_chat_arguments(cli)
     cli.add_argument("--chat-url", help="Existing local chat server root (without /v1), e.g. an SSH tunnel")
-    cli.add_argument("--embed-weights", type=Path, default=Path(tempfile.gettempdir())/(BGE+".gguf"))
+    cli.add_argument("--embed-weights", type=Path, help="Override path to pinned BGE embedding weights")
+    cli.add_argument("--reader-control", action="store_true", help="Also probe the reader with fresh gold evidence after correction")
     args = cli.parse_args()
     cases_path = SPLITS[args.split]
     source = DATA.read_bytes()
@@ -203,7 +219,10 @@ def main():
     tasks = args.tasks or (list(cases) if args.split == "validation" else [15])
     if args.top_k < 1 or len(set(tasks)) != len(tasks) or set(tasks) - cases.keys():
         cli.error("Specify unique frozen task IDs and positive top-k")
-    if sha256(args.embed_weights.read_bytes()).hexdigest() != BGE_SHA:
+    model, weights, extra, model_info = chat_settings(cli, args, MODEL)
+    default_embed_dir = args.models_dir if args.chat_profile else Path(tempfile.gettempdir())
+    embed_weights = args.embed_weights or default_embed_dir / (BGE + ".gguf")
+    if not embed_weights.is_file() or sha256(embed_weights.read_bytes()).hexdigest() != BGE_SHA:
         cli.error("Expected the pinned BGE GGUF weights")
     rows = {r["id"]: r for line in source.splitlines() if (r := json.loads(line))}
     out = args.out.resolve()
@@ -211,11 +230,12 @@ def main():
     logging.basicConfig(filename=out/"sdk.log", level=logging.WARNING)
     with ExitStack() as stack:
         chat = (args.chat_url.rstrip("/") if args.chat_url else stack.enter_context(
-            local_server(args.server, args.weights, out, model=args.model)))
+            local_server(args.server, weights, out, model=model, extra=extra,
+                         startup_timeout=600 if model_info else 120)))
         embed = stack.enter_context(local_server(
-            args.server, args.embed_weights, out, model=BGE, context_size=512,
+            args.server, embed_weights, out, model=BGE, context_size=512,
             extra=("--embedding", "-ngl", "0"), log_name="embed_server.log"))
-        sdk = make_mem0(chat, embed, args.model, out)
+        sdk = make_mem0(chat, embed, model, out)
         stage = {}
         generate = sdk.llm.generate_response
         log = stack.enter_context((out/"mem0_calls.jsonl").open("x", encoding="utf-8"))
@@ -225,17 +245,21 @@ def main():
             log.flush()
             return response
         sdk.llm.generate_response = logged_generate
-        ask = LocalCalls(chat, stack.enter_context((out/"reader_and_summary.jsonl").open("x", encoding="utf-8")), args.model)
+        ask = LocalCalls(chat, stack.enter_context((out/"reader_and_summary.jsonl").open("x", encoding="utf-8")), model)
         grades = {}
         for task in tasks:
-            result = run_case(cases[task], rows[task], sdk, ask, args.top_k, out, stage)
+            result = run_case(cases[task], rows[task], sdk, ask, args.top_k, out, stage,
+                              check_reader=args.reader_control)
+            for probe in result.get("reader_control", []):
+                group = f"after/reader_control/{probe['role']}"
+                grades.setdefault(group, Counter())[probe["grade"]] += 1
             for phase, arms in result["checkpoints"].items():
                 for arm, checkpoint in arms.items():
                     for probe in checkpoint["probes"]:
                         group = f"{phase}/{arm}/{probe['role']}"
                         grades.setdefault(group, Counter())[probe["grade"]] += 1
-        dump(out/"run.json", dict(tasks=tasks, split=args.split, grades=grades, top_k=args.top_k, chat_model=args.model,
-             chat_weights=None if args.chat_url else args.weights.name,
+        dump(out/"run.json", dict(tasks=tasks, split=args.split, grades=grades, top_k=args.top_k, chat_model=model,
+             reader_control=args.reader_control, chat_profile=model_info, chat_weights=None if args.chat_url else weights.name,
              embed_model=BGE, embed_sha256=BGE_SHA, packages={p:version(p) for p in
              ("mem0ai","qdrant-client","openai","posthog")}, source_sha256=sha256(source).hexdigest(),
              cases_sha256=sha256(cases_path.read_bytes()).hexdigest(), protocol="scoped-travel-mem0/1"))

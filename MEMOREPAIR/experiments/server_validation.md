@@ -63,3 +63,43 @@ common=(--server "$LLAMA_SERVER" --chat-url http://127.0.0.1:8000 --model YOUR_S
 每次使用新的输出目录。若只想运行部分任务，加 `--tasks 1 3 5`。完整的模型实验共 540 条探针回答，即 45 个事件 × 3 个问题（根、跟随者、无关对照）× 2 个阶段 × 2 个系统。模型另需生成摘要，并响应 Mem0 的事实抽取和更新请求。
 
 完成后查看 `runs/server-validation-45/run.json`，其中包含 45 个任务 ID、两个输入哈希、模型配置以及按系统、阶段和问题角色统计的回答分级。每题的 `task_<id>.json` 保存前后快照、检索命中、答案及修复记录；`mem0_calls.jsonl` 和 `reader_and_summary.jsonl` 保存模型请求和响应。根的回答、后继的回答和旧版本是否仍可见是三种不同的观察。现有验证器只检查摘要是否提及必要人名和地点，与旧实验保持一致。
+
+## 双 V100 上的两个模型
+
+服务器拉取此版本后，在 `MemRevoke/MEMOREPAIR` 下用 Bash 运行。两个实验顺序使用两张 GPU。先用 `nvidia-smi --query-gpu=index,name,memory.total,memory.free --format=csv` 确认调度给本次作业的两张卡有足够的空闲显存。若集群已设置 `CUDA_VISIBLE_DEVICES`，沿用分配结果。聊天上下文为 8192，GPU 按层分配，关闭 Flash Attention，BGE 在 CPU 上运行。Q4_K_M 权重约 19.85 GB（Qwen2.5-32B-Instruct）和 14.33 GB（Mistral-Small-3.2-24B-Instruct-2506）。还需要上下文缓存和计算显存。每次只运行一个聊天模型，建议为权重和下载缓存预留至少 45 GB 磁盘。
+
+V100 是 Volta（sm_70）。使用带 CUDA 后端并包含 sm_70 的 Linux `llama-server`。若自行编译，可使用 llama.cpp b11778、兼容驱动和 CUDA 12.x 工具链，CMake 选项为 `-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=70`。先运行 `llama-server --list-devices` 核对两张 CUDA 设备。服务器如果提示显存不足，可在对应命令追加 `--gpu-layers 32` 从该值开始测试部分 CPU 卸载，并固定最终使用的配置。
+
+安装与下载（下载程序按提交版本取指定分片、Mistral 文本聊天模板和 BGE；开始模型实验时逐文件校验 SHA-256）：
+
+```bash
+python -m pip install -r experiments/requirements-mem0.txt
+python -m pip install huggingface_hub
+python -m experiments.chat_models download
+```
+
+默认下载到仓库顶层的 `models/`。如需在共享磁盘存储，在下载和实验两条命令都加 `--models-dir /实际路径/models`。使用已安装的 `llama-server` 时可以从 PATH 查找，或在命令中显式传 `--server /实际路径/llama-server`。
+
+先跑两次开发集任务 15，确认 `run.json` 和各自的检索、回答记录齐全。随后在原始 45 个独立任务上分别运行两次。每次重跑指定新的输出目录。
+
+```bash
+for model in qwen32b mistral24b; do
+  python -m experiments.mem0_pilot --chat-profile "$model" --reader-control \
+    --split dev --tasks 15 --out "runs/${model}-smoke" || break
+done
+```
+
+```bash
+for model in qwen32b mistral24b; do
+  python -m experiments.mem0_pilot --chat-profile "$model" --reader-control \
+    --split validation --out "runs/${model}-validation45" || break
+done
+```
+
+每个模型处理两种记忆系统的相同任务，摘要、Mem0 抽取及更新、最终问答均调用该聊天模型。BGE、top-3、提示词、评分和数据划分沿用原设置。各自的 `run.json` 记录模型别名、量化仓库、revision、文件哈希、GPU 设置和逐角色评分，`server.log` 可核对实际 GPU 卸载。
+
+`--reader-control` 在每次纠正之后给同一个问答模型一份按冻结标签编写的正确行程（包含当日受影响和无关的预订），再问与真实检索组相同的问题。它独立记录在 `after/reader_control/...`，其材料和回答均不进入两个系统的存储。每个模型在 45 题上产生 540 个系统回答和 135 个正确证据对照回答。若对照也答错，阅读或答案格式就可能影响该题；若对照答对而系统答错，再查该题的存储快照和真实检索。对照答对仍不能单独确定错误原因。
+
+旧 7B 在同一 45 题和相同 `--reader-control` 配置下的运行结果，才适合用于按模型报告提升。7B 的单任务冒烟结果单独报告。Qwen 可用于同家族的规模比较，Mistral 用于跨家族复核。该比较可以估计模型敏感性。
+
+模型出处见 [Qwen 官方 GGUF](https://huggingface.co/Qwen/Qwen2.5-32B-Instruct-GGUF)、[Mistral 官方模型卡](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506) 与 [Mistral 的 GGUF 和配套模板](https://huggingface.co/bartowski/mistralai_Mistral-Small-3.2-24B-Instruct-2506-GGUF)。
