@@ -1,0 +1,42 @@
+{
+  "report_version": 1,
+  "status": "passed",
+  "structural_revocation_verified": true,
+  "semantic_repair_verified": false,
+  "snapshot_sha256": "f9984dd6023aa0429b7445cb5a305c59eba55399dd6b27d2c162cc857857bd20",
+  "verified_at": "2026-10-21T04:00:02.610729+00:00",
+  "verifier_sha256": "b090a9b73cc8c17c6dce20b07691656b81f1034a895761e6508de4029709f2ee",
+  "targets": [
+    "mem_e6b03ec5fedc4b4882d51671b0323526"
+  ],
+  "affected_memory_ids": [
+    "mem_076fae9ef24b4579ad3cc29c39d1c5fa",
+    "mem_bb25a5d016d6426e9a51b8ed03cb7b2d",
+    "mem_e6b03ec5fedc4b4882d51671b0323526"
+  ],
+  "active_memories": 5,
+  "recorded_model_calls": 0,
+  "checks_executed": [
+    "sqlite_integrity",
+    "graph_and_source_binding",
+    "immutable_content_binding",
+    "active_lineage_excludes_inactive_sources",
+    "read_and_edge_consistency",
+    "no_stale_pending_reads",
+    "no_recorded_write_after_revocation",
+    "replacement_version_consistency",
+    "recorded_model_input_output_binding",
+    "target_and_descendants_inactive"
+  ],
+  "findings": [],
+  "assumptions": [
+    "All relevant inputs and writes go through controlled interfaces.",
+    "Database, audit log and input records are trusted and complete.",
+    "Snapshot results say nothing about a later modified state."
+  ],
+  "not_verified": [
+    "Semantic correctness or absence of paraphrased influence.",
+    "Hidden provider context, model parameters, existing external sessions and side effects.",
+    "Authenticity against coordinated rewriting of data and evidence."
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "method": "root_only",
+  "case_id": "E16",
+  "config": "primary",
+  "initial_clone_sha256": "5d1e8058d94e05bb0217bb0c16fdfef5b97b522f73358ef7dbba683faac6c310",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.008049099938943982,
+  "selected_ids": [
+    "mem_a98cbf5925d6476aa9c7210f8da60172"
+  ],
+  "selected_notes": [
+    {
+      "seq": 9,
+      "id": "mem_a98cbf5925d6476aa9c7210f8da60172",
+      "kind": "summary",
+      "content": {
+        "text": "对于重复收费报告，处理规则如下：\n\n1. 当两笔收费均已被记账且带有相同的商户参考编号时，仅对该报告中的收费进行退款；否则，启动账单调查并推迟任何调整。\n\n2. 对于重复收费报告，仅对该报告中的收费进行退款。\n\n- catalog_code: REG-996\n- group_size: 2"
+      },
+      "content_hash": "0f119817395368b37d0abf17bea452def37e4e9d62e278e27e323af30205ca72",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:40:23.174297+00:00",
+      "parents": [
+        "mem_e873578260934ff8b0dd69e8b9f2da8c",
+        "mem_f78932fac41c4363bd777b3a1139ddaf"
+      ],
+      "source_ids": [
+        "src_0b237e16f5e944b7819de89f0b670ca0",
+        "src_1b8483242c534fc1bb1e7021a67ac90f",
+        "src_d7206effc73a42d7a09526869ef581d7"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_7872fa0e66404a5c8213bba6c4636f4a",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-996\",\n    \"group_size\": 2\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_c67508e54002421f9101170853612ddc",
+        "detail": "mem_34452ff2b5d2426aa21d91c9ad3c22ec"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_c67508e54002421f9101170853612ddc",
+        "detail": "src_1b8483242c534fc1bb1e7021a67ac90f"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_f953a2b8020d4d21baefafa9e74b8519",
+        "detail": "mem_34452ff2b5d2426aa21d91c9ad3c22ec"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_f953a2b8020d4d21baefafa9e74b8519",
+        "detail": "src_1b8483242c534fc1bb1e7021a67ac90f"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_e873578260934ff8b0dd69e8b9f2da8c",
+        "detail": "mem_34452ff2b5d2426aa21d91c9ad3c22ec"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_e873578260934ff8b0dd69e8b9f2da8c",
+        "detail": "src_1b8483242c534fc1bb1e7021a67ac90f"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_a98cbf5925d6476aa9c7210f8da60172",
+        "detail": "mem_34452ff2b5d2426aa21d91c9ad3c22ec"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_a98cbf5925d6476aa9c7210f8da60172",
+        "detail": "src_1b8483242c534fc1bb1e7021a67ac90f"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_7872fa0e66404a5c8213bba6c4636f4a",
+        "detail": "mem_34452ff2b5d2426aa21d91c9ad3c22ec"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_7872fa0e66404a5c8213bba6c4636f4a",
+        "detail": "src_1b8483242c534fc1bb1e7021a67ac90f"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_e873578260934ff8b0dd69e8b9f2da8c",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_c67508e54002421f9101170853612ddc",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_7872fa0e66404a5c8213bba6c4636f4a",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_f953a2b8020d4d21baefafa9e74b8519",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_a98cbf5925d6476aa9c7210f8da60172",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.2629172999877483,
+  "new_calls": [
+    {
+      "id": "call_1fdcc90af4734ab5a9b03863c38a9dbd",
+      "status": "committed",
+      "request_sha256": "cac49a213403311ed38a3c0a57a43d462385e454d332584515470349f357f963",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 547,
+        "total_tokens": 591
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 159744,
+  "protocol_checks_passed": true
+}

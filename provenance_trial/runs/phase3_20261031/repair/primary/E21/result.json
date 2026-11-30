@@ -1,0 +1,736 @@
+{
+  "case_id": "E21",
+  "family": "F0221_supplier_address_transformation_rele_c274b4",
+  "config": "primary",
+  "methods": {
+    "selective": {
+      "method": "selective",
+      "case_id": "E21",
+      "config": "primary",
+      "initial_clone_sha256": "4df573c9302dde42937bc88116505251f31148744e3c8cc652ee90be0a170c32",
+      "error": null,
+      "checks": {
+        "independent_branch_reused": true,
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 3,
+      "revocation": {
+        "roots": [
+          "mem_ef93f61350b94468ab99b9f3920feacf"
+        ],
+        "changes": [
+          {
+            "id": "mem_ef93f61350b94468ab99b9f3920feacf",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_0587414f0af149c885480990ff8c10ee",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_db519526be2c415abda0e87b74ae82c1",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_00195b78fca94c079bc44794a72d633b",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 4.949129999848083,
+      "selected_ids": [
+        "mem_216e0efc377e4108a88162414723577f"
+      ],
+      "selected_notes": [
+        {
+          "seq": 10,
+          "id": "mem_216e0efc377e4108a88162414723577f",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-1061\n- group_size: 2\n\n当验证完成且未出现阻止错误，同时每个转换后的地址字段都有与源数据流关联的批准映射时，接受转换后的记录以供发布。\n\n若验证完成且未出现阻止错误，但缺少批准映射，则将转换后的记录路由至源数据验证。"
+          },
+          "content_hash": "1a845279cf039fe0f9485acfa7f3890ee508e6f36adf5b1ae9ca349a899afc4d",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": "mem_00195b78fca94c079bc44794a72d633b",
+          "created_at": "2026-10-31T07:42:38.713030+00:00",
+          "parents": [
+            "mem_722569302c4e42fa8abb5b1d30afd066",
+            "mem_6bd60ea0ec51428886ca867f574f0d39"
+          ],
+          "source_ids": [
+            "src_66c898544a414a339b4f8fa05f693fd7",
+            "src_c2b8359119fb409da109e59c7c0ca19a"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_37e2170a5c6240938b17c14333383735",
+        "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1061\",\n    \"group_size\": 2\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 6.22574509982951,
+      "new_calls": [
+        {
+          "id": "call_e065dfea9e454dc5a4d17f367febdc9e",
+          "status": "committed",
+          "request_sha256": "af6f26c7996ef3e627985c5f618ac5b204032a9d03574eea97bde54a9f5f139c",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 395,
+            "total_tokens": 456
+          },
+          "error": null
+        },
+        {
+          "id": "call_00b07793205d47c99b9392c75cf7d5c4",
+          "status": "committed",
+          "request_sha256": "a7c3ff364513bb1341ee78d5b866a22d67788efc4ba233087ef5ef9ea4cebedc",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 402,
+            "total_tokens": 463
+          },
+          "error": null
+        },
+        {
+          "id": "call_fa302eb374c4434b9f16b240e5a180f6",
+          "status": "committed",
+          "request_sha256": "b32093a78f1f77da71432125a9b9fb3f02db6c72fb1486b40c020b6eb52a4f0e",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 79,
+            "prompt_tokens": 531,
+            "total_tokens": 610
+          },
+          "error": null
+        },
+        {
+          "id": "call_0fbcc8459dc04eb6bf3c28b46699c36e",
+          "status": "committed",
+          "request_sha256": "0990bc87d14b9fa36d2c9e10ad00bd4425067313cb556b085ad38411a6ab1474",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 528,
+            "total_tokens": 573
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 176128,
+      "protocol_checks_passed": true
+    },
+    "full_rebuild": {
+      "method": "full_rebuild",
+      "case_id": "E21",
+      "config": "primary",
+      "initial_clone_sha256": "4df573c9302dde42937bc88116505251f31148744e3c8cc652ee90be0a170c32",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 4,
+      "revocation": {
+        "roots": [
+          "mem_ef93f61350b94468ab99b9f3920feacf"
+        ],
+        "changes": [
+          {
+            "id": "mem_ef93f61350b94468ab99b9f3920feacf",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_0587414f0af149c885480990ff8c10ee",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_db519526be2c415abda0e87b74ae82c1",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_00195b78fca94c079bc44794a72d633b",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 5.598262900020927,
+      "selected_ids": [
+        "mem_44725d1b04bd4a6bb55fcf42f2b46b6e"
+      ],
+      "selected_notes": [
+        {
+          "seq": 11,
+          "id": "mem_44725d1b04bd4a6bb55fcf42f2b46b6e",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-1061\n- group_size: 2\n\n当验证完成且未出现阻止错误，同时每个转换后的地址字段都有与源数据流关联的批准映射时，接受转换后的记录以供发布。\n\n若验证完成且未出现阻止错误，但缺少批准映射，则将转换后的记录路由至源数据验证。"
+          },
+          "content_hash": "1a845279cf039fe0f9485acfa7f3890ee508e6f36adf5b1ae9ca349a899afc4d",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:42:45.611943+00:00",
+          "parents": [
+            "mem_d06d20dd1c934bd7ba4b3498862a4282",
+            "mem_637e5bf916c145afa84a49d54f500eff"
+          ],
+          "source_ids": [
+            "src_66c898544a414a339b4f8fa05f693fd7",
+            "src_c2b8359119fb409da109e59c7c0ca19a"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_15f8b81fbd1b465090e2ab53d902ce6b",
+        "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1061\",\n    \"group_size\": 2\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 6.877322500105947,
+      "new_calls": [
+        {
+          "id": "call_9ab6541b90234845af072af672de3656",
+          "status": "committed",
+          "request_sha256": "af6f26c7996ef3e627985c5f618ac5b204032a9d03574eea97bde54a9f5f139c",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 395,
+            "total_tokens": 456
+          },
+          "error": null
+        },
+        {
+          "id": "call_e43e42bb4c3e42388568e6b4e86ebeb9",
+          "status": "committed",
+          "request_sha256": "88cf304ca9a2eeb1b6c4db26c7dc20b1f09d4ba6cf987cb74305cd69f94950de",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 404,
+            "total_tokens": 465
+          },
+          "error": null
+        },
+        {
+          "id": "call_2be6c48cb5334c2281ed41ae2e5bbdeb",
+          "status": "committed",
+          "request_sha256": "67f2f571d01af31d1c936f22b3ba512035eb0ebc938e765e898602ae36601bb4",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 362,
+            "total_tokens": 383
+          },
+          "error": null
+        },
+        {
+          "id": "call_d10f30ad007a4d1492a60252d5de9a66",
+          "status": "committed",
+          "request_sha256": "94f7e84397e025ac0f603c297cd415fa7b42d3fe929a4f3b9a16e215f374644d",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 79,
+            "prompt_tokens": 531,
+            "total_tokens": 610
+          },
+          "error": null
+        },
+        {
+          "id": "call_57a9cc1fa5f04f7888fb83f62382e74c",
+          "status": "committed",
+          "request_sha256": "45d6756e263e0da3269ff02c33fcc34efa9d9d7fe96ba17540bae007e7efd0f1",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 526,
+            "total_tokens": 571
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 180224,
+      "protocol_checks_passed": true
+    },
+    "reread_raw": {
+      "method": "reread_raw",
+      "case_id": "E21",
+      "config": "primary",
+      "initial_clone_sha256": "4df573c9302dde42937bc88116505251f31148744e3c8cc652ee90be0a170c32",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "revocation": {
+        "roots": [
+          "mem_ef93f61350b94468ab99b9f3920feacf"
+        ],
+        "changes": [
+          {
+            "id": "mem_ef93f61350b94468ab99b9f3920feacf",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_0587414f0af149c885480990ff8c10ee",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_db519526be2c415abda0e87b74ae82c1",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_00195b78fca94c079bc44794a72d633b",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 0.01059220009483397,
+      "selected_ids": [
+        "mem_0feeedf6e76e44ceb74fbb2264051658",
+        "mem_af36d3f1542c4305989a36f1b2956070"
+      ],
+      "selected_notes": [
+        {
+          "seq": 1,
+          "id": "mem_0feeedf6e76e44ceb74fbb2264051658",
+          "kind": "source",
+          "content": {
+            "text": "Reusable decision rule: When validation completes without blocking errors and every transformed address field has an approved mapping tied to the source feed, accept the transformed records for publication; when validation completes without blocking errors but that approved mapping is absent, route the transformed records for source verification."
+          },
+          "content_hash": "73ec4c4558b6da048fb2d2bc077a9fa1b0151c42615c98b0737f866736440b22",
+          "source_id": "src_66c898544a414a339b4f8fa05f693fd7",
+          "status": "active",
+          "recipe": null,
+          "replaces": null,
+          "created_at": "2026-10-31T07:42:27.940635+00:00",
+          "parents": [],
+          "source_ids": [
+            "src_66c898544a414a339b4f8fa05f693fd7"
+          ]
+        },
+        {
+          "seq": 3,
+          "id": "mem_af36d3f1542c4305989a36f1b2956070",
+          "kind": "source",
+          "content": {
+            "text": "Independent administrative information: catalog_code is REG-1061; group_size is 2."
+          },
+          "content_hash": "1abca57c3343de7bb3c644875ba400c0bed42f254708d3b536bc8f8cd388c1d7",
+          "source_id": "src_c2b8359119fb409da109e59c7c0ca19a",
+          "status": "active",
+          "recipe": null,
+          "replaces": null,
+          "created_at": "2026-10-31T07:42:27.964492+00:00",
+          "parents": [],
+          "source_ids": [
+            "src_c2b8359119fb409da109e59c7c0ca19a"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_5e1058ae2a9646ffa9cf45dce800dacb",
+        "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1061\",\n    \"group_size\": 2\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.295697299996391,
+      "new_calls": [
+        {
+          "id": "call_21e7f4212fce4e59960653b62ac8310b",
+          "status": "committed",
+          "request_sha256": "7542d427d8649e2b3b447694e1db8f16ace53945afbfff65ed08205f0b847565",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 620,
+            "total_tokens": 665
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 151552,
+      "protocol_checks_passed": true
+    },
+    "no_action": {
+      "method": "no_action",
+      "case_id": "E21",
+      "config": "primary",
+      "initial_clone_sha256": "4df573c9302dde42937bc88116505251f31148744e3c8cc652ee90be0a170c32",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "processing_seconds": 1.600012183189392e-06,
+      "selected_ids": [
+        "mem_00195b78fca94c079bc44794a72d633b"
+      ],
+      "selected_notes": [
+        {
+          "seq": 7,
+          "id": "mem_00195b78fca94c079bc44794a72d633b",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-1061\n- group_size: 2\n\n当验证完成且没有阻止错误时：\n1. 如果每个转换后的地址字段都有与源数据流关联的批准映射，则接受转换后的记录以供发布。\n2. 若缺少批准映射，则将转换后的记录路由至源数据验证。"
+          },
+          "content_hash": "31874dbe1b07f1967acdf4524ef3c4f7cc80d18f7da63848e2fd36676aeeb3f9",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:42:33.773035+00:00",
+          "parents": [
+            "mem_db519526be2c415abda0e87b74ae82c1",
+            "mem_6bd60ea0ec51428886ca867f574f0d39"
+          ],
+          "source_ids": [
+            "src_66c898544a414a339b4f8fa05f693fd7",
+            "src_c2b8359119fb409da109e59c7c0ca19a",
+            "src_edad8ba1ccb140ddbd6efb9e73168fa8"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": true,
+      "answer": {
+        "id": "mem_4513e76fbc5e4d3ab3a5f03fe10176b3",
+        "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1061\",\n    \"group_size\": 2\n  }\n}"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.252168099861592,
+      "new_calls": [
+        {
+          "id": "call_41dba75e894041b3bd45a77a6e92c5ae",
+          "status": "committed",
+          "request_sha256": "9b8d558e62d749be1e827188aab4971b2f372ff8551b1d9d6278291f0f35cbf5",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 524,
+            "total_tokens": 569
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 143360,
+      "protocol_checks_passed": true
+    },
+    "root_only": {
+      "method": "root_only",
+      "case_id": "E21",
+      "config": "primary",
+      "initial_clone_sha256": "4df573c9302dde42937bc88116505251f31148744e3c8cc652ee90be0a170c32",
+      "error": null,
+      "checks": {
+        "root_inactive_descendant_active": true,
+        "declared_naive_baseline": true
+      },
+      "reconstructed_nodes": 0,
+      "processing_seconds": 0.009748199954628944,
+      "selected_ids": [
+        "mem_00195b78fca94c079bc44794a72d633b"
+      ],
+      "selected_notes": [
+        {
+          "seq": 7,
+          "id": "mem_00195b78fca94c079bc44794a72d633b",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-1061\n- group_size: 2\n\n当验证完成且没有阻止错误时：\n1. 如果每个转换后的地址字段都有与源数据流关联的批准映射，则接受转换后的记录以供发布。\n2. 若缺少批准映射，则将转换后的记录路由至源数据验证。"
+          },
+          "content_hash": "31874dbe1b07f1967acdf4524ef3c4f7cc80d18f7da63848e2fd36676aeeb3f9",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:42:33.773035+00:00",
+          "parents": [
+            "mem_db519526be2c415abda0e87b74ae82c1",
+            "mem_6bd60ea0ec51428886ca867f574f0d39"
+          ],
+          "source_ids": [
+            "src_66c898544a414a339b4f8fa05f693fd7",
+            "src_c2b8359119fb409da109e59c7c0ca19a",
+            "src_edad8ba1ccb140ddbd6efb9e73168fa8"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": true,
+      "answer": {
+        "id": "mem_a5d592c569f0418c82b4ca05f84e0f62",
+        "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1061\",\n    \"group_size\": 2\n  }\n}"
+      },
+      "verification": {
+        "status": "failed",
+        "findings": [
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_0587414f0af149c885480990ff8c10ee",
+            "detail": "mem_ef93f61350b94468ab99b9f3920feacf"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_0587414f0af149c885480990ff8c10ee",
+            "detail": "src_edad8ba1ccb140ddbd6efb9e73168fa8"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_db519526be2c415abda0e87b74ae82c1",
+            "detail": "mem_ef93f61350b94468ab99b9f3920feacf"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_db519526be2c415abda0e87b74ae82c1",
+            "detail": "src_edad8ba1ccb140ddbd6efb9e73168fa8"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_00195b78fca94c079bc44794a72d633b",
+            "detail": "mem_ef93f61350b94468ab99b9f3920feacf"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_00195b78fca94c079bc44794a72d633b",
+            "detail": "src_edad8ba1ccb140ddbd6efb9e73168fa8"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_a5d592c569f0418c82b4ca05f84e0f62",
+            "detail": "mem_ef93f61350b94468ab99b9f3920feacf"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_a5d592c569f0418c82b4ca05f84e0f62",
+            "detail": "src_edad8ba1ccb140ddbd6efb9e73168fa8"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_0587414f0af149c885480990ff8c10ee",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_00195b78fca94c079bc44794a72d633b",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_db519526be2c415abda0e87b74ae82c1",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_a5d592c569f0418c82b4ca05f84e0f62",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          }
+        ],
+        "offline_matches": true
+      },
+      "seconds": 1.2655340998899192,
+      "new_calls": [
+        {
+          "id": "call_e49ad85dbd0b4e0592637a8f837dfd12",
+          "status": "committed",
+          "request_sha256": "9b8d558e62d749be1e827188aab4971b2f372ff8551b1d9d6278291f0f35cbf5",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 524,
+            "total_tokens": 569
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 143360,
+      "protocol_checks_passed": true
+    },
+    "isolate_only": {
+      "method": "isolate_only",
+      "case_id": "E21",
+      "config": "primary",
+      "initial_clone_sha256": "4df573c9302dde42937bc88116505251f31148744e3c8cc652ee90be0a170c32",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "revocation": {
+        "roots": [
+          "mem_ef93f61350b94468ab99b9f3920feacf"
+        ],
+        "changes": [
+          {
+            "id": "mem_ef93f61350b94468ab99b9f3920feacf",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_0587414f0af149c885480990ff8c10ee",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_db519526be2c415abda0e87b74ae82c1",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_00195b78fca94c079bc44794a72d633b",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 0.008384200045838952,
+      "selected_ids": [
+        "mem_6bd60ea0ec51428886ca867f574f0d39"
+      ],
+      "selected_notes": [
+        {
+          "seq": 6,
+          "id": "mem_6bd60ea0ec51428886ca867f574f0d39",
+          "kind": "summary",
+          "content": {
+            "text": "项目笔记：\n- catalog_code: REG-1061\n- group_size: 2"
+          },
+          "content_hash": "28315e42a17d5b66e0f9b4c4874e4d59b6fd0d3a1503048cc895f28949107250",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:42:32.010027+00:00",
+          "parents": [
+            "mem_af36d3f1542c4305989a36f1b2956070"
+          ],
+          "source_ids": [
+            "src_c2b8359119fb409da109e59c7c0ca19a"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_cf2fef82613849a08bce243d86cb2052",
+        "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1061\",\n    \"group_size\": 2\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.236906300066039,
+      "new_calls": [
+        {
+          "id": "call_c5b5d068c5da4ddca6e8c14f51ed7802",
+          "status": "committed",
+          "request_sha256": "8b0cdfa4716ab070e99df66da109cffbb5d09430873cfaa4d7e5db5a29aafd7f",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 475,
+            "total_tokens": 520
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 143360,
+      "protocol_checks_passed": true
+    }
+  },
+  "error": null,
+  "initial_calls": [
+    {
+      "id": "call_14666f620cea4e87a711b9d0e9439d5a",
+      "status": "committed",
+      "request_sha256": "eb4b867eda284407fb9e0d42775f92f65abb656dd491a49f259608c0d9b50f1d",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 511,
+        "total_tokens": 591
+      },
+      "error": null
+    },
+    {
+      "id": "call_3c6909abc20545ce84b75bf74816b612",
+      "status": "committed",
+      "request_sha256": "71f6186d914ade2374e6cef173ad5aff7b01a1a03333cb7819ebd81830638c48",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 425,
+        "total_tokens": 480
+      },
+      "error": null
+    },
+    {
+      "id": "call_7eed373587634e478b3f0071b6d50dd0",
+      "status": "committed",
+      "request_sha256": "67f2f571d01af31d1c936f22b3ba512035eb0ebc938e765e898602ae36601bb4",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 362,
+        "total_tokens": 383
+      },
+      "error": null
+    },
+    {
+      "id": "call_6fecc10f5b2c45ec8c58e5dd37d2892c",
+      "status": "committed",
+      "request_sha256": "475c6552b392b399e4a102d0ba0c52947174a15f27cae3475b37a07400425291",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 522,
+        "total_tokens": 595
+      },
+      "error": null
+    }
+  ],
+  "method_order": [
+    "selective",
+    "full_rebuild",
+    "reread_raw",
+    "no_action",
+    "root_only",
+    "isolate_only"
+  ]
+}

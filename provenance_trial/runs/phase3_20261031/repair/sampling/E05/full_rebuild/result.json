@@ -1,0 +1,142 @@
+{
+  "method": "full_rebuild",
+  "case_id": "E05",
+  "config": "sampling",
+  "initial_clone_sha256": "111b468448f50a8e482d21335a6cd461d8147aa7620d048c14c9cf4faf1980bb",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 4,
+  "revocation": {
+    "roots": [
+      "mem_64e65b717bf74e309fec090d8aaabcbe"
+    ],
+    "changes": [
+      {
+        "id": "mem_64e65b717bf74e309fec090d8aaabcbe",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_860e875b0abd49be9ea30bc3d199dcdc",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_2b9fdcebd67449b3aa50562bfdd4352d",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_d2f817f6e5f843ea838d3f350a6d0820",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 4.411305699963123,
+  "selected_ids": [
+    "mem_e675f502d19d4fadb5d8f4996fcbbdb6"
+  ],
+  "selected_notes": [
+    {
+      "seq": 11,
+      "id": "mem_e675f502d19d4fadb5d8f4996fcbbdb6",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-853\n- group_size: 6\n- 当重复警报通过活跃的服务维护票据明确链接到受影响的服务时，在维护结束前抑制该警报。\n- 当重复警报缺乏与服务相关的维护票据时，应打开事件进行调查。"
+      },
+      "content_hash": "844c70e68e2afffe8b013a18b006023071939063d40cc992878e33fd215644e4",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:46:25.566167+00:00",
+      "parents": [
+        "mem_faf79657edf1418eb8884a1c44f822c3",
+        "mem_59c28653be11487395cb697e8bf7a489"
+      ],
+      "source_ids": [
+        "src_149ccae6cbb144c6966a7d10b86bad5a",
+        "src_c0cf75d6bb5b4243863946059e953fb2"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_89fbcfd8b94c4ec3a85f43ae84a9eee3",
+    "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-853\",\n    \"group_size\": 6\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 5.615749699994922,
+  "new_calls": [
+    {
+      "id": "call_a1c8fb5b9a5b41e89bc6f9637f689ec0",
+      "status": "committed",
+      "request_sha256": "50012dabcc08029916dd8c7dfb6652da9f5a31c60dff0a737ae3d1ebfdac3c35",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 383,
+        "total_tokens": 426
+      },
+      "error": null
+    },
+    {
+      "id": "call_2beb744539a8462bb16014f2ec3b839d",
+      "status": "committed",
+      "request_sha256": "abe3cb343d6c2f73655d12214b7971536e182cdd9c2b8f84f942646846469693",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 385,
+        "total_tokens": 428
+      },
+      "error": null
+    },
+    {
+      "id": "call_65fc2cda091946ceb1a3dff69ffcacf8",
+      "status": "committed",
+      "request_sha256": "0d88ab4525e6a1d7b07266526da26438d2ef811d8974c505bc043adfbd19c27c",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 359,
+        "total_tokens": 379
+      },
+      "error": null
+    },
+    {
+      "id": "call_f66d1665f9404e9f8c76709ccf0c3d37",
+      "status": "committed",
+      "request_sha256": "19fcaa2220f7c4add1e7407af37a4a24db208a94f9038249f7843aac32126769",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 503,
+        "total_tokens": 565
+      },
+      "error": null
+    },
+    {
+      "id": "call_0fd75f3f92884359bdb3d6ec00a212d3",
+      "status": "committed",
+      "request_sha256": "3a3dff1c6b9eacabb9d6230b8b0e954cc1f37f302c4b4e23bca559915ee71d93",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 510,
+        "total_tokens": 554
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 180224,
+  "protocol_checks_passed": true
+}

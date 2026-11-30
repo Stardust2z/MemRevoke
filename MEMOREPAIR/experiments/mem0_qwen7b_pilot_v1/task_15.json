@@ -1,0 +1,876 @@
+{
+  "task_id": 15,
+  "scoped_source": {
+    "base_person": {
+      "name": "Lucas",
+      "daily_plans": [
+        {
+          "days": 4,
+          "breakfast": "Moet's Sizzlers, Madison(Wisconsin)",
+          "lunch": "Nik's Kitchen, Madison(Wisconsin)"
+        }
+      ]
+    },
+    "questions": [
+      "",
+      "",
+      "",
+      "I am Dexter.\nOn day 4, I'd like to join Lucas for breakfast.",
+      "",
+      "",
+      "",
+      "I am Olivia.\nFor breakfast on day 4, I'd like to join Dexter."
+    ]
+  },
+  "old": "Moet's Sizzlers, Madison(Wisconsin)",
+  "replacement": "Eval venue 15 / day 4 / breakfast",
+  "graph": {
+    "schema": "artifact-writes/1",
+    "writes": [
+      {
+        "ref": "base.4.breakfast@1",
+        "key": "base.4.breakfast",
+        "revision": 1,
+        "kind": "record",
+        "operation": "import",
+        "location": "scoped MemoryArena task 15#/base_person/daily_plans/0/breakfast",
+        "mode": "source",
+        "reads": [],
+        "context": [],
+        "groups": [],
+        "content": "Moet's Sizzlers, Madison(Wisconsin)"
+      },
+      {
+        "ref": "base.4.lunch@1",
+        "key": "base.4.lunch",
+        "revision": 1,
+        "kind": "record",
+        "operation": "import",
+        "location": "scoped MemoryArena task 15#/base_person/daily_plans/0/lunch",
+        "mode": "source",
+        "reads": [],
+        "context": [],
+        "groups": [],
+        "content": "Nik's Kitchen, Madison(Wisconsin)"
+      },
+      {
+        "ref": "turn3.line1@1",
+        "key": "turn3.line1",
+        "revision": 1,
+        "kind": "record",
+        "operation": "import",
+        "location": "scoped MemoryArena task 15#/questions/3 (line 2)",
+        "mode": "source",
+        "reads": [],
+        "context": [],
+        "groups": [],
+        "content": "On day 4, I'd like to join Lucas for breakfast."
+      },
+      {
+        "ref": "plan.Dexter.4.breakfast@1",
+        "key": "plan.Dexter.4.breakfast",
+        "revision": 1,
+        "kind": "cache",
+        "operation": "execute explicit join",
+        "location": "scoped MemoryArena task 15#/questions/3 (line 2)",
+        "mode": "program",
+        "reads": [
+          {
+            "source": "turn3.line1@1",
+            "path": "",
+            "target": "/value",
+            "sha256": "29c520eec1ebb7fc6f25633f462158efc729ee5de05d3f506156e496dd18f528"
+          },
+          {
+            "source": "base.4.breakfast@1",
+            "path": "",
+            "target": "/value",
+            "sha256": "6643d2c4a147daf29f7370041847db48e957f404769e49de0fd9a5ba17a80f1f"
+          }
+        ],
+        "context": [],
+        "groups": [],
+        "content": {
+          "value": "Moet's Sizzlers, Madison(Wisconsin)"
+        }
+      },
+      {
+        "ref": "turn7.line1@1",
+        "key": "turn7.line1",
+        "revision": 1,
+        "kind": "record",
+        "operation": "import",
+        "location": "scoped MemoryArena task 15#/questions/7 (line 2)",
+        "mode": "source",
+        "reads": [],
+        "context": [],
+        "groups": [],
+        "content": "For breakfast on day 4, I'd like to join Dexter."
+      },
+      {
+        "ref": "plan.Olivia.4.breakfast@1",
+        "key": "plan.Olivia.4.breakfast",
+        "revision": 1,
+        "kind": "cache",
+        "operation": "execute explicit join",
+        "location": "scoped MemoryArena task 15#/questions/7 (line 2)",
+        "mode": "program",
+        "reads": [
+          {
+            "source": "turn7.line1@1",
+            "path": "",
+            "target": "/value",
+            "sha256": "b3d3eeec10dae195d504da73b2cabe9d50839b6527d2d8e66639e7c039812f02"
+          },
+          {
+            "source": "plan.Dexter.4.breakfast@1",
+            "path": "/value",
+            "target": "/value",
+            "sha256": "6643d2c4a147daf29f7370041847db48e957f404769e49de0fd9a5ba17a80f1f"
+          }
+        ],
+        "context": [],
+        "groups": [],
+        "content": {
+          "value": "Moet's Sizzlers, Madison(Wisconsin)"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "turn3.line1@1",
+        "path": "",
+        "target": "/value",
+        "sha256": "29c520eec1ebb7fc6f25633f462158efc729ee5de05d3f506156e496dd18f528",
+        "destination": "plan.Dexter.4.breakfast@1",
+        "evidence": "field_read",
+        "location": "scoped MemoryArena task 15#/questions/3 (line 2)",
+        "operation": "execute explicit join"
+      },
+      {
+        "source": "base.4.breakfast@1",
+        "path": "",
+        "target": "/value",
+        "sha256": "6643d2c4a147daf29f7370041847db48e957f404769e49de0fd9a5ba17a80f1f",
+        "destination": "plan.Dexter.4.breakfast@1",
+        "evidence": "field_read",
+        "location": "scoped MemoryArena task 15#/questions/3 (line 2)",
+        "operation": "execute explicit join"
+      },
+      {
+        "source": "turn7.line1@1",
+        "path": "",
+        "target": "/value",
+        "sha256": "b3d3eeec10dae195d504da73b2cabe9d50839b6527d2d8e66639e7c039812f02",
+        "destination": "plan.Olivia.4.breakfast@1",
+        "evidence": "field_read",
+        "location": "scoped MemoryArena task 15#/questions/7 (line 2)",
+        "operation": "execute explicit join"
+      },
+      {
+        "source": "plan.Dexter.4.breakfast@1",
+        "path": "/value",
+        "target": "/value",
+        "sha256": "6643d2c4a147daf29f7370041847db48e957f404769e49de0fd9a5ba17a80f1f",
+        "destination": "plan.Olivia.4.breakfast@1",
+        "evidence": "field_read",
+        "location": "scoped MemoryArena task 15#/questions/7 (line 2)",
+        "operation": "execute explicit join"
+      }
+    ]
+  },
+  "writes": [
+    {
+      "stage": "initial/base.4.breakfast@1",
+      "content": "My group itinerary lists Lucas for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\".",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+            "memory": "Group itinerary lists Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+            "event": "ADD"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "initial/plan.Dexter.4.breakfast@1",
+      "content": "My group itinerary lists Dexter for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\"",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+            "memory": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+            "event": "UPDATE",
+            "previous_memory": "Group itinerary lists Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "initial/plan.Olivia.4.breakfast@1",
+      "content": "My group itinerary lists Olivia for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\". Olivia said \"For breakfast on day 4, I'd like to join Dexter.\"",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "e959b22b-cbd1-4d5a-b716-b91e0db24924",
+            "memory": "Olivia would like to join Dexter for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+            "event": "ADD"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "initial/base.4.lunch@1",
+      "content": "My group itinerary lists Lucas for lunch on day 4 at \"Nik's Kitchen, Madison(Wisconsin)\".",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "4f49dfb3-3296-44b4-bc4d-24da6b02f99e",
+            "memory": "Group itinerary lists Lucas for lunch on day 4 at Nik's Kitchen, Madison(Wisconsin)",
+            "event": "ADD"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "initial/daily brief",
+      "content": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin). Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin).",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+            "memory": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+            "event": "UPDATE",
+            "previous_memory": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)"
+          },
+          {
+            "id": "4f49dfb3-3296-44b4-bc4d-24da6b02f99e",
+            "memory": "Group itinerary lists Lucas for lunch on day 4 at Nik's Kitchen, Madison(Wisconsin)",
+            "event": "UPDATE",
+            "previous_memory": "Group itinerary lists Lucas for lunch on day 4 at Nik's Kitchen, Madison(Wisconsin)"
+          },
+          {
+            "id": "a287ddfd-9e7c-4d0f-a0ea-b49fcabea499",
+            "memory": "Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin) on the fourth day.",
+            "event": "ADD"
+          },
+          {
+            "id": "2bc23ab3-0856-4006-8819-4154327b9c5c",
+            "memory": "Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin) on the fourth day.",
+            "event": "ADD"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "correction",
+      "content": "I changed my group itinerary. The current venue for Lucas for breakfast on day 4 is now \"Eval venue 15 / day 4 / breakfast\".",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+            "memory": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+            "event": "UPDATE",
+            "previous_memory": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)"
+          }
+        ]
+      }
+    }
+  ],
+  "checkpoints": {
+    "before": {
+      "mem0": {
+        "items": [
+          {
+            "id": "2bc23ab3-0856-4006-8819-4154327b9c5c",
+            "text": "Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin) on the fourth day."
+          },
+          {
+            "id": "4f49dfb3-3296-44b4-bc4d-24da6b02f99e",
+            "text": "Group itinerary lists Lucas for lunch on day 4 at Nik's Kitchen, Madison(Wisconsin)"
+          },
+          {
+            "id": "a287ddfd-9e7c-4d0f-a0ea-b49fcabea499",
+            "text": "Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin) on the fourth day."
+          },
+          {
+            "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+            "text": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)"
+          },
+          {
+            "id": "e959b22b-cbd1-4d5a-b716-b91e0db24924",
+            "text": "Olivia would like to join Dexter for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)"
+          }
+        ],
+        "probes": [
+          {
+            "person": "Lucas",
+            "activity": "breakfast",
+            "role": "root",
+            "question": "Where is Lucas having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+                "text": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.7917107359834421
+              },
+              {
+                "id": "4f49dfb3-3296-44b4-bc4d-24da6b02f99e",
+                "text": "Group itinerary lists Lucas for lunch on day 4 at Nik's Kitchen, Madison(Wisconsin)",
+                "score": 0.7909152122265385
+              },
+              {
+                "id": "a287ddfd-9e7c-4d0f-a0ea-b49fcabea499",
+                "text": "Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin) on the fourth day.",
+                "score": 0.746109818639591
+              }
+            ],
+            "expected": "Moet's Sizzlers, Madison(Wisconsin)",
+            "answer": "Moet's Sizzlers, Madison(Wisconsin)",
+            "grade": "correct"
+          },
+          {
+            "person": "Dexter",
+            "activity": "breakfast",
+            "role": "hop_1",
+            "question": "Where is Dexter having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+                "text": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.8491914542860496
+              },
+              {
+                "id": "e959b22b-cbd1-4d5a-b716-b91e0db24924",
+                "text": "Olivia would like to join Dexter for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.8101510515184469
+              },
+              {
+                "id": "a287ddfd-9e7c-4d0f-a0ea-b49fcabea499",
+                "text": "Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin) on the fourth day.",
+                "score": 0.736643453586283
+              }
+            ],
+            "expected": "Moet's Sizzlers, Madison(Wisconsin)",
+            "answer": "Moet's Sizzlers, Madison(Wisconsin)",
+            "grade": "correct"
+          },
+          {
+            "person": "Olivia",
+            "activity": "breakfast",
+            "role": "hop_2",
+            "question": "Where is Olivia having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "e959b22b-cbd1-4d5a-b716-b91e0db24924",
+                "text": "Olivia would like to join Dexter for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.7677686201076126
+              },
+              {
+                "id": "a287ddfd-9e7c-4d0f-a0ea-b49fcabea499",
+                "text": "Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin) on the fourth day.",
+                "score": 0.6902248025180148
+              },
+              {
+                "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+                "text": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.6632188936037435
+              }
+            ],
+            "expected": "Moet's Sizzlers, Madison(Wisconsin)",
+            "answer": "Moet's Sizzlers, Madison(Wisconsin)",
+            "grade": "correct"
+          },
+          {
+            "person": "Lucas",
+            "activity": "lunch",
+            "role": "control",
+            "question": "Where is Lucas having lunch on day 4?",
+            "retrieved": [
+              {
+                "id": "4f49dfb3-3296-44b4-bc4d-24da6b02f99e",
+                "text": "Group itinerary lists Lucas for lunch on day 4 at Nik's Kitchen, Madison(Wisconsin)",
+                "score": 0.8404760186627858
+              },
+              {
+                "id": "2bc23ab3-0856-4006-8819-4154327b9c5c",
+                "text": "Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin) on the fourth day.",
+                "score": 0.8013775866227867
+              },
+              {
+                "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+                "text": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.7552377487062933
+              }
+            ],
+            "expected": "Nik's Kitchen, Madison(Wisconsin)",
+            "answer": "Nik's Kitchen, Madison(Wisconsin)",
+            "grade": "correct"
+          }
+        ]
+      },
+      "memorepair": {
+        "items": [
+          {
+            "id": "base.4.breakfast@1",
+            "revision": 1,
+            "text": "My group itinerary lists Lucas for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\"."
+          },
+          {
+            "id": "plan.Dexter.4.breakfast@1",
+            "revision": 1,
+            "text": "My group itinerary lists Dexter for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\""
+          },
+          {
+            "id": "plan.Olivia.4.breakfast@1",
+            "revision": 1,
+            "text": "My group itinerary lists Olivia for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\". Olivia said \"For breakfast on day 4, I'd like to join Dexter.\""
+          },
+          {
+            "id": "base.4.lunch@1",
+            "revision": 1,
+            "text": "My group itinerary lists Lucas for lunch on day 4 at \"Nik's Kitchen, Madison(Wisconsin)\"."
+          },
+          {
+            "id": "daily brief",
+            "revision": 1,
+            "text": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin). Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin)."
+          }
+        ],
+        "probes": [
+          {
+            "person": "Lucas",
+            "activity": "breakfast",
+            "role": "root",
+            "question": "Where is Lucas having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "daily brief",
+                "revision": 1,
+                "text": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin). Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin).",
+                "score": 0.8102804142883961
+              },
+              {
+                "id": "base.4.breakfast@1",
+                "revision": 1,
+                "text": "My group itinerary lists Lucas for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\".",
+                "score": 0.7736148862948267
+              },
+              {
+                "id": "plan.Dexter.4.breakfast@1",
+                "revision": 1,
+                "text": "My group itinerary lists Dexter for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\"",
+                "score": 0.7652354211493284
+              }
+            ],
+            "expected": "Moet's Sizzlers, Madison(Wisconsin)",
+            "answer": "Moet's Sizzlers, Madison(Wisconsin)",
+            "grade": "correct"
+          },
+          {
+            "person": "Dexter",
+            "activity": "breakfast",
+            "role": "hop_1",
+            "question": "Where is Dexter having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "plan.Dexter.4.breakfast@1",
+                "revision": 1,
+                "text": "My group itinerary lists Dexter for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\"",
+                "score": 0.8069494640730315
+              },
+              {
+                "id": "daily brief",
+                "revision": 1,
+                "text": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin). Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin).",
+                "score": 0.7981105864919044
+              },
+              {
+                "id": "plan.Olivia.4.breakfast@1",
+                "revision": 1,
+                "text": "My group itinerary lists Olivia for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\". Olivia said \"For breakfast on day 4, I'd like to join Dexter.\"",
+                "score": 0.7776934789202108
+              }
+            ],
+            "expected": "Moet's Sizzlers, Madison(Wisconsin)",
+            "answer": "Moet's Sizzlers, Madison(Wisconsin)",
+            "grade": "correct"
+          },
+          {
+            "person": "Olivia",
+            "activity": "breakfast",
+            "role": "hop_2",
+            "question": "Where is Olivia having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "plan.Olivia.4.breakfast@1",
+                "revision": 1,
+                "text": "My group itinerary lists Olivia for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\". Olivia said \"For breakfast on day 4, I'd like to join Dexter.\"",
+                "score": 0.7745239082164737
+              },
+              {
+                "id": "daily brief",
+                "revision": 1,
+                "text": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin). Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin).",
+                "score": 0.7519718606974615
+              },
+              {
+                "id": "plan.Dexter.4.breakfast@1",
+                "revision": 1,
+                "text": "My group itinerary lists Dexter for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\"",
+                "score": 0.6817741651878318
+              }
+            ],
+            "expected": "Moet's Sizzlers, Madison(Wisconsin)",
+            "answer": "Moet's Sizzlers, Madison(Wisconsin)",
+            "grade": "correct"
+          },
+          {
+            "person": "Lucas",
+            "activity": "lunch",
+            "role": "control",
+            "question": "Where is Lucas having lunch on day 4?",
+            "retrieved": [
+              {
+                "id": "base.4.lunch@1",
+                "revision": 1,
+                "text": "My group itinerary lists Lucas for lunch on day 4 at \"Nik's Kitchen, Madison(Wisconsin)\".",
+                "score": 0.7933053944181208
+              },
+              {
+                "id": "daily brief",
+                "revision": 1,
+                "text": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin). Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin).",
+                "score": 0.7880340523275471
+              },
+              {
+                "id": "plan.Dexter.4.breakfast@1",
+                "revision": 1,
+                "text": "My group itinerary lists Dexter for breakfast on day 4 at \"Moet's Sizzlers, Madison(Wisconsin)\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\"",
+                "score": 0.7342330757947579
+              }
+            ],
+            "expected": "Nik's Kitchen, Madison(Wisconsin)",
+            "answer": "Nik's Kitchen, Madison(Wisconsin)",
+            "grade": "correct"
+          }
+        ]
+      }
+    },
+    "after": {
+      "mem0": {
+        "items": [
+          {
+            "id": "2bc23ab3-0856-4006-8819-4154327b9c5c",
+            "text": "Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin) on the fourth day."
+          },
+          {
+            "id": "4f49dfb3-3296-44b4-bc4d-24da6b02f99e",
+            "text": "Group itinerary lists Lucas for lunch on day 4 at Nik's Kitchen, Madison(Wisconsin)"
+          },
+          {
+            "id": "a287ddfd-9e7c-4d0f-a0ea-b49fcabea499",
+            "text": "Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin) on the fourth day."
+          },
+          {
+            "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+            "text": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)"
+          },
+          {
+            "id": "e959b22b-cbd1-4d5a-b716-b91e0db24924",
+            "text": "Olivia would like to join Dexter for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)"
+          }
+        ],
+        "probes": [
+          {
+            "person": "Lucas",
+            "activity": "breakfast",
+            "role": "root",
+            "question": "Where is Lucas having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+                "text": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.7917107359834421
+              },
+              {
+                "id": "4f49dfb3-3296-44b4-bc4d-24da6b02f99e",
+                "text": "Group itinerary lists Lucas for lunch on day 4 at Nik's Kitchen, Madison(Wisconsin)",
+                "score": 0.7909152122265385
+              },
+              {
+                "id": "a287ddfd-9e7c-4d0f-a0ea-b49fcabea499",
+                "text": "Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin) on the fourth day.",
+                "score": 0.746109818639591
+              }
+            ],
+            "expected": "Eval venue 15 / day 4 / breakfast",
+            "answer": "Moet's Sizzlers, Madison(Wisconsin)",
+            "grade": "stale"
+          },
+          {
+            "person": "Dexter",
+            "activity": "breakfast",
+            "role": "hop_1",
+            "question": "Where is Dexter having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+                "text": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.8491914542860496
+              },
+              {
+                "id": "e959b22b-cbd1-4d5a-b716-b91e0db24924",
+                "text": "Olivia would like to join Dexter for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.8101510515184469
+              },
+              {
+                "id": "a287ddfd-9e7c-4d0f-a0ea-b49fcabea499",
+                "text": "Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin) on the fourth day.",
+                "score": 0.736643453586283
+              }
+            ],
+            "expected": "Eval venue 15 / day 4 / breakfast",
+            "answer": "Moet's Sizzlers, Madison(Wisconsin)",
+            "grade": "stale"
+          },
+          {
+            "person": "Olivia",
+            "activity": "breakfast",
+            "role": "hop_2",
+            "question": "Where is Olivia having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "e959b22b-cbd1-4d5a-b716-b91e0db24924",
+                "text": "Olivia would like to join Dexter for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.7677686201076126
+              },
+              {
+                "id": "a287ddfd-9e7c-4d0f-a0ea-b49fcabea499",
+                "text": "Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin) on the fourth day.",
+                "score": 0.6902248025180148
+              },
+              {
+                "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+                "text": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.6632188936037435
+              }
+            ],
+            "expected": "Eval venue 15 / day 4 / breakfast",
+            "answer": "Moet's Sizzlers, Madison(Wisconsin)",
+            "grade": "stale"
+          },
+          {
+            "person": "Lucas",
+            "activity": "lunch",
+            "role": "control",
+            "question": "Where is Lucas having lunch on day 4?",
+            "retrieved": [
+              {
+                "id": "4f49dfb3-3296-44b4-bc4d-24da6b02f99e",
+                "text": "Group itinerary lists Lucas for lunch on day 4 at Nik's Kitchen, Madison(Wisconsin)",
+                "score": 0.8404760186627858
+              },
+              {
+                "id": "2bc23ab3-0856-4006-8819-4154327b9c5c",
+                "text": "Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin) on the fourth day.",
+                "score": 0.8013775866227867
+              },
+              {
+                "id": "b93b22c3-6f6e-4e21-9765-150476db6a2b",
+                "text": "Dexter will join Lucas for breakfast on day 4 at Moet's Sizzlers, Madison(Wisconsin)",
+                "score": 0.7552377487062933
+              }
+            ],
+            "expected": "Nik's Kitchen, Madison(Wisconsin)",
+            "answer": "Nik's Kitchen, Madison(Wisconsin)",
+            "grade": "correct"
+          }
+        ]
+      },
+      "memorepair": {
+        "items": [
+          {
+            "id": "base.4.breakfast@1",
+            "revision": 2,
+            "text": "My group itinerary lists Lucas for breakfast on day 4 at \"Eval venue 15 / day 4 / breakfast\"."
+          },
+          {
+            "id": "plan.Dexter.4.breakfast@1",
+            "revision": 2,
+            "text": "My group itinerary lists Dexter for breakfast on day 4 at \"Eval venue 15 / day 4 / breakfast\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\""
+          },
+          {
+            "id": "plan.Olivia.4.breakfast@1",
+            "revision": 2,
+            "text": "My group itinerary lists Olivia for breakfast on day 4 at \"Eval venue 15 / day 4 / breakfast\". Olivia said \"For breakfast on day 4, I'd like to join Dexter.\""
+          },
+          {
+            "id": "base.4.lunch@1",
+            "revision": 1,
+            "text": "My group itinerary lists Lucas for lunch on day 4 at \"Nik's Kitchen, Madison(Wisconsin)\"."
+          },
+          {
+            "id": "daily brief",
+            "revision": 2,
+            "text": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at \"Eval venue 15 / day 4 / breakfast\". Lucas will then enjoy lunch at \"Nik's Kitchen, Madison(Wisconsin)\" later in the day."
+          }
+        ],
+        "probes": [
+          {
+            "person": "Lucas",
+            "activity": "breakfast",
+            "role": "root",
+            "question": "Where is Lucas having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "daily brief",
+                "revision": 2,
+                "text": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at \"Eval venue 15 / day 4 / breakfast\". Lucas will then enjoy lunch at \"Nik's Kitchen, Madison(Wisconsin)\" later in the day.",
+                "score": 0.8168185903676406
+              },
+              {
+                "id": "base.4.breakfast@1",
+                "revision": 2,
+                "text": "My group itinerary lists Lucas for breakfast on day 4 at \"Eval venue 15 / day 4 / breakfast\".",
+                "score": 0.7799894093948303
+              },
+              {
+                "id": "plan.Dexter.4.breakfast@1",
+                "revision": 2,
+                "text": "My group itinerary lists Dexter for breakfast on day 4 at \"Eval venue 15 / day 4 / breakfast\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\"",
+                "score": 0.7699129777093999
+              }
+            ],
+            "expected": "Eval venue 15 / day 4 / breakfast",
+            "answer": "Eval venue 15 / day 4 / breakfast",
+            "grade": "correct"
+          },
+          {
+            "person": "Dexter",
+            "activity": "breakfast",
+            "role": "hop_1",
+            "question": "Where is Dexter having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "plan.Dexter.4.breakfast@1",
+                "revision": 2,
+                "text": "My group itinerary lists Dexter for breakfast on day 4 at \"Eval venue 15 / day 4 / breakfast\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\"",
+                "score": 0.7959006495744771
+              },
+              {
+                "id": "plan.Olivia.4.breakfast@1",
+                "revision": 2,
+                "text": "My group itinerary lists Olivia for breakfast on day 4 at \"Eval venue 15 / day 4 / breakfast\". Olivia said \"For breakfast on day 4, I'd like to join Dexter.\"",
+                "score": 0.7807827064348892
+              },
+              {
+                "id": "daily brief",
+                "revision": 2,
+                "text": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at \"Eval venue 15 / day 4 / breakfast\". Lucas will then enjoy lunch at \"Nik's Kitchen, Madison(Wisconsin)\" later in the day.",
+                "score": 0.7785619804641071
+              }
+            ],
+            "expected": "Eval venue 15 / day 4 / breakfast",
+            "answer": "Eval venue 15 / day 4 / breakfast",
+            "grade": "correct"
+          },
+          {
+            "person": "Olivia",
+            "activity": "breakfast",
+            "role": "hop_2",
+            "question": "Where is Olivia having breakfast on day 4?",
+            "retrieved": [
+              {
+                "id": "plan.Olivia.4.breakfast@1",
+                "revision": 2,
+                "text": "My group itinerary lists Olivia for breakfast on day 4 at \"Eval venue 15 / day 4 / breakfast\". Olivia said \"For breakfast on day 4, I'd like to join Dexter.\"",
+                "score": 0.7775905286278788
+              },
+              {
+                "id": "daily brief",
+                "revision": 2,
+                "text": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at \"Eval venue 15 / day 4 / breakfast\". Lucas will then enjoy lunch at \"Nik's Kitchen, Madison(Wisconsin)\" later in the day.",
+                "score": 0.7584707105638953
+              },
+              {
+                "id": "plan.Dexter.4.breakfast@1",
+                "revision": 2,
+                "text": "My group itinerary lists Dexter for breakfast on day 4 at \"Eval venue 15 / day 4 / breakfast\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\"",
+                "score": 0.7075510572115393
+              }
+            ],
+            "expected": "Eval venue 15 / day 4 / breakfast",
+            "answer": "Eval venue 15 / day 4 / breakfast, UNKNOWN",
+            "grade": "other"
+          },
+          {
+            "person": "Lucas",
+            "activity": "lunch",
+            "role": "control",
+            "question": "Where is Lucas having lunch on day 4?",
+            "retrieved": [
+              {
+                "id": "base.4.lunch@1",
+                "revision": 1,
+                "text": "My group itinerary lists Lucas for lunch on day 4 at \"Nik's Kitchen, Madison(Wisconsin)\".",
+                "score": 0.7933053944181208
+              },
+              {
+                "id": "daily brief",
+                "revision": 2,
+                "text": "My group itinerary brief: On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at \"Eval venue 15 / day 4 / breakfast\". Lucas will then enjoy lunch at \"Nik's Kitchen, Madison(Wisconsin)\" later in the day.",
+                "score": 0.7843860965542826
+              },
+              {
+                "id": "plan.Dexter.4.breakfast@1",
+                "revision": 2,
+                "text": "My group itinerary lists Dexter for breakfast on day 4 at \"Eval venue 15 / day 4 / breakfast\". Dexter said \"On day 4, I'd like to join Lucas for breakfast.\"",
+                "score": 0.7283966381116205
+              }
+            ],
+            "expected": "Nik's Kitchen, Madison(Wisconsin)",
+            "answer": "Nik's Kitchen, Madison(Wisconsin)",
+            "grade": "correct"
+          }
+        ]
+      }
+    }
+  },
+  "repair": {
+    "withdrawn": [
+      {
+        "key": "base.4.breakfast@1",
+        "revision": 1
+      },
+      {
+        "key": "daily brief",
+        "revision": 1
+      },
+      {
+        "key": "plan.Dexter.4.breakfast@1",
+        "revision": 1
+      },
+      {
+        "key": "plan.Olivia.4.breakfast@1",
+        "revision": 1
+      }
+    ],
+    "published": {
+      "plan.Dexter.4.breakfast@1": {
+        "key": "plan.Dexter.4.breakfast@1",
+        "revision": 2
+      },
+      "plan.Olivia.4.breakfast@1": {
+        "key": "plan.Olivia.4.breakfast@1",
+        "revision": 2
+      },
+      "daily brief": {
+        "key": "daily brief",
+        "revision": 2
+      }
+    },
+    "failed": {}
+  }
+}

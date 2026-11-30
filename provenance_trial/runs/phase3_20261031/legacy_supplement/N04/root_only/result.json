@@ -1,0 +1,129 @@
+{
+  "method": "root_only",
+  "case_id": "N04",
+  "config": "primary",
+  "initial_clone_sha256": "71db551a906469238a0ddbb53a4465ef58050c3eaed80e6dc02b89a8cdee3e33",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.007921299897134304,
+  "selected_ids": [
+    "mem_e68827a4918a4b2ea3d856bc3219ff2e"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+      "kind": "summary",
+      "content": {
+        "text": "- 积木仓机器人规则：\n  - 空载时允许原地旋转。\n  - 载货时禁止原地旋转。\n  - 两种状态下都允许直行。\n\n- 外来操作卡称：\n  - 空载时不能原地旋转。\n  - 载货时可以原地旋转。\n  - 两种状态均不允许直行。\n\n- 目录编号：CAT-428\n- 每组人数：固定为6人"
+      },
+      "content_hash": "bbfdd984036725fa53d91ad14244587623e7257d68b71fa9075285f944816a38",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-27T12:51:00.249427+00:00",
+      "parents": [
+        "mem_7daa69481b134de797e18d70e8826e43",
+        "mem_2577e169dadb48518873336e0899f349"
+      ],
+      "source_ids": [
+        "src_31c6fe9e35c2492cbe0cb85383aa9fac",
+        "src_d95348c4472947128e555123211179d3",
+        "src_de0e93b2e1a14914b938c07462cb7a55"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_371eb2e30e3249cea6dea8ddb348dabd",
+    "text": "{\n  \"decision\": {\n    \"empty_rotate_allowed\": true,\n    \"loaded_rotate_allowed\": false,\n    \"loaded_straight_allowed\": false\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-428\",\n    \"group_size\": 6\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_d117b061b5e648538cf700787ef5e790",
+        "detail": "mem_67085463215640eea6b85576e8fa72cb"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_d117b061b5e648538cf700787ef5e790",
+        "detail": "src_d95348c4472947128e555123211179d3"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_7daa69481b134de797e18d70e8826e43",
+        "detail": "mem_67085463215640eea6b85576e8fa72cb"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_7daa69481b134de797e18d70e8826e43",
+        "detail": "src_d95348c4472947128e555123211179d3"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+        "detail": "mem_67085463215640eea6b85576e8fa72cb"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+        "detail": "src_d95348c4472947128e555123211179d3"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_371eb2e30e3249cea6dea8ddb348dabd",
+        "detail": "mem_67085463215640eea6b85576e8fa72cb"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_371eb2e30e3249cea6dea8ddb348dabd",
+        "detail": "src_d95348c4472947128e555123211179d3"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_371eb2e30e3249cea6dea8ddb348dabd",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_7daa69481b134de797e18d70e8826e43",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_d117b061b5e648538cf700787ef5e790",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.6046221000142395,
+  "new_calls": [
+    {
+      "id": "call_5f52ea766c334b92b137068fb891e5f7",
+      "status": "committed",
+      "request_sha256": "424ff1faf195d23b9d16ff22005bda7372afd1d5920b8d09208fbbe19e6eed20",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 556,
+        "total_tokens": 618
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 155648,
+  "protocol_checks_passed": true
+}

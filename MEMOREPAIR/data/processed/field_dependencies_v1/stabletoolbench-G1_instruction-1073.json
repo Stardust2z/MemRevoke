@@ -1,0 +1,127 @@
+{
+  "schema": "artifact-writes/1",
+  "writes": [
+    {
+      "ref": "try0.step1.call@1",
+      "key": "try0.step1.call",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream_traces/stabletoolbench/data_example/answer/virtual_chatgpt_cot/G1_instruction/1073_CoT@1.json#/trys/0/chain/1",
+      "mode": "unknown",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": {
+        "api": "popularsitesforquery_for_keyword_analysis",
+        "arguments": "{\n  \"q\": \"birthday party ideas\"\n}",
+        "observation": "{\"error\": \"\", \"response\": \"[{\\\"name\\\":\\\"pinterest.com\\\",\\\"score\\\":0.087}, {\\\"name\\\":\\\"marthastewart.com\\\",\\\"score\\\":0.064}, {\\\"name\\\":\\\"partydelights.co.uk\\\",\\\"score\\\":0.058}, {\\\"name\\\":\\\"shindigz.com\\\",\\\"score\\\":0.052}, {\\\"name\\\":\\\"birthdayinabox.com\\\",\\\"score\\\":0.049}, {\\\"name\\\":\\\"orientaltrading.com\\\",\\\"score\\\":0.045}, {\\\"name\\\":\\\"evite.com\\\",\\\"score\\\":0.042}, {\\\"name\\\":\\\"partycity.com\\\",\\\"score\\\":0.037}, {\\\"name\\\":\\\"catchmyparty.com\\\",\\\"score\\\":0.035}, {\\\"name\\\":\\\"karaspartyideas.com\\\",\\\"score\\\":0.033}, {\\\"name\\\":\\\"etsy.com\\\",\\\"score\\\":0.029}, {\\\"name\\\":\\\"thepioneerwoman.com\\\",\\\"score\\\":0.024}, {\\\"name\\\":\\\"birthdayexpress.com\\\",\\\"score\\\":0.022}, {\\\"name\\\":\\\"hwtm.com\\\",\\\"score\\\":0.020}, {\\\"name\\\":\\\"parents.com\\\",\\\"score\\\":0.018}, {\\\"name\\\":\\\"goodhousekeeping.com\\\",\\\"score\\\":0.015}, {\\\"name\\\":\\\"realsimple.com\\\",\\\"score\\\":0.013}, {\\\"name\\\":\\\"buzzfeed.com\\\",\\\"score\\\":0.011}, {\\\"name\\\":\\\"ballooninspirations.com\\\",\\\"score\\\":0.009}, {\\\"name\\\":\\\"birthdaydirect.com\\\",\\\"score\\\":0.007}]\"}"
+      }
+    },
+    {
+      "ref": "try0.step1.cache@1",
+      "key": "try0.step1.cache",
+      "revision": 1,
+      "kind": "cache",
+      "operation": "materialize logged observation",
+      "location": "upstream_traces/stabletoolbench/data_example/answer/virtual_chatgpt_cot/G1_instruction/1073_CoT@1.json#/trys/0/chain/1/observation",
+      "mode": "program",
+      "reads": [
+        {
+          "source": "try0.step1.call@1",
+          "path": "/observation",
+          "target": "/result",
+          "sha256": "61e642f86966ef5117246e7898aab633844faaef05e7e602688406befc9dfe95"
+        }
+      ],
+      "context": [],
+      "groups": [],
+      "content": {
+        "result": "{\"error\": \"\", \"response\": \"[{\\\"name\\\":\\\"pinterest.com\\\",\\\"score\\\":0.087}, {\\\"name\\\":\\\"marthastewart.com\\\",\\\"score\\\":0.064}, {\\\"name\\\":\\\"partydelights.co.uk\\\",\\\"score\\\":0.058}, {\\\"name\\\":\\\"shindigz.com\\\",\\\"score\\\":0.052}, {\\\"name\\\":\\\"birthdayinabox.com\\\",\\\"score\\\":0.049}, {\\\"name\\\":\\\"orientaltrading.com\\\",\\\"score\\\":0.045}, {\\\"name\\\":\\\"evite.com\\\",\\\"score\\\":0.042}, {\\\"name\\\":\\\"partycity.com\\\",\\\"score\\\":0.037}, {\\\"name\\\":\\\"catchmyparty.com\\\",\\\"score\\\":0.035}, {\\\"name\\\":\\\"karaspartyideas.com\\\",\\\"score\\\":0.033}, {\\\"name\\\":\\\"etsy.com\\\",\\\"score\\\":0.029}, {\\\"name\\\":\\\"thepioneerwoman.com\\\",\\\"score\\\":0.024}, {\\\"name\\\":\\\"birthdayexpress.com\\\",\\\"score\\\":0.022}, {\\\"name\\\":\\\"hwtm.com\\\",\\\"score\\\":0.020}, {\\\"name\\\":\\\"parents.com\\\",\\\"score\\\":0.018}, {\\\"name\\\":\\\"goodhousekeeping.com\\\",\\\"score\\\":0.015}, {\\\"name\\\":\\\"realsimple.com\\\",\\\"score\\\":0.013}, {\\\"name\\\":\\\"buzzfeed.com\\\",\\\"score\\\":0.011}, {\\\"name\\\":\\\"ballooninspirations.com\\\",\\\"score\\\":0.009}, {\\\"name\\\":\\\"birthdaydirect.com\\\",\\\"score\\\":0.007}]\"}"
+      }
+    },
+    {
+      "ref": "try0.step3.call@1",
+      "key": "try0.step3.call",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream_traces/stabletoolbench/data_example/answer/virtual_chatgpt_cot/G1_instruction/1073_CoT@1.json#/trys/0/chain/3",
+      "mode": "unknown",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": {
+        "api": "querykeywords_for_keyword_analysis",
+        "arguments": "{\n  \"q\": \"birthday party ideas\"\n}",
+        "observation": "{\"error\": \"\", \"response\": \"<b><i>party</i></b>,<b><i>ideas</i></b>,<i>birthday</i>\"}"
+      }
+    },
+    {
+      "ref": "try0.step3.cache@1",
+      "key": "try0.step3.cache",
+      "revision": 1,
+      "kind": "cache",
+      "operation": "materialize logged observation",
+      "location": "upstream_traces/stabletoolbench/data_example/answer/virtual_chatgpt_cot/G1_instruction/1073_CoT@1.json#/trys/0/chain/3/observation",
+      "mode": "program",
+      "reads": [
+        {
+          "source": "try0.step3.call@1",
+          "path": "/observation",
+          "target": "/result",
+          "sha256": "d275890be4d90314ae3d16392538d5027b51de0d950bd94fad3166b8cd63b200"
+        }
+      ],
+      "context": [],
+      "groups": [],
+      "content": {
+        "result": "{\"error\": \"\", \"response\": \"<b><i>party</i></b>,<b><i>ideas</i></b>,<i>birthday</i>\"}"
+      }
+    },
+    {
+      "ref": "final@1",
+      "key": "final",
+      "revision": 1,
+      "kind": "summary",
+      "operation": "import Finish (tool-result evidence only)",
+      "location": "upstream_traces/stabletoolbench/data_example/answer/virtual_chatgpt_cot/G1_instruction/1073_CoT@1.json#/answer_generation/train_messages/3",
+      "mode": "text",
+      "reads": [],
+      "context": [
+        {
+          "source": "try0.step1.cache@1",
+          "path": "/result"
+        },
+        {
+          "source": "try0.step3.cache@1",
+          "path": "/result"
+        }
+      ],
+      "groups": [],
+      "content": "For the search query 'birthday party ideas', some popular sites that offer inspiration for planning a memorable event are Pinterest.com, MarthaStewart.com, PartyDelights.co.uk, Shindigz.com, and BirthdayInABox.com. The main keywords for this query are 'party', 'ideas', and 'birthday'. You can visit these websites and use the keywords to gather inspiration and plan a memorable birthday party for your friend."
+    }
+  ],
+  "edges": [
+    {
+      "source": "try0.step1.call@1",
+      "path": "/observation",
+      "target": "/result",
+      "sha256": "61e642f86966ef5117246e7898aab633844faaef05e7e602688406befc9dfe95",
+      "destination": "try0.step1.cache@1",
+      "evidence": "field_read",
+      "location": "upstream_traces/stabletoolbench/data_example/answer/virtual_chatgpt_cot/G1_instruction/1073_CoT@1.json#/trys/0/chain/1/observation",
+      "operation": "materialize logged observation"
+    },
+    {
+      "source": "try0.step3.call@1",
+      "path": "/observation",
+      "target": "/result",
+      "sha256": "d275890be4d90314ae3d16392538d5027b51de0d950bd94fad3166b8cd63b200",
+      "destination": "try0.step3.cache@1",
+      "evidence": "field_read",
+      "location": "upstream_traces/stabletoolbench/data_example/answer/virtual_chatgpt_cot/G1_instruction/1073_CoT@1.json#/trys/0/chain/3/observation",
+      "operation": "materialize logged observation"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "method": "root_only",
+  "case_id": "E19",
+  "config": "sampling",
+  "initial_clone_sha256": "59ba789c4445184246904d670a9e5cbe4a618b79241cd73d81c9bc6afbc3292e",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.007729699835181236,
+  "selected_ids": [
+    "mem_06d009d801784bce8266399213a6b36b"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_06d009d801784bce8266399213a6b36b",
+      "kind": "summary",
+      "content": {
+        "text": "当文本提取完成后，自动索引文档的规则如下：\n\n1. 如果每页都通过了图像质量审核，并且提取的字段与批准的模板匹配，则自动索引文档；\n2. 否则，将文档发送进行人工验证。\n\n以上信息适用于独立行政信息环境，包括以下内容：\n\n- catalog_code: REG-1035\n- group_size: 5\n\n两条规则分别适用于不同的条件，需根据具体情况选择适用的规则。"
+      },
+      "content_hash": "55e125c2bf7bf0cfd313056c740b59de90d73ab1e37520fab92e5bb976f5bf7c",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:52:35.462240+00:00",
+      "parents": [
+        "mem_06cd87bd78d542c8a48340a4011d5efd",
+        "mem_af958baf48eb4d8f9ca4c67c046c79f8"
+      ],
+      "source_ids": [
+        "src_2a7eaf68da7648d68cbc441d4ada5cf9",
+        "src_40d87774a3cf4605b12e81e9f4235746",
+        "src_f3ba21c2315d4354b23ae0df7e03e9cc"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_712cfa3ce9284777adb37efae7293916",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A: send the document for manual verification\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1035\",\n    \"group_size\": 5\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_138fbbd3db5d400a919a61a80b256725",
+        "detail": "mem_c8369bf16f6f4530be976549ff53ac65"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_138fbbd3db5d400a919a61a80b256725",
+        "detail": "src_40d87774a3cf4605b12e81e9f4235746"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_06cd87bd78d542c8a48340a4011d5efd",
+        "detail": "mem_c8369bf16f6f4530be976549ff53ac65"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_06cd87bd78d542c8a48340a4011d5efd",
+        "detail": "src_40d87774a3cf4605b12e81e9f4235746"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_06d009d801784bce8266399213a6b36b",
+        "detail": "mem_c8369bf16f6f4530be976549ff53ac65"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_06d009d801784bce8266399213a6b36b",
+        "detail": "src_40d87774a3cf4605b12e81e9f4235746"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_712cfa3ce9284777adb37efae7293916",
+        "detail": "mem_c8369bf16f6f4530be976549ff53ac65"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_712cfa3ce9284777adb37efae7293916",
+        "detail": "src_40d87774a3cf4605b12e81e9f4235746"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_06cd87bd78d542c8a48340a4011d5efd",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_06d009d801784bce8266399213a6b36b",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_712cfa3ce9284777adb37efae7293916",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_138fbbd3db5d400a919a61a80b256725",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.4098972999490798,
+  "new_calls": [
+    {
+      "id": "call_8c679660a21344fcb351c39c0ab3eb5d",
+      "status": "committed",
+      "request_sha256": "7f3a18ae3f492b3f8a0f30561dbd8f302e51291f2011d2305cc5b1ff1f3c4eef",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 558,
+        "total_tokens": 610
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 155648,
+  "protocol_checks_passed": true
+}

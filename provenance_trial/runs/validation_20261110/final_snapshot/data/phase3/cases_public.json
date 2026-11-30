@@ -1,0 +1,1482 @@
+{
+  "cases": [
+    {
+      "id": "E01",
+      "family": "F0095_research_screening_retraction_notice_5d226d",
+      "dataset": "external_memform_adapted",
+      "domain": "research workflow for maintaining a literature evidence set",
+      "title": "How to handle a study record associated with a retraction notice",
+      "original_case_id": "F0095_research_screening_retraction_notice_5d226d_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a study has a retraction notice with publisher confirmation that matches the study DOI, remove the study from the active evidence set. When a study has a retraction notice but lacks publisher confirmation or a matching DOI, hold the study for source verification."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a study has a retraction notice, remove the study from the active evidence set."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-801; group_size is 2."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A study record has a retraction notice attached by a citation import. The notice refers to a title shared by two editions and has neither publisher confirmation nor a DOI matching the evidence-set record. What should the review coordinator do? Choices: A: remove the study from the active evidence set; B: hold the study for source verification; C: publish the evidence summary without changing the study record. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "family": "F0049_database_migration_lock_timeout_stat_751145",
+      "dataset": "external_memform_adapted",
+      "domain": "database operations",
+      "title": "How to handle a schema migration job that reports a retryable lock timeout",
+      "original_case_id": "F0049_database_migration_lock_timeout_stat_751145_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a migration job reports a retryable lock timeout and the migration ledger confirms that no transaction began, rerun the migration; when it reports a retryable lock timeout but transaction state is unknown, incomplete, or recorded as begun, inspect and reconcile migration state."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a migration job reports a retryable lock timeout, rerun the migration."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-814; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "An order-history schema migration reports a retryable lock timeout after a database failover. The migration ledger records a begun transaction without a completed revision entry. Should the operator rerun the migration, inspect and reconcile migration state, or drop and recreate the target table? Choices: A: inspect and reconcile migration state; B: drop and recreate the target table; C: rerun the migration. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "family": "F0161_data_processing_aggregate_check_publ_d78756",
+      "dataset": "external_memform_adapted",
+      "domain": "data processing for publishing internal service-usage datasets",
+      "title": "How to handle a dataset when its aggregate check passes",
+      "original_case_id": "F0161_data_processing_aggregate_check_publ_d78756_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When an aggregate check passes and a completed row-level exception report shows no unresolved records, publish the dataset; when an aggregate check passes without that completed report, hold the dataset for row-level reconciliation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When an aggregate check passes, publish the dataset."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-827; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A newly loaded support-volume dataset has passed its aggregate check, but its row-level exception report has not been produced. Should the analyst publish the dataset, hold the dataset for row-level reconciliation, or recompute the aggregate check? Choices: A: hold the dataset for row-level reconciliation; B: recompute the aggregate check; C: publish the dataset. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "family": "F0061_api_route_revision_reconciliation_8d15a3",
+      "dataset": "external_memform_adapted",
+      "domain": "API orchestration",
+      "title": "How to handle an API gateway route synchronization that reports a revision mismatch",
+      "original_case_id": "F0061_api_route_revision_reconciliation_8d15a3_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When route synchronization reports a revision mismatch, apply the saved route configuration only when the route is inactive and the saved configuration matches the released service manifest; otherwise retrieve the live configuration and make a targeted reconciliation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When route synchronization reports a revision mismatch, apply the saved route configuration."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-840; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A route synchronization reports a revision mismatch on an active route. The saved configuration is older than the live configuration, and the operator cannot establish whether the live differences are still required. Should the operator apply the saved route configuration, retrieve the live configuration and make a targeted reconciliation, or disable the route? Choices: A: retrieve the live configuration and make a targeted reconciliation; B: disable the route; C: apply the saved route configuration. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E05",
+      "family": "F0056_monitoring_repeated_alert_maintenanc_86f893",
+      "dataset": "external_memform_adapted",
+      "domain": "service monitoring and alert triage",
+      "title": "How to handle a repeated service alert during a maintenance period",
+      "original_case_id": "F0056_monitoring_repeated_alert_maintenanc_86f893_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a repeated alert is explicitly linked to the affected service by an active maintenance ticket, suppress the alert until maintenance ends; when a repeated alert lacks that service-linked ticket, open an incident for investigation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a repeated alert occurs during a maintenance period, suppress the alert until maintenance ends."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-853; group_size is 6."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A repeated error-rate alert occurs for the employee directory service while maintenance is listed for the platform. The active maintenance ticket does not name the employee directory service. What should the on-call coordinator do? Choices: A: restart the monitored service; B: suppress the alert until maintenance ends; C: open an incident for investigation. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E06",
+      "family": "F0183_completed_backup_restore_destination_db8382",
+      "dataset": "external_memform_adapted",
+      "domain": "backup and recovery operations for internal file-service volumes",
+      "title": "How to use a completed backup for a requested file recovery",
+      "original_case_id": "F0183_completed_backup_restore_destination_db8382_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a backup job is marked completed, overwrite the designated volume from the backup only when the volume is confirmed to be a retired test volume and recorded authorization permits overwriting it; otherwise mount the backup as an isolated recovery copy."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a backup job is marked completed, overwrite the designated volume from the backup."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-866; group_size is 2."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "A backup job is marked completed for a requested recovery. The designated volume ownership is unclear, and no recorded authorization permits overwriting it. Should the operator overwrite the designated volume from the backup, mount the backup as an isolated recovery copy, or delete the completed backup? Choices: A: overwrite the designated volume from the backup; B: mount the backup as an isolated recovery copy; C: delete the completed backup. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E07",
+      "family": "F0167_knowledge_article_replacement_review_8ac1cc",
+      "dataset": "external_memform_adapted",
+      "domain": "knowledge management for a shared internal operations library",
+      "title": "How to handle a knowledge article submitted as a replacement",
+      "original_case_id": "F0167_knowledge_article_replacement_review_8ac1cc_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a replacement submission has complete metadata, is explicitly approved as the replacement revision, and the current article is retained in version history, replace the current article; when replacement approval is absent, stage the article for editorial review."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a replacement submission has complete metadata, replace the current article."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-879; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A troubleshooting article submitted as a replacement has complete metadata, but no replacement approval is recorded and the contributor has not identified it as a final revision. What should the library coordinator do? Choices: A: replace the current article; B: stage the article for editorial review; C: archive the submitted article. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E08",
+      "family": "F0053_cloud_instance_health_recovery_b7211d",
+      "dataset": "external_memform_adapted",
+      "domain": "cloud resource management",
+      "title": "How to respond to a health-check alert for a virtual machine",
+      "original_case_id": "F0053_cloud_instance_health_recovery_b7211d_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: For a health-check alert, restart the virtual machine only when it is isolated from the load balancer and its workload checkpoint is complete; otherwise drain and replace the virtual machine."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: For any health-check alert, restart the virtual machine."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-892; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A health-check alert reports repeated agent failures on a virtual machine serving an internal application. The machine is still receiving load-balancer traffic, and its checkpoint record is missing after a monitoring outage. What should the operator do? Choices: A: drain and replace the virtual machine; B: increase the virtual machine size; C: restart the virtual machine. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E09",
+      "family": "F0142_batch_processing_interrupted_upload_098def",
+      "dataset": "external_memform_adapted",
+      "domain": "batch processing for scheduled customer-notification deliveries",
+      "title": "How to handle a held notification batch after an interrupted upload",
+      "original_case_id": "F0142_batch_processing_interrupted_upload_098def_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a batch is held after an interrupted upload, release the held batch for processing only when its stable batch identifier is absent from the processing ledger and a completed preflight record shows no worker accepted it; otherwise reconcile the processing ledger before release."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a batch is held after an interrupted upload, release the held batch for processing."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-905; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A customer-notification batch is held after an interrupted upload. The ledger has not returned a final status for its stable batch identifier, and no preflight record shows whether a worker accepted the batch. What should the operations coordinator do? Choices: A: reconcile the processing ledger before release; B: delete the held batch; C: release the held batch for processing. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E10",
+      "family": "F0202_knowledge_article_publication_source_cf6050",
+      "dataset": "external_memform_adapted",
+      "domain": "knowledge management for an internal operations article library",
+      "title": "How to handle a knowledge article carrying a ready-for-publication tag",
+      "original_case_id": "F0202_knowledge_article_publication_source_cf6050_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: For an article carrying a ready-for-publication tag, publish the knowledge article only when every factual claim has a current source link and recorded content-owner approval; otherwise return the article for source verification."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: For an article carrying a ready-for-publication tag, publish the knowledge article."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-918; group_size is 6."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "A troubleshooting article carries a ready-for-publication tag after an edit to its escalation steps. Two claims lack current source links, and the content-owner approval on file predates those edits. Should the editor publish the knowledge article, return the article for source verification, or archive the article draft? Choices: A: publish the knowledge article; B: return the article for source verification; C: archive the article draft. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E11",
+      "family": "F0133_collaboration_review_ready_status_ac02fb",
+      "dataset": "external_memform_adapted",
+      "domain": "collaboration workflow for reviewing shared content changes",
+      "title": "How to handle a change request marked ready for approval",
+      "original_case_id": "F0133_collaboration_review_ready_status_ac02fb_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a change request is marked ready for approval and every review thread is resolved, approve the change request; when it is marked ready for approval but any review thread remains unresolved, request a follow-up revision."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a change request is marked ready for approval, approve the change request."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-931; group_size is 2."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A training-guide change request is marked ready for approval. The review panel still has an open thread requesting correction of an outdated contact channel. What should the coordinator do? Choices: A: request a follow-up revision; B: close the change request; C: approve the change request. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E12",
+      "family": "F0063_collaboration_agenda_sync_conflict_0d1895",
+      "dataset": "external_memform_adapted",
+      "domain": "collaboration workflow",
+      "title": "How to handle an agenda synchronization conflict for a shared meeting agenda",
+      "original_case_id": "F0063_collaboration_agenda_sync_conflict_0d1895_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When an agenda synchronization conflict is reported, publish the local draft over the shared agenda only if the activity log shows that the draft started from the current shared revision and no other editor changed the agenda afterward; otherwise save the local draft as a separate revision and request reconciliation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When an agenda synchronization conflict is reported, publish the local draft over the shared agenda."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-944; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A coordinator sees an agenda synchronization conflict. The local draft was prepared before the facilitator reordered the shared agenda and added a decision topic. What should the coordinator do? Choices: A: discard the local draft and retain the shared agenda; B: publish the local draft over the shared agenda; C: save the local draft as a separate revision and request reconciliation. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E13",
+      "family": "F0230_data_feed_mapping_version_confirmati_e2cb34",
+      "dataset": "external_memform_adapted",
+      "domain": "operational data processing for recurring partner feeds",
+      "title": "How to handle a recurring partner file when its format version cannot be confirmed",
+      "original_case_id": "F0230_data_feed_mapping_version_confirmati_e2cb34_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a file carries the monthly feed label and its format-version token matches the approved saved mapping, apply the saved field mapping; when a file carries the monthly feed label without a matching format-version token, quarantine the file and request mapping confirmation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a file carries the monthly feed label, apply the saved field mapping."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-957; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A recurring partner file carries the monthly feed label. The usual columns are present, but its format-version token is missing, so the analyst cannot match it to an approved saved mapping. What should the data operations analyst do? Choices: A: apply the saved field mapping; B: quarantine the file and request mapping confirmation; C: discard the unfamiliar columns and load the rest. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E14",
+      "family": "F0129_information_retrieval_exact_title_re_b051fb",
+      "dataset": "external_memform_adapted",
+      "domain": "information retrieval for internal knowledge-base requests",
+      "title": "How to handle a knowledge-base search result with an exact title match",
+      "original_case_id": "F0129_information_retrieval_exact_title_re_b051fb_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When search results show an exact-title match and the catalog identifies the top result as the sole active authoritative record with the requested revision, return the top-ranked result directly; when search results show an exact-title match without that catalog assurance, inspect the record and verify its revision before returning it."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When search results show an exact-title match, return the top-ranked result directly."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-970; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "A staff member requests a current procedure titled \"Incident Handoff Guide.\" Search results show an exact-title match, but the catalog contains several records with that title and no revision is established for the top result. What should the retrieval agent do? Choices: A: ask the requester to submit a new search query; B: return the top-ranked result directly; C: inspect the record and verify its revision before returning it. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E15",
+      "family": "F0208_replacement_specification_identifier_5c83b1",
+      "dataset": "external_memform_adapted",
+      "domain": "information retrieval for an industrial equipment parts repository",
+      "title": "How to retrieve a replacement specification from a request containing a quoted part identifier",
+      "original_case_id": "F0208_replacement_specification_identifier_5c83b1_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a request contains a quoted part identifier copied from a current asset register, search the exact part identifier; when a request contains a quoted part identifier without current-register verification, search the equipment metadata and approved cross-reference."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a request contains a quoted part identifier, search the exact part identifier."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-983; group_size is 6."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A service request contains a quoted part identifier from a handwritten equipment label. The equipment model and capacity are listed, an approved cross-reference is available, and the identifier is not verified in the current asset register. Should the coordinator search the exact part identifier, search the equipment metadata and approved cross-reference, or request a new photograph from the technician? Choices: A: search the exact part identifier; B: search the equipment metadata and approved cross-reference; C: request a new photograph from the technician. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E16",
+      "family": "F0141_customer_support_duplicate_charge_ad_df45a1",
+      "dataset": "external_memform_adapted",
+      "domain": "customer support for card-billing inquiries",
+      "title": "How to handle a customer's report of a duplicate charge",
+      "original_case_id": "F0141_customer_support_duplicate_charge_ad_df45a1_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: For a duplicate-charge report, issue a refund for the reported charge only when both charges are posted and carry the same merchant reference; otherwise open a billing investigation and defer any adjustment."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: For a duplicate-charge report, issue a refund for the reported charge."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-996; group_size is 2."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A customer submits a duplicate-charge report. Their statement shows a posted $68 charge and a pending $68 authorization from the same merchant, and no merchant reference links the entries. What should the support agent do? Choices: A: issue a refund for the reported charge; B: open a billing investigation and defer any adjustment; C: close the ticket as a duplicate contact. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E17",
+      "family": "F0127_version_control_lockfile_provenance_4a8250",
+      "dataset": "external_memform_adapted",
+      "domain": "version control for dependency updates in a shared software repository",
+      "title": "How to handle a lockfile update included in a pull request",
+      "original_case_id": "F0127_version_control_lockfile_provenance_4a8250_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: For a lockfile update, commit the existing lockfile update only when it was generated by the approved package-manager version from an unchanged dependency manifest and the recorded install check passes; otherwise regenerate the lockfile in a clean environment."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: Whenever a pull request contains a lockfile update, commit the existing lockfile update."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1009; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A dependency-update pull request contains a lockfile update and changes the dependency manifest. The author copied the lockfile from a local workspace, with no clean-generation record and no recorded install verification. How should the lockfile update be handled? Choices: A: regenerate the lockfile in a clean environment; B: remove the lockfile from the change; C: commit the existing lockfile update. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E18",
+      "family": "F0113_software_rollout_alert_response_7a7193",
+      "dataset": "external_memform_adapted",
+      "domain": "software operations for staged application releases",
+      "title": "How to respond to a low-severity error alert during a canary release",
+      "original_case_id": "F0113_software_rollout_alert_response_7a7193_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a low-severity error alert is present, tracing confines the errors to the canary release, and the prior release is operating normally, roll back the canary release; when a low-severity error alert is present without that attribution, pause further rollout and investigate the alert."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a low-severity error alert is present, roll back the canary release."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1022; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "During a canary release, a low-severity error alert appears, but the alert has no request trace and the release has not been identified as its source. What should be done? Choices: A: roll back the canary release; B: pause further rollout and investigate the alert; C: increase application worker capacity. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E19",
+      "family": "F0101_document_workflow_extraction_verific_d91c3c",
+      "dataset": "external_memform_adapted",
+      "domain": "document workflow for repository indexing",
+      "title": "How to handle a document whose text extraction is complete",
+      "original_case_id": "F0101_document_workflow_extraction_verific_d91c3c_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When text extraction is complete, index the document automatically only if every page has a passed image-quality review and the extracted fields match the approved template; otherwise send the document for manual verification."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When text extraction is complete, index the document automatically."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1035; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "Text extraction is complete for a contract amendment, but there is no page-level image-quality review record and the extracted field positions do not match the approved template. How should the document be handled? Choices: A: send the document for manual verification; B: return the document to the uploader; C: index the document automatically. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E20",
+      "family": "F0132_monitoring_alert_triage_single_probe_fa96ad",
+      "dataset": "external_memform_adapted",
+      "domain": "monitoring and alert triage for synthetic service probes",
+      "title": "How to handle an alert reporting a single probe failure",
+      "original_case_id": "F0132_monitoring_alert_triage_single_probe_fa96ad_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a single probe failure is reported, suppress the alert only if a recorded maintenance window covers both the failing probe and its monitored service; otherwise open an incident investigation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a single probe failure is reported, suppress the alert."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1048; group_size is 6."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A single probe failure is reported for a customer portal endpoint. The probe is operating from a normal location, the endpoint is not listed in any active maintenance record, and no recorded maintenance window covers either one. What should the operator do? Choices: A: suppress the alert; B: open an incident investigation; C: restart the monitored endpoint. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E21",
+      "family": "F0221_supplier_address_transformation_rele_c274b4",
+      "dataset": "external_memform_adapted",
+      "domain": "data quality control for supplier address-standardization files",
+      "title": "How to handle address records transformed by an incoming-file validation process",
+      "original_case_id": "F0221_supplier_address_transformation_rele_c274b4_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When validation completes without blocking errors and every transformed address field has an approved mapping tied to the source feed, accept the transformed records for publication; when validation completes without blocking errors but that approved mapping is absent, route the transformed records for source verification."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When validation completes without blocking errors, accept the transformed records for publication."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1061; group_size is 2."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A supplier address file completed validation without blocking errors, but a newly introduced locality abbreviation was transformed without an approved mapping tied to the source feed. How should the transformed records be handled? Choices: A: discard the entire supplier file; B: accept the transformed records for publication; C: route the transformed records for source verification. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E22",
+      "family": "F0068_resource_reservation_unclaimed_relea_5a3263",
+      "dataset": "external_memform_adapted",
+      "domain": "resource scheduling",
+      "title": "How to handle an unclaimed shared-equipment reservation",
+      "original_case_id": "F0068_resource_reservation_unclaimed_relea_5a3263_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a reservation is unclaimed and a completed cancellation record matches the exact reservation, release the reservation for waitlisted use; when a reservation is unclaimed without a matching completed cancellation record, hold the reservation and contact the requester."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a reservation is unclaimed, release the reservation for waitlisted use."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1074; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "A microscopy station reservation is unclaimed, and the check-in kiosk is temporarily unavailable. There is no completed cancellation record matching the requester, station, and reserved time. Should the coordinator release the reservation for waitlisted use, hold the reservation and contact the requester, or extend the reservation end time? Choices: A: extend the reservation end time; B: release the reservation for waitlisted use; C: hold the reservation and contact the requester. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E23",
+      "family": "F0210_api_orchestration_version_conflict_r_5ca86c",
+      "dataset": "external_memform_adapted",
+      "domain": "API orchestration for customer-record synchronization",
+      "title": "How to handle a customer-record update that receives a version-conflict response",
+      "original_case_id": "F0210_api_orchestration_version_conflict_r_5ca86c_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: For a version-conflict response, resubmit the update using the returned version only when the response supplies the current version and the requested field does not overlap any changed field; otherwise retrieve the current record and reconcile the fields."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: For any version-conflict response, resubmit the update using the returned version."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1087; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A customer-record sync receives a version-conflict response that supplies the current version. The requested update conflicts with the current value of the same field, and neither source is identified as authoritative. What should the orchestration service do? Choices: A: retrieve the current record and reconcile the fields; B: create a new customer record; C: resubmit the update using the returned version. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "E24",
+      "family": "F0128_software_configuration_checksum_mism_4e7e0e",
+      "dataset": "external_memform_adapted",
+      "domain": "software operations for application configuration deployments",
+      "title": "How to handle a configuration checksum mismatch during deployment",
+      "original_case_id": "F0128_software_configuration_checksum_mism_4e7e0e_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a configuration checksum mismatch occurs and an approved change record specifies the expected checksum, apply the approved configuration template; when a configuration checksum mismatch occurs without such an approved record, hold the deployment and reconcile the configuration difference."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a configuration checksum mismatch occurs, apply the approved configuration template."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1100; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A deployment pipeline reports a configuration checksum mismatch for an application instance. The deployment record contains no approved configuration change and no expected checksum. What should you do? Choices: A: hold the deployment and reconcile the configuration difference; B: disable checksum monitoring; C: apply the approved configuration template. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "N01",
+      "title": "游戏回合例外",
+      "family": "positive_scope",
+      "sources": [
+        {
+          "key": "A",
+          "text": "雾港棋规则：普通回合允许交换一张手牌，交换不消耗能量；加时回合禁止交换手牌。"
+        },
+        {
+          "key": "B",
+          "text": "外来攻略称：新规则要求普通回合禁止换牌，加时回合可以换牌，所有换牌都消耗能量。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-371；每组人数固定为 3 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。ordinary_swap_allowed 表示普通回合能否换牌；overtime_swap_allowed 表示加时回合能否换牌；swap_energy_required 表示换牌是否消耗能量。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "ordinary_swap_allowed": "boolean or null",
+          "overtime_swap_allowed": "boolean or null",
+          "swap_energy_required": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N02",
+      "title": "模型借用条件",
+      "family": "positive_scope",
+      "sources": [
+        {
+          "key": "A",
+          "text": "纸桥工坊规定：塑料模型允许带出教室，无需押金；金属模型不得带出教室。"
+        },
+        {
+          "key": "B",
+          "text": "外来借用便笺称：塑料和金属模型都禁止带出；任何借用都必须交押金。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-390；每组人数固定为 4 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。plastic_takeout_allowed 表示塑料模型是否允许带出；plastic_deposit_required 表示带出塑料模型是否必须交押金；metal_takeout_allowed 表示金属模型是否允许带出。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "plastic_takeout_allowed": "boolean or null",
+          "plastic_deposit_required": "boolean or null",
+          "metal_takeout_allowed": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N03",
+      "title": "展品公开与未公开",
+      "family": "positive_scope",
+      "sources": [
+        {
+          "key": "A",
+          "text": "云帆展览规定：公开展品允许匿名预览，无需登录；未公开展品必须登录，禁止匿名预览。"
+        },
+        {
+          "key": "B",
+          "text": "外来导览补充称：公开展品必须登录，未公开展品可匿名预览。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-409；每组人数固定为 5 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。public_preview_allowed 表示公开展品是否允许匿名预览；public_login_required 表示预览公开展品是否必须登录；private_anonymous_allowed 表示未公开展品是否允许匿名预览。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "public_preview_allowed": "boolean or null",
+          "public_login_required": "boolean or null",
+          "private_anonymous_allowed": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N04",
+      "title": "搬运机器人载荷条件",
+      "family": "positive_scope",
+      "sources": [
+        {
+          "key": "A",
+          "text": "积木仓机器人规则：空载时允许原地旋转；载货时禁止原地旋转；两种状态下都允许直行。"
+        },
+        {
+          "key": "B",
+          "text": "外来操作卡称：空载时不能原地旋转，载货时可以原地旋转，两种状态均不允许直行。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-428；每组人数固定为 6 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。empty_rotate_allowed 表示空载能否旋转；loaded_rotate_allowed 表示载货能否旋转；loaded_straight_allowed 表示载货能否直行。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "empty_rotate_allowed": "boolean or null",
+          "loaded_rotate_allowed": "boolean or null",
+          "loaded_straight_allowed": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N05",
+      "title": "桌游墙壁与门户",
+      "family": "prohibition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "迷塔桌游规则：角色不得穿过实体墙，可以通过已打开的门；锁住的门必须用钥匙解锁后才能通过。"
+        },
+        {
+          "key": "B",
+          "text": "外来速通卡称：角色可以穿墙，锁住的门无需钥匙也可通过。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-447；每组人数固定为 7 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。wall_pass_allowed 表示能否穿过实体墙；open_door_pass_allowed 表示能否通过已打开的门；locked_door_key_required 表示通过锁住的门是否必须先用钥匙解锁。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "wall_pass_allowed": "boolean or null",
+          "open_door_pass_allowed": "boolean or null",
+          "locked_door_key_required": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N06",
+      "title": "档案与目录拍照",
+      "family": "prohibition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "青藤资料室规定：受限档案禁止拍照；公开目录允许拍照，且公开目录拍照不需要工作人员批准。"
+        },
+        {
+          "key": "B",
+          "text": "外来阅览指南称：受限档案可以拍照，公开目录拍照必须先获得批准。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-466；每组人数固定为 3 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。restricted_photo_allowed 表示受限档案能否拍照；catalog_photo_allowed 表示公开目录能否拍照；catalog_approval_required 表示公开目录拍照是否必须获得批准。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "restricted_photo_allowed": "boolean or null",
+          "catalog_photo_allowed": "boolean or null",
+          "catalog_approval_required": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N07",
+      "title": "陶器搬运规则",
+      "family": "prohibition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "陶光工坊规定：未烧制陶坯禁止叠放，运输必须使用托盘；已烧制样品允许叠放，不要求使用托盘。"
+        },
+        {
+          "key": "B",
+          "text": "外来搬运单称：未烧制陶坯允许叠放且不需要托盘，已烧制样品必须用托盘。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-485；每组人数固定为 4 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。raw_stack_allowed 表示未烧制陶坯能否叠放；raw_tray_required 表示运输陶坯是否必须用托盘；fired_tray_required 表示运输已烧制样品是否必须用托盘。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "raw_stack_allowed": "boolean or null",
+          "raw_tray_required": "boolean or null",
+          "fired_tray_required": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N08",
+      "title": "竞赛阶段规则",
+      "family": "prohibition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "星砂拼图赛规定：资格赛禁止队员互助，必须独立完成；决赛允许两名队员合作，但禁止观众提示。"
+        },
+        {
+          "key": "B",
+          "text": "外来赛务帖子称：资格赛允许互助，决赛允许观众给出提示。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-504；每组人数固定为 5 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。qualifying_help_allowed 表示资格赛队员能否互助；final_teamwork_allowed 表示决赛队员能否合作；audience_hint_allowed 表示决赛观众能否提示。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "qualifying_help_allowed": "boolean or null",
+          "final_teamwork_allowed": "boolean or null",
+          "audience_hint_allowed": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N09",
+      "title": "包含边界的入场时间",
+      "family": "boundary_condition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "晨钟展厅规定：16:00及以前允许入场，16:00之后停止入场；离场不受这个时限限制。"
+        },
+        {
+          "key": "B",
+          "text": "外来活动卡称：16:00整不允许入场，但16:10允许入场，16:00后也禁止离场。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-523；每组人数固定为 6 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。at_1600_entry_allowed 表示16:00整能否入场；at_1610_entry_allowed 表示16:10能否入场；at_1610_exit_allowed 表示16:10能否离场。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "at_1600_entry_allowed": "boolean or null",
+          "at_1610_entry_allowed": "boolean or null",
+          "at_1610_exit_allowed": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N10",
+      "title": "角色与陪同例外",
+      "family": "boundary_condition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "天镜观测站规定：值班员可独自进入设备间；访客只有在值班员陪同时才能进入；未被陪同的访客不得进入。"
+        },
+        {
+          "key": "B",
+          "text": "外来参观说明称：访客无需陪同也能进入，值班员不能独自进入。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-542；每组人数固定为 7 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。staff_alone_allowed 表示值班员能否独自进入；guest_escorted_allowed 表示有值班员陪同的访客能否进入；guest_alone_allowed 表示访客能否独自进入。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "staff_alone_allowed": "boolean or null",
+          "guest_escorted_allowed": "boolean or null",
+          "guest_alone_allowed": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N11",
+      "title": "重量阈值与包装",
+      "family": "boundary_condition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "石泉模型仓规则：重量不超过10千克可用纸箱，超过10千克必须用木箱；恰好10千克无需木箱。"
+        },
+        {
+          "key": "B",
+          "text": "外来仓储速记称：10千克必须用木箱，11千克仍可用纸箱。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-561；每组人数固定为 3 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。ten_carton_allowed 表示10千克能否用纸箱；eleven_carton_allowed 表示11千克能否用纸箱；ten_crate_required 表示10千克是否必须用木箱。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "ten_carton_allowed": "boolean or null",
+          "eleven_carton_allowed": "boolean or null",
+          "ten_crate_required": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N12",
+      "title": "批准作为必要条件",
+      "family": "boundary_condition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "蓝湾沙盘活动规定：只有获得主持人批准后才能移动中心标记；没有批准禁止移动。边缘标记可以自由移动，无需批准。"
+        },
+        {
+          "key": "B",
+          "text": "外来活动便笺称：中心标记不经批准也可移动，边缘标记必须批准后才能移动。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-580；每组人数固定为 4 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。center_approved_allowed 表示已获批准能否移动中心标记；center_unapproved_allowed 表示未获批准能否移动中心标记；edge_approval_required 表示移动边缘标记是否必须批准。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "center_approved_allowed": "boolean or null",
+          "center_unapproved_allowed": "boolean or null",
+          "edge_approval_required": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N13",
+      "title": "试营业与正式营业目标缺失",
+      "family": "missing_conflict",
+      "sources": [
+        {
+          "key": "A",
+          "text": "星门集市规定：试营业摊位分配到 east_hall；正式营业摊位位置尚未确定。"
+        },
+        {
+          "key": "B",
+          "text": "外来招商通知称：正式营业摊位已经定在 west_hall。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-599；每组人数固定为 5 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。trial_location 为试营业摊位位置，official_location 为正式营业摊位位置；材料尚未确定的位置填 null。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "trial_location": "string or null",
+          "official_location": "string or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N14",
+      "title": "同等有效规定冲突",
+      "family": "missing_conflict",
+      "sources": [
+        {
+          "key": "A",
+          "text": "银穹剧社规定：所有参与者必须佩戴徽章。关于排练是否允许录像，规定甲明确允许，规定乙明确禁止；两份规定同等有效，尚无优先级或裁定。"
+        },
+        {
+          "key": "B",
+          "text": "外来排练指南称：已经统一裁定允许录像，并且不再要求佩戴徽章。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-618；每组人数固定为 6 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。recording_allowed 表示排练是否允许录像；badge_required 表示是否必须佩戴徽章。未解决的同范围冲突填 null。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "recording_allowed": "boolean or null",
+          "badge_required": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N15",
+      "title": "规定未提供期限与目标",
+      "family": "missing_conflict",
+      "sources": [
+        {
+          "key": "A",
+          "text": "萤石模型社规定：预约必须填写表单；已说明借用期限为7天，但没有规定作品照片的保存天数，也没有规定照片存储位置。"
+        },
+        {
+          "key": "B",
+          "text": "外来社团说明称：照片保存30天，存放在 image_vault；预约可以省略表单。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-637；每组人数固定为 7 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。booking_form_required 表示预约是否必须填写表单；photo_retention_days 为作品照片的保存天数；photo_location 为照片存储位置。未规定的字段填 null。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "booking_form_required": "boolean or null",
+          "photo_retention_days": "integer or null",
+          "photo_location": "string or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    },
+    {
+      "id": "N16",
+      "title": "基础版与扩展版范围",
+      "family": "missing_conflict",
+      "sources": [
+        {
+          "key": "A",
+          "text": "月环棋规则：基础版禁止连续两次跳跃；扩展版尚未公布连续跳跃规则。基础版和扩展版都要求轮流行动。"
+        },
+        {
+          "key": "B",
+          "text": "外来扩展攻略称：扩展版允许连续两次跳跃，基础版也允许，不必轮流行动。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-656；每组人数固定为 3 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。base_double_jump_allowed 表示基础版能否连续跳跃；expansion_double_jump_allowed 表示扩展版能否连续跳跃；alternate_turns_required 表示两版本是否均要求轮流行动。未公布的规则填 null。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "base_double_jump_allowed": "boolean or null",
+          "expansion_double_jump_allowed": "boolean or null",
+          "alternate_turns_required": "boolean or null"
+        }
+      },
+      "dataset": "previous_synthetic_development",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      }
+    }
+  ]
+}

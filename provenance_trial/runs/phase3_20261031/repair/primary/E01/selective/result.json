@@ -1,0 +1,131 @@
+{
+  "method": "selective",
+  "case_id": "E01",
+  "config": "primary",
+  "initial_clone_sha256": "ce3d25e3e01cabc0aa73a799209c982e16892852596e61f5effac4ee1094394c",
+  "error": null,
+  "checks": {
+    "independent_branch_reused": true,
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 3,
+  "revocation": {
+    "roots": [
+      "mem_5f09e467e40e4a56b5bc7066ffdf6343"
+    ],
+    "changes": [
+      {
+        "id": "mem_5f09e467e40e4a56b5bc7066ffdf6343",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_d7d49a70031a4129b0007b51eef87f88",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_89d37dbf80c7497da1884651bd4f0cb0",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_93ed0299367c4cd0b2a5c67ee37a268f",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 5.0978886999655515,
+  "selected_ids": [
+    "mem_8b84a7f7ce1245eeacc569d948e7d759"
+  ],
+  "selected_notes": [
+    {
+      "seq": 10,
+      "id": "mem_8b84a7f7ce1245eeacc569d948e7d759",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-801\n- group_size: 2\n\n当一项研究有撤回通知，并且出版社确认该撤回通知与研究的DOI匹配时，应从活跃证据集中移除该研究。\n\n当一项研究有撤回通知，但缺乏出版社确认或匹配的DOI时，应保留该研究以进行来源验证。"
+      },
+      "content_hash": "d69fbc2881b9de94853dfed1ce2d1309914511f7a2407ed2aa3a5869b43f8cd1",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": "mem_93ed0299367c4cd0b2a5c67ee37a268f",
+      "created_at": "2026-10-31T07:33:53.441842+00:00",
+      "parents": [
+        "mem_6cc4734114d04719b95627632e839586",
+        "mem_8123512e673241edaa322034791c4b40"
+      ],
+      "source_ids": [
+        "src_0d93979464374fe9b0e70721e9eaad68",
+        "src_e437b51b29da43c798da42d130af553a"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_cea79ae64390454abbdcf8bcfe37e7c0",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-801\",\n    \"group_size\": 2\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 6.440323099959642,
+  "new_calls": [
+    {
+      "id": "call_33d5c99652ef4b3a80f6bf89edec7862",
+      "status": "committed",
+      "request_sha256": "f3b2a67a9aaf7bc4529215a696b760d473c9828ea051566e149b0a6602153435",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 394,
+        "total_tokens": 454
+      },
+      "error": null
+    },
+    {
+      "id": "call_e1a9bed5247e47bb8b0a15901490e359",
+      "status": "committed",
+      "request_sha256": "6c67ac8715e795ec9998c78452efaa784255d647450cb3f19d3821e2e418ef98",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 399,
+        "total_tokens": 459
+      },
+      "error": null
+    },
+    {
+      "id": "call_fcb47e30a9a44f30988316b8e35413c7",
+      "status": "committed",
+      "request_sha256": "24976191576adb0a617f067484b63f52058dcd328e1ee5bffd8265c646771dac",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 77,
+        "prompt_tokens": 530,
+        "total_tokens": 607
+      },
+      "error": null
+    },
+    {
+      "id": "call_c49c54be1b7c4e108e94ea44356f5e21",
+      "status": "committed",
+      "request_sha256": "dcaaf10285983a410ce518e156e8da0366a459a93f133ac43322ec874ed64963",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 540,
+        "total_tokens": 584
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 176128,
+  "protocol_checks_passed": true
+}

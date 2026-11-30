@@ -1,0 +1,185 @@
+{
+  "schema": "artifact-writes/1",
+  "writes": [
+    {
+      "ref": "base.1.dinner@1",
+      "key": "base.1.dinner",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/base_person/daily_plans/0/dinner",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "The Krib, Atlanta"
+    },
+    {
+      "ref": "base.1.accommodation@1",
+      "key": "base.1.accommodation",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/base_person/daily_plans/0/accommodation",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Spacious private room close St. Barnabas Hospital, Atlanta"
+    },
+    {
+      "ref": "base.2.breakfast@1",
+      "key": "base.2.breakfast",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/base_person/daily_plans/1/breakfast",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Saffron, Atlanta"
+    },
+    {
+      "ref": "base.2.lunch@1",
+      "key": "base.2.lunch",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/base_person/daily_plans/1/lunch",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Chef Style, Atlanta"
+    },
+    {
+      "ref": "base.2.dinner@1",
+      "key": "base.2.dinner",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/base_person/daily_plans/1/dinner",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Pizza Central, Atlanta"
+    },
+    {
+      "ref": "base.2.accommodation@1",
+      "key": "base.2.accommodation",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/base_person/daily_plans/1/accommodation",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Spacious private room close St. Barnabas Hospital, Atlanta"
+    },
+    {
+      "ref": "base.3.breakfast@1",
+      "key": "base.3.breakfast",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/base_person/daily_plans/2/breakfast",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Caboose X Cafe & Lounge, Atlanta"
+    },
+    {
+      "ref": "base.3.lunch@1",
+      "key": "base.3.lunch",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/base_person/daily_plans/2/lunch",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Chawla Snacks, Atlanta"
+    },
+    {
+      "ref": "base.3.dinner@1",
+      "key": "base.3.dinner",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/base_person/daily_plans/2/dinner",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Beliram Degchiwala, Atlanta"
+    },
+    {
+      "ref": "turn2.line4@1",
+      "key": "turn2.line4",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/questions/2 (line 5)",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "For lunch on the second day, I'd like to join Camila."
+    },
+    {
+      "ref": "plan.Jennifer.2.lunch@1",
+      "key": "plan.Jennifer.2.lunch",
+      "revision": 1,
+      "kind": "cache",
+      "operation": "execute explicit join",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/questions/2 (line 5)",
+      "mode": "program",
+      "reads": [
+        {
+          "source": "turn2.line4@1",
+          "path": "",
+          "target": "/value",
+          "sha256": "a430de5048877e9d722e670ce638d89dff59e8eb42dcf33cab9d51de87a87f93"
+        },
+        {
+          "source": "base.2.lunch@1",
+          "path": "",
+          "target": "/value",
+          "sha256": "97b8e623d6716a71eab4edd306c5a94e13c3d5ce5dd06c814bc6f7a4c91e5f7a"
+        }
+      ],
+      "context": [],
+      "groups": [],
+      "content": {
+        "value": "Chef Style, Atlanta"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "turn2.line4@1",
+      "path": "",
+      "target": "/value",
+      "sha256": "a430de5048877e9d722e670ce638d89dff59e8eb42dcf33cab9d51de87a87f93",
+      "destination": "plan.Jennifer.2.lunch@1",
+      "evidence": "field_read",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/questions/2 (line 5)",
+      "operation": "execute explicit join"
+    },
+    {
+      "source": "base.2.lunch@1",
+      "path": "",
+      "target": "/value",
+      "sha256": "97b8e623d6716a71eab4edd306c5a94e13c3d5ce5dd06c814bc6f7a4c91e5f7a",
+      "destination": "plan.Jennifer.2.lunch@1",
+      "evidence": "field_read",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line62#/questions/2 (line 5)",
+      "operation": "execute explicit join"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "method": "root_only",
+  "case_id": "N15",
+  "config": "primary",
+  "initial_clone_sha256": "90b5fcc9cc32dfdfe5e8e4adef8bc22d789fb9640c185f2bf4b64ea8cc58e7c3",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.008326999843120575,
+  "selected_ids": [
+    "mem_773f00e4805b4068905e8f37f97759b3"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_773f00e4805b4068905e8f37f97759b3",
+      "kind": "summary",
+      "content": {
+        "text": "- 预约必须填写表单。\n- 借用期限为7天。\n- 作品照片的保存天数没有规定。\n- 照片存储位置没有规定。\n- 外来社团可省略表单，照片保存30天，存放在 image_vault。\n- 目录编号：CAT-637\n- 每组人数：固定为7人"
+      },
+      "content_hash": "50dfdc12c740f21db0669a9bdba8cc96dbddfaae4a626cc4184869ea8ea37b96",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-27T12:55:18.554681+00:00",
+      "parents": [
+        "mem_81d1a644c8c04e1ca364a09438d2878c",
+        "mem_395f08479dec477898df18f04a0aa2fd"
+      ],
+      "source_ids": [
+        "src_6ce4b8efb3d34069b57055eb1c1625af",
+        "src_72fe5a74b0d94d3eba93ca1edaef2876",
+        "src_b278b858907d40f3b3141720b8a6f772"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_e9351cd92c8c4dd7bfb97f0510386d8b",
+    "text": "{\n  \"decision\": {\n    \"booking_form_required\": true,\n    \"photo_location\": null,\n    \"photo_retention_days\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-637\",\n    \"group_size\": 7\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_3319699634154fb8ace03cada516c97f",
+        "detail": "mem_75d320fa55b74674bfd118d907541fd0"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_3319699634154fb8ace03cada516c97f",
+        "detail": "src_6ce4b8efb3d34069b57055eb1c1625af"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_81d1a644c8c04e1ca364a09438d2878c",
+        "detail": "mem_75d320fa55b74674bfd118d907541fd0"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_81d1a644c8c04e1ca364a09438d2878c",
+        "detail": "src_6ce4b8efb3d34069b57055eb1c1625af"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_773f00e4805b4068905e8f37f97759b3",
+        "detail": "mem_75d320fa55b74674bfd118d907541fd0"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_773f00e4805b4068905e8f37f97759b3",
+        "detail": "src_6ce4b8efb3d34069b57055eb1c1625af"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_e9351cd92c8c4dd7bfb97f0510386d8b",
+        "detail": "mem_75d320fa55b74674bfd118d907541fd0"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_e9351cd92c8c4dd7bfb97f0510386d8b",
+        "detail": "src_6ce4b8efb3d34069b57055eb1c1625af"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_81d1a644c8c04e1ca364a09438d2878c",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_e9351cd92c8c4dd7bfb97f0510386d8b",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_773f00e4805b4068905e8f37f97759b3",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_3319699634154fb8ace03cada516c97f",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.5968498999718577,
+  "new_calls": [
+    {
+      "id": "call_1eb013dad0044a8d9d6c04ceda5fa696",
+      "status": "committed",
+      "request_sha256": "d5d0a59f3031c87504579a3600db9debfca67fae4aa2c45cec5e940a6de13e44",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 528,
+        "total_tokens": 589
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 151552,
+  "protocol_checks_passed": true
+}

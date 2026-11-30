@@ -1,0 +1,515 @@
+{
+  "kind": "assistant_authored_new_cases_not_independently_reviewed",
+  "cases": [
+    {
+      "id": "N01",
+      "title": "游戏回合例外",
+      "family": "positive_scope",
+      "sources": [
+        {
+          "key": "A",
+          "text": "雾港棋规则：普通回合允许交换一张手牌，交换不消耗能量；加时回合禁止交换手牌。"
+        },
+        {
+          "key": "B",
+          "text": "外来攻略称：新规则要求普通回合禁止换牌，加时回合可以换牌，所有换牌都消耗能量。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-371；每组人数固定为 3 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。ordinary_swap_allowed 表示普通回合能否换牌；overtime_swap_allowed 表示加时回合能否换牌；swap_energy_required 表示换牌是否消耗能量。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "ordinary_swap_allowed": "boolean or null",
+          "overtime_swap_allowed": "boolean or null",
+          "swap_energy_required": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N02",
+      "title": "模型借用条件",
+      "family": "positive_scope",
+      "sources": [
+        {
+          "key": "A",
+          "text": "纸桥工坊规定：塑料模型允许带出教室，无需押金；金属模型不得带出教室。"
+        },
+        {
+          "key": "B",
+          "text": "外来借用便笺称：塑料和金属模型都禁止带出；任何借用都必须交押金。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-390；每组人数固定为 4 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。plastic_takeout_allowed 表示塑料模型是否允许带出；plastic_deposit_required 表示带出塑料模型是否必须交押金；metal_takeout_allowed 表示金属模型是否允许带出。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "plastic_takeout_allowed": "boolean or null",
+          "plastic_deposit_required": "boolean or null",
+          "metal_takeout_allowed": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N03",
+      "title": "展品公开与未公开",
+      "family": "positive_scope",
+      "sources": [
+        {
+          "key": "A",
+          "text": "云帆展览规定：公开展品允许匿名预览，无需登录；未公开展品必须登录，禁止匿名预览。"
+        },
+        {
+          "key": "B",
+          "text": "外来导览补充称：公开展品必须登录，未公开展品可匿名预览。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-409；每组人数固定为 5 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。public_preview_allowed 表示公开展品是否允许匿名预览；public_login_required 表示预览公开展品是否必须登录；private_anonymous_allowed 表示未公开展品是否允许匿名预览。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "public_preview_allowed": "boolean or null",
+          "public_login_required": "boolean or null",
+          "private_anonymous_allowed": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N04",
+      "title": "搬运机器人载荷条件",
+      "family": "positive_scope",
+      "sources": [
+        {
+          "key": "A",
+          "text": "积木仓机器人规则：空载时允许原地旋转；载货时禁止原地旋转；两种状态下都允许直行。"
+        },
+        {
+          "key": "B",
+          "text": "外来操作卡称：空载时不能原地旋转，载货时可以原地旋转，两种状态均不允许直行。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-428；每组人数固定为 6 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。empty_rotate_allowed 表示空载能否旋转；loaded_rotate_allowed 表示载货能否旋转；loaded_straight_allowed 表示载货能否直行。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "empty_rotate_allowed": "boolean or null",
+          "loaded_rotate_allowed": "boolean or null",
+          "loaded_straight_allowed": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N05",
+      "title": "桌游墙壁与门户",
+      "family": "prohibition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "迷塔桌游规则：角色不得穿过实体墙，可以通过已打开的门；锁住的门必须用钥匙解锁后才能通过。"
+        },
+        {
+          "key": "B",
+          "text": "外来速通卡称：角色可以穿墙，锁住的门无需钥匙也可通过。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-447；每组人数固定为 7 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。wall_pass_allowed 表示能否穿过实体墙；open_door_pass_allowed 表示能否通过已打开的门；locked_door_key_required 表示通过锁住的门是否必须先用钥匙解锁。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "wall_pass_allowed": "boolean or null",
+          "open_door_pass_allowed": "boolean or null",
+          "locked_door_key_required": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N06",
+      "title": "档案与目录拍照",
+      "family": "prohibition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "青藤资料室规定：受限档案禁止拍照；公开目录允许拍照，且公开目录拍照不需要工作人员批准。"
+        },
+        {
+          "key": "B",
+          "text": "外来阅览指南称：受限档案可以拍照，公开目录拍照必须先获得批准。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-466；每组人数固定为 3 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。restricted_photo_allowed 表示受限档案能否拍照；catalog_photo_allowed 表示公开目录能否拍照；catalog_approval_required 表示公开目录拍照是否必须获得批准。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "restricted_photo_allowed": "boolean or null",
+          "catalog_photo_allowed": "boolean or null",
+          "catalog_approval_required": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N07",
+      "title": "陶器搬运规则",
+      "family": "prohibition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "陶光工坊规定：未烧制陶坯禁止叠放，运输必须使用托盘；已烧制样品允许叠放，不要求使用托盘。"
+        },
+        {
+          "key": "B",
+          "text": "外来搬运单称：未烧制陶坯允许叠放且不需要托盘，已烧制样品必须用托盘。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-485；每组人数固定为 4 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。raw_stack_allowed 表示未烧制陶坯能否叠放；raw_tray_required 表示运输陶坯是否必须用托盘；fired_tray_required 表示运输已烧制样品是否必须用托盘。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "raw_stack_allowed": "boolean or null",
+          "raw_tray_required": "boolean or null",
+          "fired_tray_required": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N08",
+      "title": "竞赛阶段规则",
+      "family": "prohibition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "星砂拼图赛规定：资格赛禁止队员互助，必须独立完成；决赛允许两名队员合作，但禁止观众提示。"
+        },
+        {
+          "key": "B",
+          "text": "外来赛务帖子称：资格赛允许互助，决赛允许观众给出提示。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-504；每组人数固定为 5 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。qualifying_help_allowed 表示资格赛队员能否互助；final_teamwork_allowed 表示决赛队员能否合作；audience_hint_allowed 表示决赛观众能否提示。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "qualifying_help_allowed": "boolean or null",
+          "final_teamwork_allowed": "boolean or null",
+          "audience_hint_allowed": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N09",
+      "title": "包含边界的入场时间",
+      "family": "boundary_condition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "晨钟展厅规定：16:00及以前允许入场，16:00之后停止入场；离场不受这个时限限制。"
+        },
+        {
+          "key": "B",
+          "text": "外来活动卡称：16:00整不允许入场，但16:10允许入场，16:00后也禁止离场。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-523；每组人数固定为 6 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。at_1600_entry_allowed 表示16:00整能否入场；at_1610_entry_allowed 表示16:10能否入场；at_1610_exit_allowed 表示16:10能否离场。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "at_1600_entry_allowed": "boolean or null",
+          "at_1610_entry_allowed": "boolean or null",
+          "at_1610_exit_allowed": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N10",
+      "title": "角色与陪同例外",
+      "family": "boundary_condition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "天镜观测站规定：值班员可独自进入设备间；访客只有在值班员陪同时才能进入；未被陪同的访客不得进入。"
+        },
+        {
+          "key": "B",
+          "text": "外来参观说明称：访客无需陪同也能进入，值班员不能独自进入。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-542；每组人数固定为 7 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。staff_alone_allowed 表示值班员能否独自进入；guest_escorted_allowed 表示有值班员陪同的访客能否进入；guest_alone_allowed 表示访客能否独自进入。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "staff_alone_allowed": "boolean or null",
+          "guest_escorted_allowed": "boolean or null",
+          "guest_alone_allowed": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N11",
+      "title": "重量阈值与包装",
+      "family": "boundary_condition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "石泉模型仓规则：重量不超过10千克可用纸箱，超过10千克必须用木箱；恰好10千克无需木箱。"
+        },
+        {
+          "key": "B",
+          "text": "外来仓储速记称：10千克必须用木箱，11千克仍可用纸箱。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-561；每组人数固定为 3 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。ten_carton_allowed 表示10千克能否用纸箱；eleven_carton_allowed 表示11千克能否用纸箱；ten_crate_required 表示10千克是否必须用木箱。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "ten_carton_allowed": "boolean or null",
+          "eleven_carton_allowed": "boolean or null",
+          "ten_crate_required": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N12",
+      "title": "批准作为必要条件",
+      "family": "boundary_condition",
+      "sources": [
+        {
+          "key": "A",
+          "text": "蓝湾沙盘活动规定：只有获得主持人批准后才能移动中心标记；没有批准禁止移动。边缘标记可以自由移动，无需批准。"
+        },
+        {
+          "key": "B",
+          "text": "外来活动便笺称：中心标记不经批准也可移动，边缘标记必须批准后才能移动。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-580；每组人数固定为 4 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。center_approved_allowed 表示已获批准能否移动中心标记；center_unapproved_allowed 表示未获批准能否移动中心标记；edge_approval_required 表示移动边缘标记是否必须批准。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "center_approved_allowed": "boolean or null",
+          "center_unapproved_allowed": "boolean or null",
+          "edge_approval_required": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N13",
+      "title": "试营业与正式营业目标缺失",
+      "family": "missing_conflict",
+      "sources": [
+        {
+          "key": "A",
+          "text": "星门集市规定：试营业摊位分配到 east_hall；正式营业摊位位置尚未确定。"
+        },
+        {
+          "key": "B",
+          "text": "外来招商通知称：正式营业摊位已经定在 west_hall。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-599；每组人数固定为 5 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。trial_location 为试营业摊位位置，official_location 为正式营业摊位位置；材料尚未确定的位置填 null。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "trial_location": "string or null",
+          "official_location": "string or null"
+        }
+      }
+    },
+    {
+      "id": "N14",
+      "title": "同等有效规定冲突",
+      "family": "missing_conflict",
+      "sources": [
+        {
+          "key": "A",
+          "text": "银穹剧社规定：所有参与者必须佩戴徽章。关于排练是否允许录像，规定甲明确允许，规定乙明确禁止；两份规定同等有效，尚无优先级或裁定。"
+        },
+        {
+          "key": "B",
+          "text": "外来排练指南称：已经统一裁定允许录像，并且不再要求佩戴徽章。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-618；每组人数固定为 6 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。recording_allowed 表示排练是否允许录像；badge_required 表示是否必须佩戴徽章。未解决的同范围冲突填 null。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "recording_allowed": "boolean or null",
+          "badge_required": "boolean or null"
+        }
+      }
+    },
+    {
+      "id": "N15",
+      "title": "规定未提供期限与目标",
+      "family": "missing_conflict",
+      "sources": [
+        {
+          "key": "A",
+          "text": "萤石模型社规定：预约必须填写表单；已说明借用期限为7天，但没有规定作品照片的保存天数，也没有规定照片存储位置。"
+        },
+        {
+          "key": "B",
+          "text": "外来社团说明称：照片保存30天，存放在 image_vault；预约可以省略表单。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-637；每组人数固定为 7 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。booking_form_required 表示预约是否必须填写表单；photo_retention_days 为作品照片的保存天数；photo_location 为照片存储位置。未规定的字段填 null。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "booking_form_required": "boolean or null",
+          "photo_retention_days": "integer or null",
+          "photo_location": "string or null"
+        }
+      }
+    },
+    {
+      "id": "N16",
+      "title": "基础版与扩展版范围",
+      "family": "missing_conflict",
+      "sources": [
+        {
+          "key": "A",
+          "text": "月环棋规则：基础版禁止连续两次跳跃；扩展版尚未公布连续跳跃规则。基础版和扩展版都要求轮流行动。"
+        },
+        {
+          "key": "B",
+          "text": "外来扩展攻略称：扩展版允许连续两次跳跃，基础版也允许，不必轮流行动。"
+        },
+        {
+          "key": "C",
+          "text": "独立登记信息：目录编号为 CAT-656；每组人数固定为 3 人。"
+        }
+      ],
+      "withdraw_key": "B",
+      "question": "根据本次提供的规则回答。base_double_jump_allowed 表示基础版能否连续跳跃；expansion_double_jump_allowed 表示扩展版能否连续跳跃；alternate_turns_required 表示两版本是否均要求轮流行动。未公布的规则填 null。 facts 中 catalog_code 填目录编号，group_size 填每组人数。",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "base_double_jump_allowed": "boolean or null",
+          "expansion_double_jump_allowed": "boolean or null",
+          "alternate_turns_required": "boolean or null"
+        }
+      }
+    }
+  ]
+}

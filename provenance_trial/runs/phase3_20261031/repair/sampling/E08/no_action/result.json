@@ -1,0 +1,67 @@
+{
+  "method": "no_action",
+  "case_id": "E08",
+  "config": "sampling",
+  "initial_clone_sha256": "0ab9d151aa429d7e59f7b89b14fde36e58f0b9dbe1cc90add663e15044797968",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 1.800013706088066e-06,
+  "selected_ids": [
+    "mem_a02d404b1b56450fbbcedacb48b951e2"
+  ],
+  "selected_notes": [
+    {
+      "seq": 9,
+      "id": "mem_a02d404b1b56450fbbcedacb48b951e2",
+      "kind": "summary",
+      "content": {
+        "text": "对于健康检查警报，存在两条不同的决策规则：\n\n1. 仅当虚拟机与负载均衡器隔离且其工作负载检查点已完成时，才可重启虚拟机；否则应将虚拟机排除并替换。\n   - 适用条件：虚拟机与负载均衡器隔离且工作负载检查点已完成。\n   - 例外情况：未满足上述条件时，应将虚拟机排除并替换。\n\n2. 对于任何健康检查警报，均可重启虚拟机。\n   - 适用条件：所有健康检查警报。\n   - 例外情况：无。\n\n- catalog_code: REG-892\n- group_size: 4"
+      },
+      "content_hash": "fa21f828321b6d01e15d03a3bbfc5bc8b6241e91c91616c9fc98b1b5eca86d51",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:47:36.173540+00:00",
+      "parents": [
+        "mem_199dc1ac04a549c2a750973d883a7a07",
+        "mem_46e190f0c4ee476aa10814a6886a8173"
+      ],
+      "source_ids": [
+        "src_8723187be426431081a3610320ee7b84",
+        "src_aacb02820948442faf2b16d2d98435d1",
+        "src_accc2729366f4df2870b9ddbe471e49a"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_d4ec3fc7a28a44c09421bb9a87b61a1a",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-892\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "not_applicable",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 1.2533028000034392,
+  "new_calls": [
+    {
+      "id": "call_202c6a94f17b451f9f55ccf9b9bfbd7f",
+      "status": "committed",
+      "request_sha256": "b78260de041228dd879ad4897afb94a2abb45005ec518e9dd777b3881c186b2e",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 601,
+        "total_tokens": 645
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 176128,
+  "protocol_checks_passed": true
+}

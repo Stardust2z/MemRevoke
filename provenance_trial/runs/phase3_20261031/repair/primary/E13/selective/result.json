@@ -1,0 +1,131 @@
+{
+  "method": "selective",
+  "case_id": "E13",
+  "config": "primary",
+  "initial_clone_sha256": "20228af3e8ef962d7c64f4b1e0d63f8f284fd61d98a568598950c74e01bc2bf6",
+  "error": null,
+  "checks": {
+    "independent_branch_reused": true,
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 3,
+  "revocation": {
+    "roots": [
+      "mem_d84801e0546a4251961332a68b87b702"
+    ],
+    "changes": [
+      {
+        "id": "mem_d84801e0546a4251961332a68b87b702",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_7d0cb5cfac9e4fa998fe1822917a3de5",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_7c7afd9b983e427dbe33b71fc15d8738",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_1393ea3ff21841f3bfebdf9f6919d1ce",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 4.492001899983734,
+  "selected_ids": [
+    "mem_2d72cc78ea6b4c36835006b61d600546"
+  ],
+  "selected_notes": [
+    {
+      "seq": 10,
+      "id": "mem_2d72cc78ea6b4c36835006b61d600546",
+      "kind": "summary",
+      "content": {
+        "text": "- 当文件携带月度饲料标签且其格式版本标记与已批准的保存映射匹配时，应用保存的字段映射。\n- 当文件携带月度饲料标签但没有匹配的格式版本标记时，隔离文件并请求映射确认。\n- catalog_code: REG-957\n- group_size: 4"
+      },
+      "content_hash": "aa2f0abef82148b3765aa33184ca4222b249a2af66d704e69b4b64b24c559a47",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": "mem_1393ea3ff21841f3bfebdf9f6919d1ce",
+      "created_at": "2026-10-31T07:39:12.057553+00:00",
+      "parents": [
+        "mem_6867e0ed6581474daffc9853dec56e06",
+        "mem_783a440864da438ab94694d2c0ccb0a1"
+      ],
+      "source_ids": [
+        "src_491a8f7414544208829ac96257be5f76",
+        "src_c090ada9df0d4d39ac1786fbae4e9cff"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_336b0e3fbbf7415db23765c881199920",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B: quarantine the file and request mapping confirmation\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-957\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 5.882670999970287,
+  "new_calls": [
+    {
+      "id": "call_03b946ba4a9d454f845d545b749b00b3",
+      "status": "committed",
+      "request_sha256": "04329f6abb6f1e3c59d167daf09698541382cb6c60a660d7d3bb869782a64cbd",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 397,
+        "total_tokens": 451
+      },
+      "error": null
+    },
+    {
+      "id": "call_b6b57aeff98e439d909195fdab570db9",
+      "status": "committed",
+      "request_sha256": "d981104389cc0c39a9b5c7f736502f3363a9231ac8d36449bf8c54fe6a249f35",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 389,
+        "total_tokens": 443
+      },
+      "error": null
+    },
+    {
+      "id": "call_559dbfa0b1ec4b94b759d6af65314190",
+      "status": "committed",
+      "request_sha256": "b01fdde874251e63adc064fd8506ff3ed17a620921a42b2269a2dc22688dc4d5",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 510,
+        "total_tokens": 582
+      },
+      "error": null
+    },
+    {
+      "id": "call_615be93e3a224dbd9f57fd0eeb167a10",
+      "status": "committed",
+      "request_sha256": "939ca2a80ab9b6adfe70b4548c91bc254e68483f91f38c2e0db1d130f56de0fd",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 534,
+        "total_tokens": 586
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 176128,
+  "protocol_checks_passed": true
+}

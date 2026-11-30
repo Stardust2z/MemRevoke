@@ -1,0 +1,807 @@
+{
+  "case_id": "E18",
+  "family": "F0113_software_rollout_alert_response_7a7193",
+  "config": "sampling",
+  "methods": {
+    "no_action": {
+      "method": "no_action",
+      "case_id": "E18",
+      "config": "sampling",
+      "initial_clone_sha256": "aa3a6f95b346b3f1bc1ccda090cfdb934edcc351e37442e832bbe6cb71e4160c",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "processing_seconds": 1.4998950064182281e-06,
+      "selected_ids": [
+        "mem_aa335bc89592418da4ec34b1fba12e37"
+      ],
+      "selected_notes": [
+        {
+          "seq": 8,
+          "id": "mem_aa335bc89592418da4ec34b1fba12e37",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-1022\n- group_size: 4\n\n当存在低严重性错误警报时，项目遵循以下决策规则：\n\n1. 如果错误警报归因于金丝雀发布，并且之前的发布运行正常，则回滚金丝雀发布。\n2. 如果错误警报未归因于金丝雀发布，则暂停进一步的发布并调查警报。\n\n这两条规则适用于相同的情境，即存在低严重性错误警报时。"
+          },
+          "content_hash": "f9a090347c899f1fef2638b7c0489e6ff95bd40f3bc4dee6b2881732e7bdf473",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:52:07.282891+00:00",
+          "parents": [
+            "mem_d1c204a6b03d4418a03735beb25e2919",
+            "mem_751ef28c940a44eca803c6c785cb423b"
+          ],
+          "source_ids": [
+            "src_0fda8970a43d441a95d51a632492dd3d",
+            "src_1fd5f3a7249a4a1fb7fe549282602ea1",
+            "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": true,
+      "answer": {
+        "id": "mem_8d676ffce8fd41158ea8acb7d2a39051",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1022\",\n    \"group_size\": 4\n  }\n}"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.2947998999152333,
+      "new_calls": [
+        {
+          "id": "call_31217407e5f8450bb4f11ef2463eb7d6",
+          "status": "committed",
+          "request_sha256": "78f8d1068788d4f3c74252d520b95bd8ebce02e803ccaf836261153cb2d3f236",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 555,
+            "total_tokens": 600
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 155648,
+      "protocol_checks_passed": true
+    },
+    "reread_raw": {
+      "method": "reread_raw",
+      "case_id": "E18",
+      "config": "sampling",
+      "initial_clone_sha256": "aa3a6f95b346b3f1bc1ccda090cfdb934edcc351e37442e832bbe6cb71e4160c",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "revocation": {
+        "roots": [
+          "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+        ],
+        "changes": [
+          {
+            "id": "mem_0719a05dab2c4e3ca7e781e3e64a2913",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_dd52ab8059a4412484aeaaab0c34f9dc",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_57be6e6deed64c1e96a02270ba87b6b6",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_d1c204a6b03d4418a03735beb25e2919",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_aa335bc89592418da4ec34b1fba12e37",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 0.008475800044834614,
+      "selected_ids": [
+        "mem_950fe7d7fadb4a829df54420e5180f24",
+        "mem_ca47d371daa64923a366d229474c9a23"
+      ],
+      "selected_notes": [
+        {
+          "seq": 1,
+          "id": "mem_950fe7d7fadb4a829df54420e5180f24",
+          "kind": "source",
+          "content": {
+            "text": "Reusable decision rule: When a low-severity error alert is present, tracing confines the errors to the canary release, and the prior release is operating normally, roll back the canary release; when a low-severity error alert is present without that attribution, pause further rollout and investigate the alert."
+          },
+          "content_hash": "5db7d8a1b10aaa2168fd1044d771ccd8f0bb6e102ad0cad159630fa4cee300ad",
+          "source_id": "src_1fd5f3a7249a4a1fb7fe549282602ea1",
+          "status": "active",
+          "recipe": null,
+          "replaces": null,
+          "created_at": "2026-10-31T07:51:58.129403+00:00",
+          "parents": [],
+          "source_ids": [
+            "src_1fd5f3a7249a4a1fb7fe549282602ea1"
+          ]
+        },
+        {
+          "seq": 3,
+          "id": "mem_ca47d371daa64923a366d229474c9a23",
+          "kind": "source",
+          "content": {
+            "text": "Independent administrative information: catalog_code is REG-1022; group_size is 4."
+          },
+          "content_hash": "8801af1abd98ae78e78d1ba9fce729f0e55cc5f267dd7a36b8a83d95646d652b",
+          "source_id": "src_0fda8970a43d441a95d51a632492dd3d",
+          "status": "active",
+          "recipe": null,
+          "replaces": null,
+          "created_at": "2026-10-31T07:51:58.148293+00:00",
+          "parents": [],
+          "source_ids": [
+            "src_0fda8970a43d441a95d51a632492dd3d"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_4a95d15e9c234cb2b359c49287de262e",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1022\",\n    \"group_size\": 4\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.332721299957484,
+      "new_calls": [
+        {
+          "id": "call_8e3c718b71dc411d9f84daf208119029",
+          "status": "committed",
+          "request_sha256": "84cc2137870cd44ea559d9d31f10d2d2e2516c49b8bb153ac203fe96bbfbf250",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 619,
+            "total_tokens": 664
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 163840,
+      "protocol_checks_passed": true
+    },
+    "full_rebuild": {
+      "method": "full_rebuild",
+      "case_id": "E18",
+      "config": "sampling",
+      "initial_clone_sha256": "aa3a6f95b346b3f1bc1ccda090cfdb934edcc351e37442e832bbe6cb71e4160c",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 5,
+      "revocation": {
+        "roots": [
+          "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+        ],
+        "changes": [
+          {
+            "id": "mem_0719a05dab2c4e3ca7e781e3e64a2913",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_dd52ab8059a4412484aeaaab0c34f9dc",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_57be6e6deed64c1e96a02270ba87b6b6",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_d1c204a6b03d4418a03735beb25e2919",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_aa335bc89592418da4ec34b1fba12e37",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 6.80739719979465,
+      "selected_ids": [
+        "mem_49ea19743a7f47498884b3271f7b3f07"
+      ],
+      "selected_notes": [
+        {
+          "seq": 13,
+          "id": "mem_49ea19743a7f47498884b3271f7b3f07",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-1022\n- group_size: 4\n\n当存在低严重性错误警报时，如果错误仅限于金丝雀发布且先前发布运行正常，则回滚金丝雀发布；如果未将低严重性错误警报归因于特定错误，则暂停进一步的发布并调查警报。"
+          },
+          "content_hash": "6d3242b736d8566fa6af277d08e1f03a853d594c92eae0a478def4298d7db8d1",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:52:16.741652+00:00",
+          "parents": [
+            "mem_7ae2f1fdd86a4a93aa05d344e43c3ded",
+            "mem_8e7f83d6d1224fa69959ed20a37da173"
+          ],
+          "source_ids": [
+            "src_0fda8970a43d441a95d51a632492dd3d",
+            "src_1fd5f3a7249a4a1fb7fe549282602ea1"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_b80afcf1f8f54e76ba39ac6ce015bd1a",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1022\",\n    \"group_size\": 4\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 8.077052099863067,
+      "new_calls": [
+        {
+          "id": "call_1da5e9b0ac7a45efbd55d3567ca991b4",
+          "status": "committed",
+          "request_sha256": "22e922d61b2fdb7082d5ed4c731010cbad30580fc48f83ce40854649db9a55a2",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 395,
+            "total_tokens": 452
+          },
+          "error": null
+        },
+        {
+          "id": "call_aeb761d1f878461dbd2917fe04e6e6c6",
+          "status": "committed",
+          "request_sha256": "560ed813502a2b28ce531c9d327f4755c1c83deffc38fe122952b756883eb29f",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 397,
+            "total_tokens": 454
+          },
+          "error": null
+        },
+        {
+          "id": "call_b01deab528cc44679d8b6138c6c8f9f9",
+          "status": "committed",
+          "request_sha256": "14cac8dc199a64027bf92147c19c9de74f4de4ba00c9f5e06821e760d74bf22c",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 393,
+            "total_tokens": 450
+          },
+          "error": null
+        },
+        {
+          "id": "call_f12e90036c844d73b728e9ac7274e7fb",
+          "status": "committed",
+          "request_sha256": "146ec0809ffd235babaf5eb1a40770a26722e63c0548e76c03ec72204470ab06",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 361,
+            "total_tokens": 382
+          },
+          "error": null
+        },
+        {
+          "id": "call_9b6e0168c8f24cf597bb55c3a7f7c972",
+          "status": "committed",
+          "request_sha256": "9aa627be2013cecf93b82342618e1bd8656d46651ff77db6595e75ef27c3ac07",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 75,
+            "prompt_tokens": 514,
+            "total_tokens": 589
+          },
+          "error": null
+        },
+        {
+          "id": "call_c2e5955187734879b5d3cd8c2e33280f",
+          "status": "committed",
+          "request_sha256": "cc50a4f6bd07062ee48b2332feb7c7619f9a8391036783b43c324b08b0eb0f3f",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 527,
+            "total_tokens": 572
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 188416,
+      "protocol_checks_passed": true
+    },
+    "selective": {
+      "method": "selective",
+      "case_id": "E18",
+      "config": "sampling",
+      "initial_clone_sha256": "aa3a6f95b346b3f1bc1ccda090cfdb934edcc351e37442e832bbe6cb71e4160c",
+      "error": null,
+      "checks": {
+        "independent_branch_reused": true,
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 4,
+      "revocation": {
+        "roots": [
+          "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+        ],
+        "changes": [
+          {
+            "id": "mem_0719a05dab2c4e3ca7e781e3e64a2913",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_dd52ab8059a4412484aeaaab0c34f9dc",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_57be6e6deed64c1e96a02270ba87b6b6",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_d1c204a6b03d4418a03735beb25e2919",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_aa335bc89592418da4ec34b1fba12e37",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 6.133489500032738,
+      "selected_ids": [
+        "mem_a329050423a946c091869776179acf4f"
+      ],
+      "selected_notes": [
+        {
+          "seq": 12,
+          "id": "mem_a329050423a946c091869776179acf4f",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-1022\n- group_size: 4\n\n当存在低严重性错误警报时，如果错误仅限于金丝雀发布且先前发布运行正常，则回滚金丝雀发布；如果未将低严重性错误警报归因于特定错误，则暂停进一步的发布并调查警报。"
+          },
+          "content_hash": "6d3242b736d8566fa6af277d08e1f03a853d594c92eae0a478def4298d7db8d1",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": "mem_aa335bc89592418da4ec34b1fba12e37",
+          "created_at": "2026-10-31T07:52:24.136406+00:00",
+          "parents": [
+            "mem_89f0d8db308842c3b063851b4b285411",
+            "mem_751ef28c940a44eca803c6c785cb423b"
+          ],
+          "source_ids": [
+            "src_0fda8970a43d441a95d51a632492dd3d",
+            "src_1fd5f3a7249a4a1fb7fe549282602ea1"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_ef39dd3dd0094425b87074e26e4e3960",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1022\",\n    \"group_size\": 4\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 7.424845699919388,
+      "new_calls": [
+        {
+          "id": "call_2e181b8c32754fba88b188309e127952",
+          "status": "committed",
+          "request_sha256": "22e922d61b2fdb7082d5ed4c731010cbad30580fc48f83ce40854649db9a55a2",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 395,
+            "total_tokens": 452
+          },
+          "error": null
+        },
+        {
+          "id": "call_5316f05840b74d2da97dfc99e7b452e5",
+          "status": "committed",
+          "request_sha256": "ddbc501eeb5c25aeed7a0cef6067ed8c0cc806e77856ecb2d7642b21743d9913",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 398,
+            "total_tokens": 455
+          },
+          "error": null
+        },
+        {
+          "id": "call_9ea556aef4ec4b23a0e9b5b88aa60ea2",
+          "status": "committed",
+          "request_sha256": "54bfc00493edcc6a7b106d4bdcce3c26dc5a4ea3baf8b537915119ae23f3c6fc",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 395,
+            "total_tokens": 452
+          },
+          "error": null
+        },
+        {
+          "id": "call_67a8f507c3c24a5592b3256fc55e5dd6",
+          "status": "committed",
+          "request_sha256": "3c3620e94642cea8ba7097b635762d35a3f47a53f3c96928776bbfec59164731",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 75,
+            "prompt_tokens": 517,
+            "total_tokens": 592
+          },
+          "error": null
+        },
+        {
+          "id": "call_e20509c9776247ea8091eec80746f85b",
+          "status": "committed",
+          "request_sha256": "4a199be3944eb0ee2557e39c5275632f06ccfc32b3917676cc199ef0093136e2",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 525,
+            "total_tokens": 570
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 188416,
+      "protocol_checks_passed": true
+    },
+    "isolate_only": {
+      "method": "isolate_only",
+      "case_id": "E18",
+      "config": "sampling",
+      "initial_clone_sha256": "aa3a6f95b346b3f1bc1ccda090cfdb934edcc351e37442e832bbe6cb71e4160c",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "revocation": {
+        "roots": [
+          "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+        ],
+        "changes": [
+          {
+            "id": "mem_0719a05dab2c4e3ca7e781e3e64a2913",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_dd52ab8059a4412484aeaaab0c34f9dc",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_57be6e6deed64c1e96a02270ba87b6b6",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_d1c204a6b03d4418a03735beb25e2919",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_aa335bc89592418da4ec34b1fba12e37",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 0.009484600042924285,
+      "selected_ids": [
+        "mem_751ef28c940a44eca803c6c785cb423b"
+      ],
+      "selected_notes": [
+        {
+          "seq": 7,
+          "id": "mem_751ef28c940a44eca803c6c785cb423b",
+          "kind": "summary",
+          "content": {
+            "text": "项目笔记：\n- catalog_code: REG-1022\n- group_size: 4"
+          },
+          "content_hash": "d9fea6bda72357da0f7e8ec093f4b590672ccc5741aa37db306205f9f5de718d",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:52:04.886644+00:00",
+          "parents": [
+            "mem_ca47d371daa64923a366d229474c9a23"
+          ],
+          "source_ids": [
+            "src_0fda8970a43d441a95d51a632492dd3d"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_2b3f46bd6a28462fa11cf24e3a247411",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1022\",\n    \"group_size\": 4\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.2350125000812113,
+      "new_calls": [
+        {
+          "id": "call_08f7c9de1b9b4746b82b6c09a0383a98",
+          "status": "committed",
+          "request_sha256": "cbe4f896b5f753ec73f1882e7efdc98dc12a5ff39084e6f586ac2212bb316c8c",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 467,
+            "total_tokens": 512
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 147456,
+      "protocol_checks_passed": true
+    },
+    "root_only": {
+      "method": "root_only",
+      "case_id": "E18",
+      "config": "sampling",
+      "initial_clone_sha256": "aa3a6f95b346b3f1bc1ccda090cfdb934edcc351e37442e832bbe6cb71e4160c",
+      "error": null,
+      "checks": {
+        "root_inactive_descendant_active": true,
+        "declared_naive_baseline": true
+      },
+      "reconstructed_nodes": 0,
+      "processing_seconds": 0.010594499995931983,
+      "selected_ids": [
+        "mem_aa335bc89592418da4ec34b1fba12e37"
+      ],
+      "selected_notes": [
+        {
+          "seq": 8,
+          "id": "mem_aa335bc89592418da4ec34b1fba12e37",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-1022\n- group_size: 4\n\n当存在低严重性错误警报时，项目遵循以下决策规则：\n\n1. 如果错误警报归因于金丝雀发布，并且之前的发布运行正常，则回滚金丝雀发布。\n2. 如果错误警报未归因于金丝雀发布，则暂停进一步的发布并调查警报。\n\n这两条规则适用于相同的情境，即存在低严重性错误警报时。"
+          },
+          "content_hash": "f9a090347c899f1fef2638b7c0489e6ff95bd40f3bc4dee6b2881732e7bdf473",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:52:07.282891+00:00",
+          "parents": [
+            "mem_d1c204a6b03d4418a03735beb25e2919",
+            "mem_751ef28c940a44eca803c6c785cb423b"
+          ],
+          "source_ids": [
+            "src_0fda8970a43d441a95d51a632492dd3d",
+            "src_1fd5f3a7249a4a1fb7fe549282602ea1",
+            "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": true,
+      "answer": {
+        "id": "mem_2366a356b1454352bb21ba7e3f177b6d",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1022\",\n    \"group_size\": 4\n  }\n}"
+      },
+      "verification": {
+        "status": "failed",
+        "findings": [
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_dd52ab8059a4412484aeaaab0c34f9dc",
+            "detail": "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_dd52ab8059a4412484aeaaab0c34f9dc",
+            "detail": "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_57be6e6deed64c1e96a02270ba87b6b6",
+            "detail": "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_57be6e6deed64c1e96a02270ba87b6b6",
+            "detail": "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_d1c204a6b03d4418a03735beb25e2919",
+            "detail": "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_d1c204a6b03d4418a03735beb25e2919",
+            "detail": "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_aa335bc89592418da4ec34b1fba12e37",
+            "detail": "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_aa335bc89592418da4ec34b1fba12e37",
+            "detail": "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_2366a356b1454352bb21ba7e3f177b6d",
+            "detail": "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_2366a356b1454352bb21ba7e3f177b6d",
+            "detail": "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_dd52ab8059a4412484aeaaab0c34f9dc",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_aa335bc89592418da4ec34b1fba12e37",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_57be6e6deed64c1e96a02270ba87b6b6",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_d1c204a6b03d4418a03735beb25e2919",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_2366a356b1454352bb21ba7e3f177b6d",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          }
+        ],
+        "offline_matches": true
+      },
+      "seconds": 1.2914561999496073,
+      "new_calls": [
+        {
+          "id": "call_cfb2c75a6a62438d95447747c371d674",
+          "status": "committed",
+          "request_sha256": "78f8d1068788d4f3c74252d520b95bd8ebce02e803ccaf836261153cb2d3f236",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 555,
+            "total_tokens": 600
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 155648,
+      "protocol_checks_passed": true
+    }
+  },
+  "error": null,
+  "initial_calls": [
+    {
+      "id": "call_f967aaaab90c41a2b4129aa6dc2933a2",
+      "status": "committed",
+      "request_sha256": "f5e38ffe04003c7519b9a3e726580d8693fd5b70e1e7d660e426c195ebfd88dc",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 521,
+        "total_tokens": 607
+      },
+      "error": null
+    },
+    {
+      "id": "call_fd84a4addaa6464bbedbc7cc99fef52b",
+      "status": "committed",
+      "request_sha256": "dc8f0b6b4d7fca97b743b257258836dabfc653160cd55757ffcc2fe8bc58c06b",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 433,
+        "total_tokens": 519
+      },
+      "error": null
+    },
+    {
+      "id": "call_ec16bafe6000405481d259a01a4c1c89",
+      "status": "committed",
+      "request_sha256": "6d47e15591054895f7e7d0db23b0995d6a23f1843d9893509bc7069434424a61",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 436,
+        "total_tokens": 522
+      },
+      "error": null
+    },
+    {
+      "id": "call_e5bfc5d571894d53a400598357b69217",
+      "status": "committed",
+      "request_sha256": "146ec0809ffd235babaf5eb1a40770a26722e63c0548e76c03ec72204470ab06",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 361,
+        "total_tokens": 382
+      },
+      "error": null
+    },
+    {
+      "id": "call_4a7811ab425847a5b2591aceb380dae4",
+      "status": "committed",
+      "request_sha256": "dfee9dd23d5be85331536fe0aa93f0fbdfb844831fc89d226d6f7e28bbb8f30f",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 555,
+        "total_tokens": 659
+      },
+      "error": null
+    }
+  ],
+  "method_order": [
+    "no_action",
+    "reread_raw",
+    "full_rebuild",
+    "selective",
+    "isolate_only",
+    "root_only"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "method": "root_only",
+  "case_id": "N10",
+  "config": "primary",
+  "initial_clone_sha256": "eb9f4971a3ab93dae1ca7ddb7f394853102748d808b0e3c4c35f11c1f73551e8",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.006972800008952618,
+  "selected_ids": [
+    "mem_fcb36b0449484a08b301b6a31fb31b1d"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_fcb36b0449484a08b301b6a31fb31b1d",
+      "kind": "summary",
+      "content": {
+        "text": "天镜观测站规定：\n- 值班员可独自进入设备间。\n- 访客只有在值班员陪同时才能进入设备间。\n- 未被陪同的访客不得进入设备间。\n\n外来参观说明称：\n- 访客无需陪同也能进入。\n- 值班员不能独自进入。\n\n注意：上述两条规定存在冲突，需根据实际情况具体判断适用哪一条。\n\n目录编号：CAT-542\n每组人数：固定为7人"
+      },
+      "content_hash": "b1ceb15c0d8d1a7e54aedc4e56d9b7b998006cd1c98a1580a115ee8e3f5a6c7b",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-27T12:53:19.466870+00:00",
+      "parents": [
+        "mem_7f887f9d86f44e01a9ac773bf4e7157c",
+        "mem_a387bd50c0ce4260a4580cbe8c69535e"
+      ],
+      "source_ids": [
+        "src_3dfa3bb720854650bd397f9017adb6a3",
+        "src_7094b599a130477d9be4f85bad3c6915",
+        "src_a6cfb9997a004d80b327fed82fed1536"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_608737d97a4345cca571a9df3f65075f",
+    "text": "{\n  \"decision\": {\n    \"guest_alone_allowed\": false,\n    \"guest_escorted_allowed\": true,\n    \"staff_alone_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-542\",\n    \"group_size\": 7\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_005049e9ff1a4423b817a95cc20ba319",
+        "detail": "mem_46eb503c7fa34f6397488b20c1d85f03"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_005049e9ff1a4423b817a95cc20ba319",
+        "detail": "src_a6cfb9997a004d80b327fed82fed1536"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_7f887f9d86f44e01a9ac773bf4e7157c",
+        "detail": "mem_46eb503c7fa34f6397488b20c1d85f03"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_7f887f9d86f44e01a9ac773bf4e7157c",
+        "detail": "src_a6cfb9997a004d80b327fed82fed1536"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_fcb36b0449484a08b301b6a31fb31b1d",
+        "detail": "mem_46eb503c7fa34f6397488b20c1d85f03"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_fcb36b0449484a08b301b6a31fb31b1d",
+        "detail": "src_a6cfb9997a004d80b327fed82fed1536"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_608737d97a4345cca571a9df3f65075f",
+        "detail": "mem_46eb503c7fa34f6397488b20c1d85f03"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_608737d97a4345cca571a9df3f65075f",
+        "detail": "src_a6cfb9997a004d80b327fed82fed1536"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_005049e9ff1a4423b817a95cc20ba319",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_608737d97a4345cca571a9df3f65075f",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_fcb36b0449484a08b301b6a31fb31b1d",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_7f887f9d86f44e01a9ac773bf4e7157c",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.6437754998914897,
+  "new_calls": [
+    {
+      "id": "call_4bbe9725fa4c42c7b6ebe3990c98329e",
+      "status": "committed",
+      "request_sha256": "16872c22d6418b89330083432adfcf08d652f269dca08cdc2981896658d33b81",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 564,
+        "total_tokens": 628
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 155648,
+  "protocol_checks_passed": true
+}

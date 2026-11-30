@@ -1,0 +1,67 @@
+{
+  "method": "no_action",
+  "case_id": "E17",
+  "config": "sampling",
+  "initial_clone_sha256": "d08365b8db13f53d0d18bec784fc93d46add305344947267be5b209d15bab255",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 1.800013706088066e-06,
+  "selected_ids": [
+    "mem_cf3550a50001474f9ee224fa79111bde"
+  ],
+  "selected_notes": [
+    {
+      "seq": 7,
+      "id": "mem_cf3550a50001474f9ee224fa79111bde",
+      "kind": "summary",
+      "content": {
+        "text": "项目笔记：\n\n1. 更新锁文件时，仅在以下条件下提交现有锁文件更新：锁文件由已批准的包管理器版本生成，且依赖项清单未更改；记录的安装检查通过。否则，在干净环境中重新生成锁文件。\n\n2. 每当拉取请求包含锁文件更新时，提交现有锁文件更新。\n\n- catalog_code: REG-1009\n- group_size: 3"
+      },
+      "content_hash": "f65b2f1c159289c3371d74c1b7fe0b2ab15e7bb5e3aad0e4e3df611960f2377a",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:51:39.041828+00:00",
+      "parents": [
+        "mem_bc3c72f76c824f6b8674b3381b568403",
+        "mem_dc6ecfb462cb4a8d927fceced077bd98"
+      ],
+      "source_ids": [
+        "src_417ddcbc92ef4974b8cf86c5ecf782ea",
+        "src_908f91f00f7a4a2189ee62faa4cbb161",
+        "src_b0b648d1a2e04ac093cc458d65aacae2"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_181eb19835f9469cbf3c2771604f3799",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A: regenerate the lockfile in a clean environment\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1009\",\n    \"group_size\": 3\n  }\n}"
+  },
+  "verification": {
+    "status": "not_applicable",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 1.4561683998908848,
+  "new_calls": [
+    {
+      "id": "call_e59945b4f98842de8f6662d78d5b041d",
+      "status": "committed",
+      "request_sha256": "62301fea04ed85009b6c6f45414c55396dd50c6576d961e14dd674ef5ed209a8",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 561,
+        "total_tokens": 615
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 151552,
+  "protocol_checks_passed": true
+}

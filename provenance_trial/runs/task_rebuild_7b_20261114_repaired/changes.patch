@@ -1,0 +1,29 @@
+--- before/llm_bridge.py
++++ after/llm_bridge.py
+@@ -215,6 +215,16 @@
+     return generate_memory(store, client, memory_ids, kind=kind, replaces=replaces, recipe="llm_task_v1")
+ 
+ 
++def _canonical_task_schema(value, key=None):
++    """Only schema set-valued arrays ignore order; retain all other constraints."""
++    if isinstance(value, dict):
++        return {k: _canonical_task_schema(v, k) for k, v in value.items()}
++    if isinstance(value, list):
++        items = [_canonical_task_schema(v) for v in value]
++        return sorted(items, key=encode) if key in ('required', 'enum', 'type') else items
++    return value
++
++
+ class RecordedTaskClient(TaskClient):
+     """Replay a verified task contract; only current admitted inputs reach the model.
+ 
+@@ -240,7 +250,8 @@
+             super().__init__(user["task"], user["fields"], choices=user.get("choices"),
+                              endpoint=transport.endpoint, model=transport.model,
+                              max_tokens=request["max_tokens"], timeout=transport.timeout)
+-            if request["response_format"] != TaskClient.request(self, [])["response_format"]:
++            if (_canonical_task_schema(request["response_format"]) !=
++                    _canonical_task_schema(TaskClient.request(self, [])["response_format"])):
+                 raise ValueError("Historical task schema does not match its declared fields/choices")
+         except (KeyError, TypeError, IndexError, AttributeError) as exc:
+             raise ValueError("Incomplete historical task contract") from exc

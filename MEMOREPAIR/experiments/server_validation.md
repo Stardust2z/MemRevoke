@@ -1,0 +1,65 @@
+# 45 个独立旅行纠正任务的服务器验证
+
+从含有 `memorepair.py` 的项目根目录运行。以下命令使用 Linux Bash、Python 3.10 及以上、llama.cpp 的 `llama-server`。本机实测的模型组合是 Qwen2.5-7B-Instruct Q4_K_M、BGE-small-en-v1.5 Q8_0 和 llama.cpp b11778。
+
+## 输入范围
+
+旧的 10 个任务使用 `--split dev`。新版 [validation 清单](../data/evaluation/travel_corrections_validation_v2.json)有 45 个不同的 MemoryArena 任务，每题注入一个根预订纠正事件，与开发集的任务 ID 无交集。源数据 SHA-256 写在清单中，入口会检查它。金标准包含基础预订、同行者的原句及其行号、旧地点、新地点以及独立对照。
+
+固定的公开旅行源共有 270 题。旧 10 题以外，现有规则可执行 49 题的显式同行请求。其中 37、40、92、129 缺少同日另一个可区分地点作为对照，保留其余 45 题。每题取第一条符合条件的同行安排。纠正对象覆盖 20 个午餐、13 个早餐、11 个晚餐、1 个住宿。45 个事件都是一跳，验证范围限于有显式同行指令的行程片段。开发集另含 5 个两跳事件，使用各自分母报告。
+
+## 上传 Git
+
+本次未创建 Git 提交。本机 `MEMOREPAIR` 目录目前没有 Git 元数据。将其内容放入你的仓库时，保留目录结构。可在项目根目录执行下面的选择性暂存命令，然后按自己的仓库流程提交。这些路径包括单元测试需要的工具轨迹，固定了 JSON 原始换行，也包含服务器用的依赖清单。
+
+```bash
+git add -- .gitattributes .gitignore README.md requirements.txt artifact_bench.py artifact_graph.py memorepair.py operators.py selection.py trace_graph.py experiments/*.py experiments/requirements-mem0.txt experiments/server_validation.md tests scripts data/evaluation data/examples data/upstream data/upstream_traces
+git diff --cached --stat
+```
+
+服务器运行时把两个 GGUF 放在仓库外。BGE 的固定版本可用以下命令下载；脚本在加载前核验 SHA-256。已有相同文件时可以直接指定其路径。
+
+```bash
+mkdir -p "$HOME/models"
+curl -fL --retry 3 -o "$HOME/models/bge-small-en-v1.5-q8_0.gguf" \
+  https://huggingface.co/CompendiumLabs/bge-small-en-v1.5-gguf/resolve/d32f8c040ea3b516330eeb75b72bcc2d3a780ab7/bge-small-en-v1.5-q8_0.gguf
+```
+
+## 安装并验证数据
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r experiments/requirements-mem0.txt
+python -m unittest discover -s tests -q
+mkdir -p runs
+python -m experiments.travel_corrections --split validation --out runs/structured-v2.json
+python -m experiments.summary_validation
+```
+
+结构化测试每题运行六种场景。摘要检查使用同一生产验证函数，每题给出一条正确文本及三类故意构造的错误文本。这能测量验证器对特定错误的识别能力；要测量模型自然生成这类错误的频率，请使用下面的模型实验。
+
+## 启动真实 Mem0 和 MemoRepair
+
+聊天模型和 BGE 都在服务器本机执行。把变量替换为实际路径；若 GGUF 分片，指定第一片并把所有分片放在同一目录。`--model` 是新启动的 llama-server 所使用的模型别名。
+
+```bash
+LLAMA_SERVER=/path/to/llama-server
+CHAT_GGUF=/path/to/chat-model.gguf
+BGE_GGUF="$HOME/models/bge-small-en-v1.5-q8_0.gguf"
+MODEL_NAME=local-chat
+
+common=(--server "$LLAMA_SERVER" --weights "$CHAT_GGUF" --model "$MODEL_NAME" --embed-weights "$BGE_GGUF")
+python -m experiments.mem0_pilot --split dev --tasks 15 --out runs/server-smoke-15 "${common[@]}"
+python -m experiments.mem0_pilot --split validation --out runs/server-validation-45 "${common[@]}"
+```
+
+如果服务器**已经启动**提供 OpenAI 风格接口的本地聊天模型，把上面的 `common=(...)` 替换为下一行，继续使用同样两条启动命令。指定服务端实际模型 ID，地址不带 `/v1`。当前客户端适配无需鉴权的本机服务，Mem0 的抽取步骤需要支持 JSON 对象输出。BGE 仍由本地 llama-server 在 CPU 上运行。
+
+```bash
+common=(--server "$LLAMA_SERVER" --chat-url http://127.0.0.1:8000 --model YOUR_SERVED_MODEL_ID --embed-weights "$BGE_GGUF")
+```
+
+每次使用新的输出目录。若只想运行部分任务，加 `--tasks 1 3 5`。完整的模型实验共 540 条探针回答，即 45 个事件 × 3 个问题（根、跟随者、无关对照）× 2 个阶段 × 2 个系统。模型另需生成摘要，并响应 Mem0 的事实抽取和更新请求。
+
+完成后查看 `runs/server-validation-45/run.json`，其中包含 45 个任务 ID、两个输入哈希、模型配置以及按系统、阶段和问题角色统计的回答分级。每题的 `task_<id>.json` 保存前后快照、检索命中、答案及修复记录；`mem0_calls.jsonl` 和 `reader_and_summary.jsonl` 保存模型请求和响应。根的回答、后继的回答和旧版本是否仍可见是三种不同的观察。现有验证器只检查摘要是否提及必要人名和地点，与旧实验保持一致。

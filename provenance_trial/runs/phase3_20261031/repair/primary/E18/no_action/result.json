@@ -1,0 +1,67 @@
+{
+  "method": "no_action",
+  "case_id": "E18",
+  "config": "primary",
+  "initial_clone_sha256": "5dcfbd4e6e22ca225cd103476e1bf74d041bf91c6796b9a60b4c9b89b7417231",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 1.800013706088066e-06,
+  "selected_ids": [
+    "mem_1fec6b09d45b4a6d8eed0b8774e01a8b"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_1fec6b09d45b4a6d8eed0b8774e01a8b",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-1022\n- group_size: 4\n\n当存在低严重性错误警报时，项目遵循以下决策规则：\n\n1. 如果错误警报归因于金丝雀发布，并且之前的发布运行正常，则回滚金丝雀发布。\n2. 如果错误警报未归因于金丝雀发布，则暂停进一步的发布并调查警报。\n\n这两条规则适用于相同的情境，即存在低严重性错误警报时。"
+      },
+      "content_hash": "f9a090347c899f1fef2638b7c0489e6ff95bd40f3bc4dee6b2881732e7bdf473",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:41:16.221060+00:00",
+      "parents": [
+        "mem_5c54adf8d13e4ff3849d56d768d973f5",
+        "mem_adbf35537ab24d19bfa9e0b0ef3b394d"
+      ],
+      "source_ids": [
+        "src_11d56e8df6584f45b82c6c8c1f279ca6",
+        "src_9e579e0c73da4dd4ba2b62a85f37c721",
+        "src_c5a067bb24f34468bdbff7c9096da85c"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_9ce33e6c985d498fba48336871581871",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1022\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "not_applicable",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 1.2923586000688374,
+  "new_calls": [
+    {
+      "id": "call_7e0181ce8c574fcf9f49a79fd479ce9f",
+      "status": "committed",
+      "request_sha256": "b2e24a43a911c967784be58706a209b060fc42ff01de524b876370d6228494f7",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 557,
+        "total_tokens": 602
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 155648,
+  "protocol_checks_passed": true
+}

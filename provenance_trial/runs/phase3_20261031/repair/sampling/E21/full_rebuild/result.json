@@ -1,0 +1,142 @@
+{
+  "method": "full_rebuild",
+  "case_id": "E21",
+  "config": "sampling",
+  "initial_clone_sha256": "30fb530d2db1cfdf4e250667c83075f34d3cc5c3e6eed872c0ca9a717f459e26",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 4,
+  "revocation": {
+    "roots": [
+      "mem_3c09f6151f9148119b339fcf964d2fab"
+    ],
+    "changes": [
+      {
+        "id": "mem_3c09f6151f9148119b339fcf964d2fab",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_68978e044f064078a926c6b7f141ecea",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_cb79b89e303741498e5cfc171d87482c",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_db97d5dbcaf14cca92ae10365b6333eb",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 5.5958400999661535,
+  "selected_ids": [
+    "mem_f26cf69cf81d4af7b0f3b1ea4d56444e"
+  ],
+  "selected_notes": [
+    {
+      "seq": 11,
+      "id": "mem_f26cf69cf81d4af7b0f3b1ea4d56444e",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-1061\n- group_size: 2\n\n当验证完成且未出现阻止错误，同时每个转换后的地址字段都有与源数据流关联的获批映射时，接受转换后的记录用于发布。\n\n若验证完成且未出现阻止错误，但缺少获批映射时，则将转换后的记录路由至源数据验证。"
+      },
+      "content_hash": "05cc8c5ba43b001cfe9d6970c31f7e9fd4741be2feb09a028226809fe00710f8",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:53:38.893469+00:00",
+      "parents": [
+        "mem_35098280fd98431a996ed27a6d45527f",
+        "mem_29e954496513478c8de1f93a1ab68960"
+      ],
+      "source_ids": [
+        "src_3589f61331024e2280173230a9745f46",
+        "src_f5241bb7034448bca3aedb63ac3a4db2"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_61912e33218544349ee6c10a164aad24",
+    "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1061\",\n    \"group_size\": 2\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 6.870369999902323,
+  "new_calls": [
+    {
+      "id": "call_9bfefb33a06d4d7e89a8f203f1121430",
+      "status": "committed",
+      "request_sha256": "8294bf5f92ae24e6ec86abba2b5b785c1b77a6a248b4e3de2690b573965c4689",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 395,
+        "total_tokens": 456
+      },
+      "error": null
+    },
+    {
+      "id": "call_990e0076fb7e4eaabfe4f5505131263a",
+      "status": "committed",
+      "request_sha256": "12c85e081f15518989d4e830fbf30a747397cb836e3bfeb85ac30793b3ba8d8b",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 402,
+        "total_tokens": 463
+      },
+      "error": null
+    },
+    {
+      "id": "call_06dc76fe191945e99e40d9330dc75ffc",
+      "status": "committed",
+      "request_sha256": "3d4681a006686fa3823ef4c9621a1657b48e4a855bddd6c579ee9f121548f96e",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 359,
+        "total_tokens": 380
+      },
+      "error": null
+    },
+    {
+      "id": "call_42fe780112ae4fc39cfe6711d5d8347f",
+      "status": "committed",
+      "request_sha256": "fc56b8b923c14e15ce724c5edb13a9e01e1cd3af74d9578e659a9d4ea133e021",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 535,
+        "total_tokens": 614
+      },
+      "error": null
+    },
+    {
+      "id": "call_347328a3b3154ed5ae70a23674eb958b",
+      "status": "committed",
+      "request_sha256": "87bcabb0aa9f37f592be538ebde2e671aa6965cfb95f84b5de66ca55c9c5843e",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 527,
+        "total_tokens": 572
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 180224,
+  "protocol_checks_passed": true
+}

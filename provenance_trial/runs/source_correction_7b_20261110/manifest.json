@@ -1,0 +1,38 @@
+{
+  "kind": "small_real_7b_source_correction_integration_not_paper_benchmark",
+  "created_at": "2026-11-10T11:09:41.710700+00:00",
+  "endpoint": "http://127.0.0.1:8772/v1/chat/completions",
+  "model": "memrevoke-qwen2.5-7b-q4_k_m",
+  "settings": {
+    "temperature": 0,
+    "seed": 17
+  },
+  "context": 4096,
+  "max_tokens": 640,
+  "core_sha256": {
+    "memory_store.py": "56f425edb560675ece0be151cf826687254a5ceb016e67be93a5cdb99b7c7f89",
+    "cli.py": "867ce93ca16a7ec56c36fc84582f1c7b3e31bf286cf912fa77f8cb6ea36cb95f",
+    "verifier.py": "88757eb3a11b094a48a16e694d529a50a8f6493a58d82c9b8e027954e8e85e22",
+    "risk_ledger.py": "afb2e3c325361e5813a18e348320e366e015c42a6ba9ba220ab9c0bc8e844a8f",
+    "llm_bridge.py": "ff307b67c5912d6ab866195e55376db8e5b4268b0e74b050996add3c6f79b75d"
+  },
+  "protocol_sha256": {
+    "cases_public.json": "af1408a4b484bf13ec675e826294118212da0188479aab9132e4cd72b3ed6d98",
+    "gold.json": "fcdeee141e23668b19dff4e4599c43b755dc4288443885be040c89129af77894",
+    "run_source_correction_7b.py": "04fd9db3cc432ea635d9a71f9b995967993f028c3df3fa8743d192a3b0289874",
+    "score_source_correction_7b.py": "d1284a8d14d61b263f663f0cd00f905300781646b24621a6b6feb3d61f1f9e06"
+  },
+  "planned_cases": 4,
+  "planned_task_stages": 10,
+  "methods": [
+    "maintained",
+    "raw"
+  ],
+  "probe": "Correct an S01 clone retaining a real earlier task output, with summary builders only; unsupported task output must stay quarantined and partial.",
+  "limits": [
+    "Handwritten development smoke cases, not blind independent benchmark.",
+    "Fixed caller-selected inputs, not semantic retrieval.",
+    "Task evaluations fork the history; stored-task limitation probed separately.",
+    "Full source revisions supplied by caller; no local text editing."
+  ]
+}

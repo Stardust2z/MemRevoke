@@ -1,0 +1,9 @@
+flowchart LR
+  mem_9236daad63754ddfbd2edfaa100c2623["mem_9236daad | source | active"]
+  mem_458e47577f8e48bc801597cd5155bf09["mem_458e4757 | source | revoked"]
+  mem_abd4c287a0494226b97f8a53f29d6b8f["mem_abd4c287 | summary | superseded"]
+  mem_18e248589bcd46c58392521f1fa58973["mem_18e24858 | summary | active"]
+  mem_9236daad63754ddfbd2edfaa100c2623 -->|read exposure| mem_abd4c287a0494226b97f8a53f29d6b8f
+  mem_458e47577f8e48bc801597cd5155bf09 -->|read exposure| mem_abd4c287a0494226b97f8a53f29d6b8f
+  mem_9236daad63754ddfbd2edfaa100c2623 -->|read exposure| mem_18e248589bcd46c58392521f1fa58973
+  mem_abd4c287a0494226b97f8a53f29d6b8f -. replacement .-> mem_18e248589bcd46c58392521f1fa58973

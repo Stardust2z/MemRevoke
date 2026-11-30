@@ -1,0 +1,131 @@
+{
+  "method": "selective",
+  "case_id": "E23",
+  "config": "sampling",
+  "initial_clone_sha256": "beff4b3f084f4689fefb52a0fb68b940b8c6a0bc7380196cdc3dd4a8bf466c11",
+  "error": null,
+  "checks": {
+    "independent_branch_reused": true,
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 3,
+  "revocation": {
+    "roots": [
+      "mem_36aaaaa222c34ca483caa06665ade693"
+    ],
+    "changes": [
+      {
+        "id": "mem_36aaaaa222c34ca483caa06665ade693",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_568175c3de35474bb190dc044c056ddd",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_b29e9ae4f2904dcc90c5042ed3d1e85f",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_8a49625e87224a24a4ec5de00f7f1b16",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 6.268316300120205,
+  "selected_ids": [
+    "mem_c3abb8e86c7c4c5aa25653ea2babfdc5"
+  ],
+  "selected_notes": [
+    {
+      "seq": 11,
+      "id": "mem_c3abb8e86c7c4c5aa25653ea2babfdc5",
+      "kind": "summary",
+      "content": {
+        "text": "在处理版本冲突的更新操作时，遵循以下可重用决策规则：\n\n1. **适用条件**：仅在响应提供当前版本且请求字段不与任何更改字段重叠时。\n2. **操作**：使用返回版本重新提交更新。\n3. **例外情况**：若上述条件不满足，则检索当前记录并解决字段冲突。\n\n该规则旨在确保在版本冲突情况下，能够正确地更新数据记录。\n\n以上信息适用于独立行政信息环境，包括：\n- catalog_code: REG-1087\n- group_size: 4"
+      },
+      "content_hash": "f3302871332663ad7ae2e9db39bd413c9b84caaa37734c0e92c8edae11ac5110",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": "mem_8a49625e87224a24a4ec5de00f7f1b16",
+      "created_at": "2026-10-31T07:54:28.229126+00:00",
+      "parents": [
+        "mem_14e540b3b2a14efdb5a14bc40c893e2a",
+        "mem_8907af0fe85e4180a9ddd5ccccd44d70"
+      ],
+      "source_ids": [
+        "src_5a2586b642fd4a1cb5deaf25cb37d91e",
+        "src_810618e382634ebc9770466ff329d2bd"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_aa3373f2c71a45908d1396872ad969e9",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1087\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 7.554309100145474,
+  "new_calls": [
+    {
+      "id": "call_04f34d48cbc24d96aa71a6def8dc0d49",
+      "status": "committed",
+      "request_sha256": "021d78384e630d5dce537643136ea8e321febbc126039099bf61591f9b85bab6",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 385,
+        "total_tokens": 441
+      },
+      "error": null
+    },
+    {
+      "id": "call_406ca9b779154c2498bbaabd05509da7",
+      "status": "committed",
+      "request_sha256": "867804286d001be6bc1644df4b908fcbcda6630cfaaa2ffda6732fc96b5555a4",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 394,
+        "total_tokens": 487
+      },
+      "error": null
+    },
+    {
+      "id": "call_72f731e897004d7690daf0269c2a466d",
+      "status": "committed",
+      "request_sha256": "8b4cae80509c9325f051b6ae7d3498b221f2b04f433148f453f4c0fb1cae0b51",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 563,
+        "total_tokens": 683
+      },
+      "error": null
+    },
+    {
+      "id": "call_6cf838feb95643e9ba4fb03551e2802f",
+      "status": "committed",
+      "request_sha256": "9cc01453631d83daa5545c7f3736b721bcd300d0dd956cb6f6f47d08f33f37b0",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 584,
+        "total_tokens": 629
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 188416,
+  "protocol_checks_passed": true
+}

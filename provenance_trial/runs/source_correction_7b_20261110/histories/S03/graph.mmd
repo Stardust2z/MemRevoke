@@ -1,0 +1,22 @@
+flowchart LR
+  mem_a7d009b4107e470eb3fd167e7355fc97["mem_a7d009b4 | source | revoked"]
+  mem_1995e87cb18345aa9294eb79e1e98384["mem_1995e87c | source | active"]
+  mem_7f0c949821c84900b99706fe76600e95["mem_7f0c9498 | summary | superseded"]
+  mem_ca69a3c1750944ffb711f965f953a36c["mem_ca69a3c1 | summary | superseded"]
+  mem_4403d187a1c54886b5db3b8e083eddf2["mem_4403d187 | summary | active"]
+  mem_f2436560db2443b7b5effdf07f44a84d["mem_f2436560 | summary | superseded"]
+  mem_2db0480e21e4440697c8eb5f66d02a94["mem_2db0480e | source | active"]
+  mem_8bee8da97b9a4f66a64c41b077de2305["mem_8bee8da9 | summary | active"]
+  mem_19cff867d9d84bbdb5d68da919f9b792["mem_19cff867 | summary | active"]
+  mem_a7d009b4107e470eb3fd167e7355fc97 -->|read exposure| mem_7f0c949821c84900b99706fe76600e95
+  mem_a7d009b4107e470eb3fd167e7355fc97 -->|read exposure| mem_ca69a3c1750944ffb711f965f953a36c
+  mem_1995e87cb18345aa9294eb79e1e98384 -->|read exposure| mem_ca69a3c1750944ffb711f965f953a36c
+  mem_1995e87cb18345aa9294eb79e1e98384 -->|read exposure| mem_4403d187a1c54886b5db3b8e083eddf2
+  mem_1995e87cb18345aa9294eb79e1e98384 -->|read exposure| mem_f2436560db2443b7b5effdf07f44a84d
+  mem_2db0480e21e4440697c8eb5f66d02a94 -->|read exposure| mem_8bee8da97b9a4f66a64c41b077de2305
+  mem_1995e87cb18345aa9294eb79e1e98384 -->|read exposure| mem_19cff867d9d84bbdb5d68da919f9b792
+  mem_2db0480e21e4440697c8eb5f66d02a94 -->|read exposure| mem_19cff867d9d84bbdb5d68da919f9b792
+  mem_ca69a3c1750944ffb711f965f953a36c -. replacement .-> mem_f2436560db2443b7b5effdf07f44a84d
+  mem_a7d009b4107e470eb3fd167e7355fc97 -. replacement .-> mem_2db0480e21e4440697c8eb5f66d02a94
+  mem_7f0c949821c84900b99706fe76600e95 -. replacement .-> mem_8bee8da97b9a4f66a64c41b077de2305
+  mem_f2436560db2443b7b5effdf07f44a84d -. replacement .-> mem_19cff867d9d84bbdb5d68da919f9b792

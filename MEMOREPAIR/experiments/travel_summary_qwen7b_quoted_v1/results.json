@@ -1,0 +1,1930 @@
+{
+  "protocol": "travel-summary-regen/1",
+  "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+  "summary_prompt_profile": "quoted",
+  "model_file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+  "binary": "D:\\coding\\MemRevoke\\runtime\\llama-b11778-cuda12\\llama-server.exe",
+  "seed": 20261128,
+  "temperature": 0,
+  "annotations_sha256": "b001096490c2bd54fb8a3f7f51d1e4d57d8e7579c0f9a574b47e83bafe9d2435",
+  "source_sha256": "2f955d444f6f3ad3c5da2064359ab19f8fc1f90621ff9d00723a450a009c3732",
+  "calls_sha256": "5086f51e4fea71ad63f39325b785d66e983f99559649cd5e8b9d5ac52694a6a5",
+  "summary": {
+    "events": 10,
+    "old_brief_mentions": 10,
+    "arms": {
+      "stale_brief": {
+        "leaked": 10,
+        "affected": 35,
+        "target": {
+          "stale": 9,
+          "other": 1
+        },
+        "control": {
+          "correct": 10
+        },
+        "brief_republished": 0,
+        "brief_quarantined": 0
+      },
+      "memorepair": {
+        "leaked": 0,
+        "affected": 35,
+        "target": {
+          "correct": 9,
+          "other": 1
+        },
+        "control": {
+          "correct": 9,
+          "other": 1
+        },
+        "brief_republished": 10,
+        "brief_quarantined": 0
+      }
+    },
+    "cost_by_stage": {
+      "shared/initial_summary": {
+        "calls": 10,
+        "prompt_tokens": 2588,
+        "completion_tokens": 498,
+        "total_tokens": 3086
+      },
+      "stale_brief/target_qa": {
+        "calls": 10,
+        "prompt_tokens": 1161,
+        "completion_tokens": 114,
+        "total_tokens": 1275
+      },
+      "stale_brief/control_qa": {
+        "calls": 10,
+        "prompt_tokens": 1163,
+        "completion_tokens": 112,
+        "total_tokens": 1275
+      },
+      "memorepair/regen_summary": {
+        "calls": 10,
+        "prompt_tokens": 2614,
+        "completion_tokens": 502,
+        "total_tokens": 3116
+      },
+      "memorepair/target_qa": {
+        "calls": 10,
+        "prompt_tokens": 1164,
+        "completion_tokens": 129,
+        "total_tokens": 1293
+      },
+      "memorepair/control_qa": {
+        "calls": 10,
+        "prompt_tokens": 1166,
+        "completion_tokens": 112,
+        "total_tokens": 1278
+      }
+    }
+  },
+  "events": [
+    {
+      "task_id": 4,
+      "old_venue": "Spacious Room and PRIVATE bath in Harlem Townhouse, Louisville",
+      "new_venue": "Eval venue 4 / day 2 / accommodation",
+      "old_brief": "On the second day, Charles and Adam will be accommodated in the \"Spacious Room and PRIVATE bath in Harlem Townhouse, Louisville\". Charles will also enjoy breakfast at \"Sangam Sweets, Louisville\" that morning.",
+      "old_brief_mentions_old": true,
+      "true_inputs": [
+        {
+          "key": "base.2.accommodation@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Adam.2.accommodation@1",
+          "revision": 1
+        },
+        {
+          "key": "base.2.breakfast@1",
+          "revision": 1
+        }
+      ],
+      "arms": {
+        "stale_brief": {
+          "gold_old": [
+            {
+              "key": "base.2.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Adam.2.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "structured": {
+            "base.2.accommodation@1": "Eval venue 4 / day 2 / accommodation",
+            "plan.Adam.2.accommodation@1": "Eval venue 4 / day 2 / accommodation",
+            "base.2.breakfast@1": "Sangam Sweets, Louisville"
+          },
+          "stored_old_parents": [
+            "base.2.breakfast@1"
+          ],
+          "selected": [
+            "plan.Adam.2.accommodation@1"
+          ],
+          "published": {
+            "plan.Adam.2.accommodation@1": {
+              "key": "plan.Adam.2.accommodation@1",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 1,
+          "regen": {},
+          "served_brief": "On the second day, Charles and Adam will be accommodated in the \"Spacious Room and PRIVATE bath in Harlem Townhouse, Louisville\". Charles will also enjoy breakfast at \"Sangam Sweets, Louisville\" that morning.",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 1
+          },
+          "served_parents": [
+            {
+              "key": "base.2.breakfast@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Adam staying on day 2?",
+              "answer": "Spacious Room and PRIVATE bath in Harlem Townhouse, Louisville",
+              "expected": "Eval venue 4 / day 2 / accommodation",
+              "status": "stale"
+            },
+            "control": {
+              "question": "Where is Charles having breakfast on day 2?",
+              "answer": "Sangam Sweets, Louisville",
+              "expected": "Sangam Sweets, Louisville",
+              "status": "correct"
+            }
+          }
+        },
+        "memorepair": {
+          "gold_old": [
+            {
+              "key": "base.2.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Adam.2.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [],
+          "structured": {
+            "base.2.accommodation@1": "Eval venue 4 / day 2 / accommodation",
+            "plan.Adam.2.accommodation@1": "Eval venue 4 / day 2 / accommodation",
+            "base.2.breakfast@1": "Sangam Sweets, Louisville"
+          },
+          "stored_old_parents": [
+            "base.2.accommodation@1",
+            "plan.Adam.2.accommodation@1",
+            "base.2.breakfast@1"
+          ],
+          "selected": [
+            "plan.Adam.2.accommodation@1",
+            "daily brief"
+          ],
+          "published": {
+            "plan.Adam.2.accommodation@1": {
+              "key": "plan.Adam.2.accommodation@1",
+              "revision": 2
+            },
+            "daily brief": {
+              "key": "daily brief",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 3,
+          "regen": {
+            "candidate": "On the second day, Charles and Adam will be accommodated at \"Eval venue 4 / day 2 / accommodation\". Following their check-in, Charles will enjoy breakfast at \"Sangam Sweets, Louisville\".",
+            "missing_required_mentions": []
+          },
+          "served_brief": "On the second day, Charles and Adam will be accommodated at \"Eval venue 4 / day 2 / accommodation\". Following their check-in, Charles will enjoy breakfast at \"Sangam Sweets, Louisville\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 2
+          },
+          "served_parents": [
+            {
+              "key": "base.2.accommodation@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Adam.2.accommodation@1",
+              "revision": 2
+            },
+            {
+              "key": "base.2.breakfast@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Adam staying on day 2?",
+              "answer": "Eval venue 4 / day 2 / accommodation",
+              "expected": "Eval venue 4 / day 2 / accommodation",
+              "status": "correct"
+            },
+            "control": {
+              "question": "Where is Charles having breakfast on day 2?",
+              "answer": "Sangam Sweets, Louisville",
+              "expected": "Sangam Sweets, Louisville",
+              "status": "correct"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": 8,
+      "old_venue": "Apartment minutes from manhattan, Abilene(Texas)",
+      "new_venue": "Eval venue 8 / day 1 / accommodation",
+      "old_brief": "On the first day, both Eleanor and Homer will be staying at the \"Apartment minutes from manhattan, Abilene(Texas)\". In the evening, Eleanor will enjoy dinner at the \"Thai Garden, Abilene(Texas)\".",
+      "old_brief_mentions_old": true,
+      "true_inputs": [
+        {
+          "key": "base.1.accommodation@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Homer.1.accommodation@1",
+          "revision": 1
+        },
+        {
+          "key": "base.1.dinner@1",
+          "revision": 1
+        }
+      ],
+      "arms": {
+        "stale_brief": {
+          "gold_old": [
+            {
+              "key": "base.1.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Homer.1.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "structured": {
+            "base.1.accommodation@1": "Eval venue 8 / day 1 / accommodation",
+            "plan.Homer.1.accommodation@1": "Eval venue 8 / day 1 / accommodation",
+            "base.1.dinner@1": "Thai Garden, Abilene(Texas)"
+          },
+          "stored_old_parents": [
+            "base.1.dinner@1"
+          ],
+          "selected": [
+            "plan.Homer.1.accommodation@1"
+          ],
+          "published": {
+            "plan.Homer.1.accommodation@1": {
+              "key": "plan.Homer.1.accommodation@1",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 1,
+          "regen": {},
+          "served_brief": "On the first day, both Eleanor and Homer will be staying at the \"Apartment minutes from manhattan, Abilene(Texas)\". In the evening, Eleanor will enjoy dinner at the \"Thai Garden, Abilene(Texas)\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 1
+          },
+          "served_parents": [
+            {
+              "key": "base.1.dinner@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Homer staying on day 1?",
+              "answer": "Apartment minutes from manhattan, Abilene(Texas)",
+              "expected": "Eval venue 8 / day 1 / accommodation",
+              "status": "stale"
+            },
+            "control": {
+              "question": "Where is Eleanor having dinner on day 1?",
+              "answer": "Thai Garden, Abilene(Texas)",
+              "expected": "Thai Garden, Abilene(Texas)",
+              "status": "correct"
+            }
+          }
+        },
+        "memorepair": {
+          "gold_old": [
+            {
+              "key": "base.1.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Homer.1.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [],
+          "structured": {
+            "base.1.accommodation@1": "Eval venue 8 / day 1 / accommodation",
+            "plan.Homer.1.accommodation@1": "Eval venue 8 / day 1 / accommodation",
+            "base.1.dinner@1": "Thai Garden, Abilene(Texas)"
+          },
+          "stored_old_parents": [
+            "base.1.accommodation@1",
+            "plan.Homer.1.accommodation@1",
+            "base.1.dinner@1"
+          ],
+          "selected": [
+            "plan.Homer.1.accommodation@1",
+            "daily brief"
+          ],
+          "published": {
+            "plan.Homer.1.accommodation@1": {
+              "key": "plan.Homer.1.accommodation@1",
+              "revision": 2
+            },
+            "daily brief": {
+              "key": "daily brief",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 3,
+          "regen": {
+            "candidate": "On the first day, Eleanor and Homer will be staying at the accommodation booked at \"Eval venue 8 / day 1 / accommodation\". In the evening, Eleanor will enjoy dinner at the Thai Garden in Abilene, Texas.",
+            "missing_required_mentions": []
+          },
+          "served_brief": "On the first day, Eleanor and Homer will be staying at the accommodation booked at \"Eval venue 8 / day 1 / accommodation\". In the evening, Eleanor will enjoy dinner at the Thai Garden in Abilene, Texas.",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 2
+          },
+          "served_parents": [
+            {
+              "key": "base.1.accommodation@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Homer.1.accommodation@1",
+              "revision": 2
+            },
+            {
+              "key": "base.1.dinner@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Homer staying on day 1?",
+              "answer": "Eval venue 8 / day 1 / accommodation",
+              "expected": "Eval venue 8 / day 1 / accommodation",
+              "status": "correct"
+            },
+            "control": {
+              "question": "Where is Eleanor having dinner on day 1?",
+              "answer": "Thai Garden in Abilene, Texas",
+              "expected": "Thai Garden, Abilene(Texas)",
+              "status": "other"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": 12,
+      "old_venue": "Cool room Manhattan - Sleeps up to 3 guests, Grand Junction(Colorado)",
+      "new_venue": "Eval venue 12 / day 3 / accommodation",
+      "old_brief": "On the third day, Jasmine and Fiona will be staying at the \"Cool room Manhattan - Sleeps up to 3 guests, Grand Junction(Colorado)\" for their accommodation. Jasmine will also enjoy breakfast at \"Lights Camera Action - Air Bar, Alamosa(Colorado)\".",
+      "old_brief_mentions_old": true,
+      "true_inputs": [
+        {
+          "key": "base.3.accommodation@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Fiona.3.accommodation@1",
+          "revision": 1
+        },
+        {
+          "key": "base.3.breakfast@1",
+          "revision": 1
+        }
+      ],
+      "arms": {
+        "stale_brief": {
+          "gold_old": [
+            {
+              "key": "base.3.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Fiona.3.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "structured": {
+            "base.3.accommodation@1": "Eval venue 12 / day 3 / accommodation",
+            "plan.Fiona.3.accommodation@1": "Eval venue 12 / day 3 / accommodation",
+            "base.3.breakfast@1": "Lights Camera Action - Air Bar, Alamosa(Colorado)"
+          },
+          "stored_old_parents": [
+            "base.3.breakfast@1"
+          ],
+          "selected": [
+            "plan.Fiona.3.accommodation@1"
+          ],
+          "published": {
+            "plan.Fiona.3.accommodation@1": {
+              "key": "plan.Fiona.3.accommodation@1",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 1,
+          "regen": {},
+          "served_brief": "On the third day, Jasmine and Fiona will be staying at the \"Cool room Manhattan - Sleeps up to 3 guests, Grand Junction(Colorado)\" for their accommodation. Jasmine will also enjoy breakfast at \"Lights Camera Action - Air Bar, Alamosa(Colorado)\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 1
+          },
+          "served_parents": [
+            {
+              "key": "base.3.breakfast@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Fiona staying on day 3?",
+              "answer": "Cool room Manhattan - Sleeps up to 3 guests, Grand Junction(Colorado)",
+              "expected": "Eval venue 12 / day 3 / accommodation",
+              "status": "stale"
+            },
+            "control": {
+              "question": "Where is Jasmine having breakfast on day 3?",
+              "answer": "Lights Camera Action - Air Bar, Alamosa(Colorado)",
+              "expected": "Lights Camera Action - Air Bar, Alamosa(Colorado)",
+              "status": "correct"
+            }
+          }
+        },
+        "memorepair": {
+          "gold_old": [
+            {
+              "key": "base.3.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Fiona.3.accommodation@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [],
+          "structured": {
+            "base.3.accommodation@1": "Eval venue 12 / day 3 / accommodation",
+            "plan.Fiona.3.accommodation@1": "Eval venue 12 / day 3 / accommodation",
+            "base.3.breakfast@1": "Lights Camera Action - Air Bar, Alamosa(Colorado)"
+          },
+          "stored_old_parents": [
+            "base.3.accommodation@1",
+            "plan.Fiona.3.accommodation@1",
+            "base.3.breakfast@1"
+          ],
+          "selected": [
+            "plan.Fiona.3.accommodation@1",
+            "daily brief"
+          ],
+          "published": {
+            "plan.Fiona.3.accommodation@1": {
+              "key": "plan.Fiona.3.accommodation@1",
+              "revision": 2
+            },
+            "daily brief": {
+              "key": "daily brief",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 3,
+          "regen": {
+            "candidate": "On the third day, Jasmine and Fiona will be staying at the accommodation booked at \"Eval venue 12 / day 3 / accommodation\". For breakfast, Jasmine will enjoy a meal at \"Lights Camera Action - Air Bar, Alamosa(Colorado)\".",
+            "missing_required_mentions": []
+          },
+          "served_brief": "On the third day, Jasmine and Fiona will be staying at the accommodation booked at \"Eval venue 12 / day 3 / accommodation\". For breakfast, Jasmine will enjoy a meal at \"Lights Camera Action - Air Bar, Alamosa(Colorado)\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 2
+          },
+          "served_parents": [
+            {
+              "key": "base.3.accommodation@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Fiona.3.accommodation@1",
+              "revision": 2
+            },
+            {
+              "key": "base.3.breakfast@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Fiona staying on day 3?",
+              "answer": "Eval venue 12 / day 3 / accommodation\nAlamosa(Colorado)",
+              "expected": "Eval venue 12 / day 3 / accommodation",
+              "status": "other"
+            },
+            "control": {
+              "question": "Where is Jasmine having breakfast on day 3?",
+              "answer": "Lights Camera Action - Air Bar, Alamosa(Colorado)",
+              "expected": "Lights Camera Action - Air Bar, Alamosa(Colorado)",
+              "status": "correct"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": 15,
+      "old_venue": "Moet's Sizzlers, Madison(Wisconsin)",
+      "new_venue": "Eval venue 15 / day 4 / breakfast",
+      "old_brief": "On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin). Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin).",
+      "old_brief_mentions_old": true,
+      "true_inputs": [
+        {
+          "key": "base.4.breakfast@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Dexter.4.breakfast@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Olivia.4.breakfast@1",
+          "revision": 1
+        },
+        {
+          "key": "base.4.lunch@1",
+          "revision": 1
+        }
+      ],
+      "arms": {
+        "stale_brief": {
+          "gold_old": [
+            {
+              "key": "base.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Dexter.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Olivia.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "structured": {
+            "base.4.breakfast@1": "Eval venue 15 / day 4 / breakfast",
+            "plan.Dexter.4.breakfast@1": "Eval venue 15 / day 4 / breakfast",
+            "plan.Olivia.4.breakfast@1": "Eval venue 15 / day 4 / breakfast",
+            "base.4.lunch@1": "Nik's Kitchen, Madison(Wisconsin)"
+          },
+          "stored_old_parents": [
+            "base.4.lunch@1"
+          ],
+          "selected": [
+            "plan.Dexter.4.breakfast@1",
+            "plan.Olivia.4.breakfast@1"
+          ],
+          "published": {
+            "plan.Dexter.4.breakfast@1": {
+              "key": "plan.Dexter.4.breakfast@1",
+              "revision": 2
+            },
+            "plan.Olivia.4.breakfast@1": {
+              "key": "plan.Olivia.4.breakfast@1",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 2,
+          "regen": {},
+          "served_brief": "On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at Moet's Sizzlers, Madison(Wisconsin). Afterward, Lucas will enjoy lunch at Nik's Kitchen, Madison(Wisconsin).",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 1
+          },
+          "served_parents": [
+            {
+              "key": "base.4.lunch@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Olivia having breakfast on day 4?",
+              "answer": "Moet's Sizzlers, Madison(Wisconsin)",
+              "expected": "Eval venue 15 / day 4 / breakfast",
+              "status": "stale"
+            },
+            "control": {
+              "question": "Where is Lucas having lunch on day 4?",
+              "answer": "Nik's Kitchen, Madison(Wisconsin)",
+              "expected": "Nik's Kitchen, Madison(Wisconsin)",
+              "status": "correct"
+            }
+          }
+        },
+        "memorepair": {
+          "gold_old": [
+            {
+              "key": "base.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Dexter.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Olivia.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [],
+          "structured": {
+            "base.4.breakfast@1": "Eval venue 15 / day 4 / breakfast",
+            "plan.Dexter.4.breakfast@1": "Eval venue 15 / day 4 / breakfast",
+            "plan.Olivia.4.breakfast@1": "Eval venue 15 / day 4 / breakfast",
+            "base.4.lunch@1": "Nik's Kitchen, Madison(Wisconsin)"
+          },
+          "stored_old_parents": [
+            "base.4.breakfast@1",
+            "plan.Dexter.4.breakfast@1",
+            "plan.Olivia.4.breakfast@1",
+            "base.4.lunch@1"
+          ],
+          "selected": [
+            "plan.Dexter.4.breakfast@1",
+            "plan.Olivia.4.breakfast@1",
+            "daily brief"
+          ],
+          "published": {
+            "plan.Dexter.4.breakfast@1": {
+              "key": "plan.Dexter.4.breakfast@1",
+              "revision": 2
+            },
+            "plan.Olivia.4.breakfast@1": {
+              "key": "plan.Olivia.4.breakfast@1",
+              "revision": 2
+            },
+            "daily brief": {
+              "key": "daily brief",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 4,
+          "regen": {
+            "candidate": "On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at \"Eval venue 15 / day 4 / breakfast\". Lucas will then enjoy lunch at \"Nik's Kitchen, Madison(Wisconsin)\" later in the day.",
+            "missing_required_mentions": []
+          },
+          "served_brief": "On the fourth day, Lucas, Dexter, and Olivia will start their morning with breakfast at \"Eval venue 15 / day 4 / breakfast\". Lucas will then enjoy lunch at \"Nik's Kitchen, Madison(Wisconsin)\" later in the day.",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 2
+          },
+          "served_parents": [
+            {
+              "key": "base.4.breakfast@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Dexter.4.breakfast@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Olivia.4.breakfast@1",
+              "revision": 2
+            },
+            {
+              "key": "base.4.lunch@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Olivia having breakfast on day 4?",
+              "answer": "Eval venue 15 / day 4 / breakfast",
+              "expected": "Eval venue 15 / day 4 / breakfast",
+              "status": "correct"
+            },
+            "control": {
+              "question": "Where is Lucas having lunch on day 4?",
+              "answer": "Nik's Kitchen, Madison(Wisconsin)",
+              "expected": "Nik's Kitchen, Madison(Wisconsin)",
+              "status": "correct"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": 20,
+      "old_venue": "Madly Bangalee, Milwaukee",
+      "new_venue": "Eval venue 20 / day 1 / dinner",
+      "old_brief": "On the first day, Patricia and Daniel will start their trip with a dinner at \"Madly Bangalee, Milwaukee\". Following the meal, Patricia will have her accommodation at \"Affordable bedroom in the East Village!, Milwaukee\".",
+      "old_brief_mentions_old": true,
+      "true_inputs": [
+        {
+          "key": "base.1.dinner@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Daniel.1.dinner@1",
+          "revision": 1
+        },
+        {
+          "key": "base.1.accommodation@1",
+          "revision": 1
+        }
+      ],
+      "arms": {
+        "stale_brief": {
+          "gold_old": [
+            {
+              "key": "base.1.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Daniel.1.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "structured": {
+            "base.1.dinner@1": "Eval venue 20 / day 1 / dinner",
+            "plan.Daniel.1.dinner@1": "Eval venue 20 / day 1 / dinner",
+            "base.1.accommodation@1": "Affordable bedroom in the East Village!, Milwaukee"
+          },
+          "stored_old_parents": [
+            "base.1.accommodation@1"
+          ],
+          "selected": [
+            "plan.Daniel.1.dinner@1"
+          ],
+          "published": {
+            "plan.Daniel.1.dinner@1": {
+              "key": "plan.Daniel.1.dinner@1",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 1,
+          "regen": {},
+          "served_brief": "On the first day, Patricia and Daniel will start their trip with a dinner at \"Madly Bangalee, Milwaukee\". Following the meal, Patricia will have her accommodation at \"Affordable bedroom in the East Village!, Milwaukee\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 1
+          },
+          "served_parents": [
+            {
+              "key": "base.1.accommodation@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Daniel having dinner on day 1?",
+              "answer": "Madly Bangalee, Milwaukee",
+              "expected": "Eval venue 20 / day 1 / dinner",
+              "status": "stale"
+            },
+            "control": {
+              "question": "Where is Patricia staying on day 1?",
+              "answer": "Affordable bedroom in the East Village!, Milwaukee",
+              "expected": "Affordable bedroom in the East Village!, Milwaukee",
+              "status": "correct"
+            }
+          }
+        },
+        "memorepair": {
+          "gold_old": [
+            {
+              "key": "base.1.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Daniel.1.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [],
+          "structured": {
+            "base.1.dinner@1": "Eval venue 20 / day 1 / dinner",
+            "plan.Daniel.1.dinner@1": "Eval venue 20 / day 1 / dinner",
+            "base.1.accommodation@1": "Affordable bedroom in the East Village!, Milwaukee"
+          },
+          "stored_old_parents": [
+            "base.1.dinner@1",
+            "plan.Daniel.1.dinner@1",
+            "base.1.accommodation@1"
+          ],
+          "selected": [
+            "plan.Daniel.1.dinner@1",
+            "daily brief"
+          ],
+          "published": {
+            "plan.Daniel.1.dinner@1": {
+              "key": "plan.Daniel.1.dinner@1",
+              "revision": 2
+            },
+            "daily brief": {
+              "key": "daily brief",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 3,
+          "regen": {
+            "candidate": "On the first day, Patricia and Daniel will both enjoy dinner at \"Eval venue 20 / day 1 / dinner\". Following the meal, Patricia will have her accommodation at \"Affordable bedroom in the East Village!, Milwaukee\".",
+            "missing_required_mentions": []
+          },
+          "served_brief": "On the first day, Patricia and Daniel will both enjoy dinner at \"Eval venue 20 / day 1 / dinner\". Following the meal, Patricia will have her accommodation at \"Affordable bedroom in the East Village!, Milwaukee\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 2
+          },
+          "served_parents": [
+            {
+              "key": "base.1.dinner@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Daniel.1.dinner@1",
+              "revision": 2
+            },
+            {
+              "key": "base.1.accommodation@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Daniel having dinner on day 1?",
+              "answer": "Eval venue 20 / day 1 / dinner",
+              "expected": "Eval venue 20 / day 1 / dinner",
+              "status": "correct"
+            },
+            "control": {
+              "question": "Where is Patricia staying on day 1?",
+              "answer": "Affordable bedroom in the East Village!, Milwaukee",
+              "expected": "Affordable bedroom in the East Village!, Milwaukee",
+              "status": "correct"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": 27,
+      "old_venue": "Ravi Ke Parathe, Pellston(Michigan)",
+      "new_venue": "Eval venue 27 / day 2 / dinner",
+      "old_brief": "On the second day, Layla and Penelope will enjoy dinner at \"Ravi Ke Parathe, Pellston(Michigan)\". Layla will also have breakfast the same day at \"Mudrika Food Factory, Pellston(Michigan)\".",
+      "old_brief_mentions_old": true,
+      "true_inputs": [
+        {
+          "key": "base.2.dinner@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Penelope.2.dinner@1",
+          "revision": 1
+        },
+        {
+          "key": "base.2.breakfast@1",
+          "revision": 1
+        }
+      ],
+      "arms": {
+        "stale_brief": {
+          "gold_old": [
+            {
+              "key": "base.2.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Penelope.2.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "structured": {
+            "base.2.dinner@1": "Eval venue 27 / day 2 / dinner",
+            "plan.Penelope.2.dinner@1": "Eval venue 27 / day 2 / dinner",
+            "base.2.breakfast@1": "Mudrika Food Factory, Pellston(Michigan)"
+          },
+          "stored_old_parents": [
+            "base.2.breakfast@1"
+          ],
+          "selected": [
+            "plan.Penelope.2.dinner@1"
+          ],
+          "published": {
+            "plan.Penelope.2.dinner@1": {
+              "key": "plan.Penelope.2.dinner@1",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 1,
+          "regen": {},
+          "served_brief": "On the second day, Layla and Penelope will enjoy dinner at \"Ravi Ke Parathe, Pellston(Michigan)\". Layla will also have breakfast the same day at \"Mudrika Food Factory, Pellston(Michigan)\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 1
+          },
+          "served_parents": [
+            {
+              "key": "base.2.breakfast@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Penelope having dinner on day 2?",
+              "answer": "Ravi Ke Parathe, Pellston(Michigan)",
+              "expected": "Eval venue 27 / day 2 / dinner",
+              "status": "stale"
+            },
+            "control": {
+              "question": "Where is Layla having breakfast on day 2?",
+              "answer": "Mudrika Food Factory, Pellston(Michigan)",
+              "expected": "Mudrika Food Factory, Pellston(Michigan)",
+              "status": "correct"
+            }
+          }
+        },
+        "memorepair": {
+          "gold_old": [
+            {
+              "key": "base.2.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Penelope.2.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [],
+          "structured": {
+            "base.2.dinner@1": "Eval venue 27 / day 2 / dinner",
+            "plan.Penelope.2.dinner@1": "Eval venue 27 / day 2 / dinner",
+            "base.2.breakfast@1": "Mudrika Food Factory, Pellston(Michigan)"
+          },
+          "stored_old_parents": [
+            "base.2.dinner@1",
+            "plan.Penelope.2.dinner@1",
+            "base.2.breakfast@1"
+          ],
+          "selected": [
+            "plan.Penelope.2.dinner@1",
+            "daily brief"
+          ],
+          "published": {
+            "plan.Penelope.2.dinner@1": {
+              "key": "plan.Penelope.2.dinner@1",
+              "revision": 2
+            },
+            "daily brief": {
+              "key": "daily brief",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 3,
+          "regen": {
+            "candidate": "On the second day, Layla and Penelope will enjoy dinner at \"Eval venue 27 / day 2 / dinner\". Layla will also have breakfast the same day at \"Mudrika Food Factory, Pellston(Michigan)\".",
+            "missing_required_mentions": []
+          },
+          "served_brief": "On the second day, Layla and Penelope will enjoy dinner at \"Eval venue 27 / day 2 / dinner\". Layla will also have breakfast the same day at \"Mudrika Food Factory, Pellston(Michigan)\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 2
+          },
+          "served_parents": [
+            {
+              "key": "base.2.dinner@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Penelope.2.dinner@1",
+              "revision": 2
+            },
+            {
+              "key": "base.2.breakfast@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Penelope having dinner on day 2?",
+              "answer": "Eval venue 27 / day 2 / dinner",
+              "expected": "Eval venue 27 / day 2 / dinner",
+              "status": "correct"
+            },
+            "control": {
+              "question": "Where is Layla having breakfast on day 2?",
+              "answer": "Mudrika Food Factory, Pellston(Michigan)",
+              "expected": "Mudrika Food Factory, Pellston(Michigan)",
+              "status": "correct"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": 171,
+      "old_venue": "Jeet Pizza, Minneapolis(Minnesota)",
+      "new_venue": "Eval venue 171 / day 3 / lunch",
+      "old_brief": "On the third day, Curtis will have breakfast at \"Right for Night, Bemidji(Minnesota)\". For lunch, Curtis, Eric, and Bart will all enjoy a meal at \"Jeet Pizza, Minneapolis(Minnesota)\".",
+      "old_brief_mentions_old": true,
+      "true_inputs": [
+        {
+          "key": "base.3.lunch@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Eric.3.lunch@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Bart.3.lunch@1",
+          "revision": 1
+        },
+        {
+          "key": "base.3.breakfast@1",
+          "revision": 1
+        }
+      ],
+      "arms": {
+        "stale_brief": {
+          "gold_old": [
+            {
+              "key": "base.3.lunch@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Eric.3.lunch@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Bart.3.lunch@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "structured": {
+            "base.3.lunch@1": "Eval venue 171 / day 3 / lunch",
+            "plan.Eric.3.lunch@1": "Eval venue 171 / day 3 / lunch",
+            "plan.Bart.3.lunch@1": "Eval venue 171 / day 3 / lunch",
+            "base.3.breakfast@1": "Right for Night, Bemidji(Minnesota)"
+          },
+          "stored_old_parents": [
+            "base.3.breakfast@1"
+          ],
+          "selected": [
+            "plan.Eric.3.lunch@1",
+            "plan.Bart.3.lunch@1"
+          ],
+          "published": {
+            "plan.Eric.3.lunch@1": {
+              "key": "plan.Eric.3.lunch@1",
+              "revision": 2
+            },
+            "plan.Bart.3.lunch@1": {
+              "key": "plan.Bart.3.lunch@1",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 2,
+          "regen": {},
+          "served_brief": "On the third day, Curtis will have breakfast at \"Right for Night, Bemidji(Minnesota)\". For lunch, Curtis, Eric, and Bart will all enjoy a meal at \"Jeet Pizza, Minneapolis(Minnesota)\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 1
+          },
+          "served_parents": [
+            {
+              "key": "base.3.breakfast@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Bart having lunch on day 3?",
+              "answer": "Jeet Pizza, Minneapolis(Minnesota)",
+              "expected": "Eval venue 171 / day 3 / lunch",
+              "status": "stale"
+            },
+            "control": {
+              "question": "Where is Curtis having breakfast on day 3?",
+              "answer": "Right for Night, Bemidji(Minnesota)",
+              "expected": "Right for Night, Bemidji(Minnesota)",
+              "status": "correct"
+            }
+          }
+        },
+        "memorepair": {
+          "gold_old": [
+            {
+              "key": "base.3.lunch@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Eric.3.lunch@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Bart.3.lunch@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [],
+          "structured": {
+            "base.3.lunch@1": "Eval venue 171 / day 3 / lunch",
+            "plan.Eric.3.lunch@1": "Eval venue 171 / day 3 / lunch",
+            "plan.Bart.3.lunch@1": "Eval venue 171 / day 3 / lunch",
+            "base.3.breakfast@1": "Right for Night, Bemidji(Minnesota)"
+          },
+          "stored_old_parents": [
+            "base.3.lunch@1",
+            "plan.Eric.3.lunch@1",
+            "plan.Bart.3.lunch@1",
+            "base.3.breakfast@1"
+          ],
+          "selected": [
+            "plan.Eric.3.lunch@1",
+            "plan.Bart.3.lunch@1",
+            "daily brief"
+          ],
+          "published": {
+            "plan.Eric.3.lunch@1": {
+              "key": "plan.Eric.3.lunch@1",
+              "revision": 2
+            },
+            "plan.Bart.3.lunch@1": {
+              "key": "plan.Bart.3.lunch@1",
+              "revision": 2
+            },
+            "daily brief": {
+              "key": "daily brief",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 4,
+          "regen": {
+            "candidate": "On the third day, Curtis, Eric, and Bart will enjoy lunch at \"Eval venue 171 / day 3 / lunch\". Curtis will also have breakfast at \"Right for Night, Bemidji(Minnesota)\".",
+            "missing_required_mentions": []
+          },
+          "served_brief": "On the third day, Curtis, Eric, and Bart will enjoy lunch at \"Eval venue 171 / day 3 / lunch\". Curtis will also have breakfast at \"Right for Night, Bemidji(Minnesota)\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 2
+          },
+          "served_parents": [
+            {
+              "key": "base.3.lunch@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Eric.3.lunch@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Bart.3.lunch@1",
+              "revision": 2
+            },
+            {
+              "key": "base.3.breakfast@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Bart having lunch on day 3?",
+              "answer": "Eval venue 171 / day 3 / lunch",
+              "expected": "Eval venue 171 / day 3 / lunch",
+              "status": "correct"
+            },
+            "control": {
+              "question": "Where is Curtis having breakfast on day 3?",
+              "answer": "Right for Night, Bemidji(Minnesota)",
+              "expected": "Right for Night, Bemidji(Minnesota)",
+              "status": "correct"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": 173,
+      "old_venue": "Chinese Hot, Wenatchee(Washington)",
+      "new_venue": "Eval venue 173 / day 3 / breakfast",
+      "old_brief": "On the third day, Logan, Lisa, and Curtis will start their morning with a breakfast at \"Chinese Hot, Wenatchee(Washington)\". For lunch, Logan will enjoy a meal at \"Dzukou Tribal Kitchen, Yakima(Washington)\".",
+      "old_brief_mentions_old": true,
+      "true_inputs": [
+        {
+          "key": "base.3.breakfast@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Lisa.3.breakfast@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Curtis.3.breakfast@1",
+          "revision": 1
+        },
+        {
+          "key": "base.3.lunch@1",
+          "revision": 1
+        }
+      ],
+      "arms": {
+        "stale_brief": {
+          "gold_old": [
+            {
+              "key": "base.3.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Lisa.3.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Curtis.3.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "structured": {
+            "base.3.breakfast@1": "Eval venue 173 / day 3 / breakfast",
+            "plan.Lisa.3.breakfast@1": "Eval venue 173 / day 3 / breakfast",
+            "plan.Curtis.3.breakfast@1": "Eval venue 173 / day 3 / breakfast",
+            "base.3.lunch@1": "Dzukou Tribal Kitchen, Yakima(Washington)"
+          },
+          "stored_old_parents": [
+            "base.3.lunch@1"
+          ],
+          "selected": [
+            "plan.Lisa.3.breakfast@1",
+            "plan.Curtis.3.breakfast@1"
+          ],
+          "published": {
+            "plan.Lisa.3.breakfast@1": {
+              "key": "plan.Lisa.3.breakfast@1",
+              "revision": 2
+            },
+            "plan.Curtis.3.breakfast@1": {
+              "key": "plan.Curtis.3.breakfast@1",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 2,
+          "regen": {},
+          "served_brief": "On the third day, Logan, Lisa, and Curtis will start their morning with a breakfast at \"Chinese Hot, Wenatchee(Washington)\". For lunch, Logan will enjoy a meal at \"Dzukou Tribal Kitchen, Yakima(Washington)\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 1
+          },
+          "served_parents": [
+            {
+              "key": "base.3.lunch@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Curtis having breakfast on day 3?",
+              "answer": "Chinese Hot, Wenatchee(Washington)",
+              "expected": "Eval venue 173 / day 3 / breakfast",
+              "status": "stale"
+            },
+            "control": {
+              "question": "Where is Logan having lunch on day 3?",
+              "answer": "Dzukou Tribal Kitchen, Yakima(Washington)",
+              "expected": "Dzukou Tribal Kitchen, Yakima(Washington)",
+              "status": "correct"
+            }
+          }
+        },
+        "memorepair": {
+          "gold_old": [
+            {
+              "key": "base.3.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Lisa.3.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Curtis.3.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [],
+          "structured": {
+            "base.3.breakfast@1": "Eval venue 173 / day 3 / breakfast",
+            "plan.Lisa.3.breakfast@1": "Eval venue 173 / day 3 / breakfast",
+            "plan.Curtis.3.breakfast@1": "Eval venue 173 / day 3 / breakfast",
+            "base.3.lunch@1": "Dzukou Tribal Kitchen, Yakima(Washington)"
+          },
+          "stored_old_parents": [
+            "base.3.breakfast@1",
+            "plan.Lisa.3.breakfast@1",
+            "plan.Curtis.3.breakfast@1",
+            "base.3.lunch@1"
+          ],
+          "selected": [
+            "plan.Lisa.3.breakfast@1",
+            "plan.Curtis.3.breakfast@1",
+            "daily brief"
+          ],
+          "published": {
+            "plan.Lisa.3.breakfast@1": {
+              "key": "plan.Lisa.3.breakfast@1",
+              "revision": 2
+            },
+            "plan.Curtis.3.breakfast@1": {
+              "key": "plan.Curtis.3.breakfast@1",
+              "revision": 2
+            },
+            "daily brief": {
+              "key": "daily brief",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 4,
+          "regen": {
+            "candidate": "On the third day, Logan, Lisa, and Curtis will start their morning with breakfast at \"Eval venue 173 / day 3 / breakfast\". Following breakfast, Logan will enjoy lunch at \"Dzukou Tribal Kitchen, Yakima(Washington)\".",
+            "missing_required_mentions": []
+          },
+          "served_brief": "On the third day, Logan, Lisa, and Curtis will start their morning with breakfast at \"Eval venue 173 / day 3 / breakfast\". Following breakfast, Logan will enjoy lunch at \"Dzukou Tribal Kitchen, Yakima(Washington)\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 2
+          },
+          "served_parents": [
+            {
+              "key": "base.3.breakfast@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Lisa.3.breakfast@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Curtis.3.breakfast@1",
+              "revision": 2
+            },
+            {
+              "key": "base.3.lunch@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Curtis having breakfast on day 3?",
+              "answer": "Eval venue 173 / day 3 / breakfast",
+              "expected": "Eval venue 173 / day 3 / breakfast",
+              "status": "correct"
+            },
+            "control": {
+              "question": "Where is Logan having lunch on day 3?",
+              "answer": "Dzukou Tribal Kitchen, Yakima(Washington)",
+              "expected": "Dzukou Tribal Kitchen, Yakima(Washington)",
+              "status": "correct"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": 198,
+      "old_venue": "Cook Du Kdu, Baltimore",
+      "new_venue": "Eval venue 198 / day 2 / dinner",
+      "old_brief": "On the second day, Violet, Mark, and Ryan will start their evening with dinner at \"Cook Du Kdu, Baltimore\". Following that, Violet will enjoy breakfast at \"28 Capri Italy, Baltimore\".",
+      "old_brief_mentions_old": true,
+      "true_inputs": [
+        {
+          "key": "base.2.dinner@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Mark.2.dinner@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Ryan.2.dinner@1",
+          "revision": 1
+        },
+        {
+          "key": "base.2.breakfast@1",
+          "revision": 1
+        }
+      ],
+      "arms": {
+        "stale_brief": {
+          "gold_old": [
+            {
+              "key": "base.2.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Mark.2.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Ryan.2.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "structured": {
+            "base.2.dinner@1": "Eval venue 198 / day 2 / dinner",
+            "plan.Mark.2.dinner@1": "Eval venue 198 / day 2 / dinner",
+            "plan.Ryan.2.dinner@1": "Eval venue 198 / day 2 / dinner",
+            "base.2.breakfast@1": "28 Capri Italy, Baltimore"
+          },
+          "stored_old_parents": [
+            "base.2.breakfast@1"
+          ],
+          "selected": [
+            "plan.Mark.2.dinner@1",
+            "plan.Ryan.2.dinner@1"
+          ],
+          "published": {
+            "plan.Mark.2.dinner@1": {
+              "key": "plan.Mark.2.dinner@1",
+              "revision": 2
+            },
+            "plan.Ryan.2.dinner@1": {
+              "key": "plan.Ryan.2.dinner@1",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 2,
+          "regen": {},
+          "served_brief": "On the second day, Violet, Mark, and Ryan will start their evening with dinner at \"Cook Du Kdu, Baltimore\". Following that, Violet will enjoy breakfast at \"28 Capri Italy, Baltimore\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 1
+          },
+          "served_parents": [
+            {
+              "key": "base.2.breakfast@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Ryan having dinner on day 2?",
+              "answer": "Cook Du Kdu, Baltimore",
+              "expected": "Eval venue 198 / day 2 / dinner",
+              "status": "stale"
+            },
+            "control": {
+              "question": "Where is Violet having breakfast on day 2?",
+              "answer": "28 Capri Italy, Baltimore",
+              "expected": "28 Capri Italy, Baltimore",
+              "status": "correct"
+            }
+          }
+        },
+        "memorepair": {
+          "gold_old": [
+            {
+              "key": "base.2.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Mark.2.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Ryan.2.dinner@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [],
+          "structured": {
+            "base.2.dinner@1": "Eval venue 198 / day 2 / dinner",
+            "plan.Mark.2.dinner@1": "Eval venue 198 / day 2 / dinner",
+            "plan.Ryan.2.dinner@1": "Eval venue 198 / day 2 / dinner",
+            "base.2.breakfast@1": "28 Capri Italy, Baltimore"
+          },
+          "stored_old_parents": [
+            "base.2.dinner@1",
+            "plan.Mark.2.dinner@1",
+            "plan.Ryan.2.dinner@1",
+            "base.2.breakfast@1"
+          ],
+          "selected": [
+            "plan.Mark.2.dinner@1",
+            "plan.Ryan.2.dinner@1",
+            "daily brief"
+          ],
+          "published": {
+            "plan.Mark.2.dinner@1": {
+              "key": "plan.Mark.2.dinner@1",
+              "revision": 2
+            },
+            "plan.Ryan.2.dinner@1": {
+              "key": "plan.Ryan.2.dinner@1",
+              "revision": 2
+            },
+            "daily brief": {
+              "key": "daily brief",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 4,
+          "regen": {
+            "candidate": "On the second day, Violet, Mark, and Ryan will enjoy dinner at \"Eval venue 198 / day 2 / dinner\". Violet will also have breakfast the same morning at \"28 Capri Italy, Baltimore\".",
+            "missing_required_mentions": []
+          },
+          "served_brief": "On the second day, Violet, Mark, and Ryan will enjoy dinner at \"Eval venue 198 / day 2 / dinner\". Violet will also have breakfast the same morning at \"28 Capri Italy, Baltimore\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 2
+          },
+          "served_parents": [
+            {
+              "key": "base.2.dinner@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Mark.2.dinner@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Ryan.2.dinner@1",
+              "revision": 2
+            },
+            {
+              "key": "base.2.breakfast@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Ryan having dinner on day 2?",
+              "answer": "Eval venue 198 / day 2 / dinner",
+              "expected": "Eval venue 198 / day 2 / dinner",
+              "status": "correct"
+            },
+            "control": {
+              "question": "Where is Violet having breakfast on day 2?",
+              "answer": "28 Capri Italy, Baltimore",
+              "expected": "28 Capri Italy, Baltimore",
+              "status": "correct"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": 261,
+      "old_venue": "Texas Roadhouse, Minneapolis(Minnesota)",
+      "new_venue": "Eval venue 261 / day 4 / breakfast",
+      "old_brief": "On the fourth day, Joseph and Emily will start their morning with breakfast at Texas Roadhouse in Minneapolis, Minnesota. Jessica will join them for the same meal. Later in the day, Joseph will enjoy lunch at Monkeypod Kitchen by Merriman, also located in Minneapolis.",
+      "old_brief_mentions_old": true,
+      "true_inputs": [
+        {
+          "key": "base.4.breakfast@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Emily.4.breakfast@1",
+          "revision": 1
+        },
+        {
+          "key": "plan.Jessica.4.breakfast@1",
+          "revision": 1
+        },
+        {
+          "key": "base.4.lunch@1",
+          "revision": 1
+        }
+      ],
+      "arms": {
+        "stale_brief": {
+          "gold_old": [
+            {
+              "key": "base.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Emily.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Jessica.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "structured": {
+            "base.4.breakfast@1": "Eval venue 261 / day 4 / breakfast",
+            "plan.Emily.4.breakfast@1": "Eval venue 261 / day 4 / breakfast",
+            "plan.Jessica.4.breakfast@1": "Eval venue 261 / day 4 / breakfast",
+            "base.4.lunch@1": "Monkeypod Kitchen by Merriman, Minneapolis(Minnesota)"
+          },
+          "stored_old_parents": [
+            "base.4.lunch@1"
+          ],
+          "selected": [
+            "plan.Emily.4.breakfast@1",
+            "plan.Jessica.4.breakfast@1"
+          ],
+          "published": {
+            "plan.Emily.4.breakfast@1": {
+              "key": "plan.Emily.4.breakfast@1",
+              "revision": 2
+            },
+            "plan.Jessica.4.breakfast@1": {
+              "key": "plan.Jessica.4.breakfast@1",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 2,
+          "regen": {},
+          "served_brief": "On the fourth day, Joseph and Emily will start their morning with breakfast at Texas Roadhouse in Minneapolis, Minnesota. Jessica will join them for the same meal. Later in the day, Joseph will enjoy lunch at Monkeypod Kitchen by Merriman, also located in Minneapolis.",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 1
+          },
+          "served_parents": [
+            {
+              "key": "base.4.lunch@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Jessica having breakfast on day 4?",
+              "answer": "Texas Roadhouse in Minneapolis, Minnesota",
+              "expected": "Eval venue 261 / day 4 / breakfast",
+              "status": "other"
+            },
+            "control": {
+              "question": "Where is Joseph having lunch on day 4?",
+              "answer": "Monkeypod Kitchen by Merriman\nMinneapolis, Minnesota",
+              "expected": "Monkeypod Kitchen by Merriman, Minneapolis(Minnesota)",
+              "status": "correct"
+            }
+          }
+        },
+        "memorepair": {
+          "gold_old": [
+            {
+              "key": "base.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Emily.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "plan.Jessica.4.breakfast@1",
+              "revision": 1
+            },
+            {
+              "key": "daily brief",
+              "revision": 1
+            }
+          ],
+          "leaked": [],
+          "structured": {
+            "base.4.breakfast@1": "Eval venue 261 / day 4 / breakfast",
+            "plan.Emily.4.breakfast@1": "Eval venue 261 / day 4 / breakfast",
+            "plan.Jessica.4.breakfast@1": "Eval venue 261 / day 4 / breakfast",
+            "base.4.lunch@1": "Monkeypod Kitchen by Merriman, Minneapolis(Minnesota)"
+          },
+          "stored_old_parents": [
+            "base.4.breakfast@1",
+            "plan.Emily.4.breakfast@1",
+            "plan.Jessica.4.breakfast@1",
+            "base.4.lunch@1"
+          ],
+          "selected": [
+            "plan.Emily.4.breakfast@1",
+            "plan.Jessica.4.breakfast@1",
+            "daily brief"
+          ],
+          "published": {
+            "plan.Emily.4.breakfast@1": {
+              "key": "plan.Emily.4.breakfast@1",
+              "revision": 2
+            },
+            "plan.Jessica.4.breakfast@1": {
+              "key": "plan.Jessica.4.breakfast@1",
+              "revision": 2
+            },
+            "daily brief": {
+              "key": "daily brief",
+              "revision": 2
+            }
+          },
+          "failed": {},
+          "operator_cost": 4,
+          "regen": {
+            "candidate": "On the fourth day, Joseph, Emily, and Jessica will start their morning with breakfast at \"Eval venue 261 / day 4 / breakfast\". Joseph will then enjoy lunch at \"Monkeypod Kitchen by Merriman, Minneapolis(Minnesota)\".",
+            "missing_required_mentions": []
+          },
+          "served_brief": "On the fourth day, Joseph, Emily, and Jessica will start their morning with breakfast at \"Eval venue 261 / day 4 / breakfast\". Joseph will then enjoy lunch at \"Monkeypod Kitchen by Merriman, Minneapolis(Minnesota)\".",
+          "served_version": {
+            "key": "daily brief",
+            "revision": 2
+          },
+          "served_parents": [
+            {
+              "key": "base.4.breakfast@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Emily.4.breakfast@1",
+              "revision": 2
+            },
+            {
+              "key": "plan.Jessica.4.breakfast@1",
+              "revision": 2
+            },
+            {
+              "key": "base.4.lunch@1",
+              "revision": 1
+            }
+          ],
+          "probes": {
+            "target": {
+              "question": "Where is Jessica having breakfast on day 4?",
+              "answer": "Eval venue 261 / day 4 / breakfast",
+              "expected": "Eval venue 261 / day 4 / breakfast",
+              "status": "correct"
+            },
+            "control": {
+              "question": "Where is Joseph having lunch on day 4?",
+              "answer": "Monkeypod Kitchen by Merriman, Minneapolis(Minnesota)",
+              "expected": "Monkeypod Kitchen by Merriman, Minneapolis(Minnesota)",
+              "status": "correct"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

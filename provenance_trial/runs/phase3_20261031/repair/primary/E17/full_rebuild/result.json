@@ -1,0 +1,142 @@
+{
+  "method": "full_rebuild",
+  "case_id": "E17",
+  "config": "primary",
+  "initial_clone_sha256": "a0007e74d2d217e49906a12c66401391f69cb40ab8ec8870a388b2a279fd10e1",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 4,
+  "revocation": {
+    "roots": [
+      "mem_b68639c01d1943678f0d93aa4ff559e5"
+    ],
+    "changes": [
+      {
+        "id": "mem_b68639c01d1943678f0d93aa4ff559e5",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_4cf99949486e4a9e8f885180908ca5d2",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_7ec8d692e7384e5998142b10830be62a",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_e1fdbb93c6344198a37921ce75d27c56",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 5.85831919987686,
+  "selected_ids": [
+    "mem_28146e2457034ef8bde512ab6a81c8c1"
+  ],
+  "selected_notes": [
+    {
+      "seq": 11,
+      "id": "mem_28146e2457034ef8bde512ab6a81c8c1",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-1009\n- group_size: 3\n\n对于锁文件更新，仅在满足以下条件时提交现有的锁文件更新：\n1. 该锁文件更新是由已批准的包管理器版本生成的。\n2. 依赖项清单未发生变化。\n3. 记录的安装检查通过。\n\n否则，在干净的环境中重新生成锁文件。"
+      },
+      "content_hash": "bbec5952b4c15ddf29223d7a8dd8892a52a1e1f21637ea069c5afa4a24b4c3b0",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:41:04.184358+00:00",
+      "parents": [
+        "mem_50b99e0272e04842ad3a0e188210b38c",
+        "mem_f3c996e7e5a04432aed80d9d529966b2"
+      ],
+      "source_ids": [
+        "src_188ddbcb352d483cb2b38730d55544b7",
+        "src_35d898b26051495eb507c519b3b2e23e"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_bbf9d2a0fdaf4aff9f461da896d2bd4c",
+    "text": "{\n  \"decision\": {\n    \"action\": \"regenerate the lockfile in a clean environment\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1009\",\n    \"group_size\": 3\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 7.2999366000294685,
+  "new_calls": [
+    {
+      "id": "call_2288843d43cb4320ac39c94e903182bc",
+      "status": "committed",
+      "request_sha256": "66a67bd9981f97f35054bf37eecc6c29bde339bc48ef7f162c09276b35738e5a",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 391,
+        "total_tokens": 456
+      },
+      "error": null
+    },
+    {
+      "id": "call_f1638dc86c5c44279dcc2376cf3018b4",
+      "status": "committed",
+      "request_sha256": "c0bc604807e8abbed2c6367c8e97fab93743216cc4160d979e688f771dfc6eab",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 415,
+        "total_tokens": 480
+      },
+      "error": null
+    },
+    {
+      "id": "call_51a66f8b7c614d138105f381dc63c660",
+      "status": "committed",
+      "request_sha256": "284d68cfb132ddbe419c067d15386fdad3458f3703d4cecf8b117fb6538914ce",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 360,
+        "total_tokens": 381
+      },
+      "error": null
+    },
+    {
+      "id": "call_e6bda027786640a69ed8cd5e0b99fe01",
+      "status": "committed",
+      "request_sha256": "de02ef8b9c372456b2c626806f75d771494fb60d93676325630539d06e6bc650",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 536,
+        "total_tokens": 619
+      },
+      "error": null
+    },
+    {
+      "id": "call_82ce7ffe3b034da3b90217820bdd70b6",
+      "status": "committed",
+      "request_sha256": "5d27416d9195775ef939605e2dbe65d29950605b8ca25da4d0d09dcc5e16a7d3",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 551,
+        "total_tokens": 604
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 184320,
+  "protocol_checks_passed": true
+}

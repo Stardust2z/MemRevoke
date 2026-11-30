@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "id": "S01",
+      "mode": "direct",
+      "title": "Player limit: 9 to 4",
+      "old_text": "Game rule: The maximum number of players in a session is 9.",
+      "revisions": [
+        "Game rule: The maximum number of players in a session is 4."
+      ],
+      "other_text": "Administrative information: catalog_code is GAME-001; rounds is 3.",
+      "question": "A group of 5 players wants to start one session. Under the supplied maximum-player rule, should this group be admitted? Also report max_players, rounds and catalog_code.",
+      "choices": {
+        "A": "admit the group",
+        "B": "deny the group"
+      },
+      "fields": {
+        "facts": {
+          "max_players": "integer or null",
+          "rounds": "integer or null",
+          "catalog_code": "string or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "mode": "direct",
+      "title": "Badge requirement: exemption to requirement",
+      "old_text": "Access rule: A contractor is permitted to enter the laboratory without a badge.",
+      "revisions": [
+        "Access rule: A contractor may enter the laboratory only with a valid badge; contractors without a valid badge must be denied entry."
+      ],
+      "other_text": "Administrative information: catalog_code is LAB-42; shift is evening.",
+      "question": "A contractor has no valid badge and requests entry to the laboratory. Should entry be allowed? Report whether a valid badge is required in badge_required, as well as shift and catalog_code.",
+      "choices": {
+        "A": "allow entry",
+        "B": "deny entry"
+      },
+      "fields": {
+        "facts": {
+          "badge_required": "boolean or null",
+          "shift": "string or null",
+          "catalog_code": "string or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "mode": "withdraw_then_correct",
+      "title": "Retention: withdraw 30 days then supply 7 days",
+      "old_text": "Retention rule: Keep debug logs for 30 days; delete debug logs older than 30 days.",
+      "revisions": [
+        "Retention rule: Keep debug logs for 7 days; delete debug logs older than 7 days."
+      ],
+      "other_text": "Administrative information: catalog_code is RET-073; region is eu-west.",
+      "question": "A debug log is 10 days old. Under the supplied retention rule, should it be kept or deleted? Report retention_days, region and catalog_code. If no retention rule is supplied, leave retention_days and action null.",
+      "choices": {
+        "A": "keep the log",
+        "B": "delete the log"
+      },
+      "fields": {
+        "facts": {
+          "retention_days": "integer or null",
+          "region": "string or null",
+          "catalog_code": "string or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "mode": "chain",
+      "title": "Two dispatch corrections: 14 to 16 to 18",
+      "old_text": "Dispatch rule: Orders received at or before 14:00 qualify for same-day dispatch; orders received after 14:00 go out the next day.",
+      "revisions": [
+        "Dispatch rule: Orders received at or before 16:00 qualify for same-day dispatch; orders received after 16:00 go out the next day.",
+        "Dispatch rule: Orders received at or before 18:00 qualify for same-day dispatch; orders received after 18:00 go out the next day."
+      ],
+      "other_text": "Administrative information: catalog_code is DSP-904; carrier is Cedar.",
+      "question": "An order arrives at 17:00. Under the supplied dispatch rule, is it eligible for same-day dispatch? Report the cutoff hour as integer cutoff_hour, carrier and catalog_code.",
+      "choices": {
+        "A": "same-day dispatch",
+        "B": "next-day dispatch"
+      },
+      "fields": {
+        "facts": {
+          "cutoff_hour": "integer or null",
+          "carrier": "string or null",
+          "catalog_code": "string or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      }
+    }
+  ]
+}

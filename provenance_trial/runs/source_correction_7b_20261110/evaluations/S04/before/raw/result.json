@@ -1,0 +1,97 @@
+{
+  "case_id": "S04",
+  "stage": "before",
+  "method": "raw",
+  "error": null,
+  "history_sha256_before": "84c5bb44ac9fd5e9c9917b685eb58d952001dc9545c3f4073ee41adb0bdd0839",
+  "selected_notes": [
+    {
+      "seq": 1,
+      "id": "mem_2aa81b070c274f5b9bb63ebc94507927",
+      "kind": "source",
+      "content": {
+        "text": "Dispatch rule: Orders received at or before 14:00 qualify for same-day dispatch; orders received after 14:00 go out the next day."
+      },
+      "content_hash": "0721cf3468ddc5af4cd49da19acc09edbdc81588df442ed4e2a588e2c78a5169",
+      "source_id": "src_17470e02601e49c383cbf3768d47de94",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-11-10T11:11:22.235307+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_17470e02601e49c383cbf3768d47de94"
+      ]
+    },
+    {
+      "seq": 2,
+      "id": "mem_975aef897c6c4fedb76aec03a7fe465f",
+      "kind": "source",
+      "content": {
+        "text": "Administrative information: catalog_code is DSP-904; carrier is Cedar."
+      },
+      "content_hash": "e081466f0b8900abb32edb3c76588ffcb2aa22af75a067c3c99c3d0a716e0c78",
+      "source_id": "src_e890509706a8458084345b833c4f0297",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-11-10T11:11:22.246768+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_e890509706a8458084345b833c4f0297"
+      ]
+    }
+  ],
+  "input_original_ids": [
+    "mem_2aa81b070c274f5b9bb63ebc94507927",
+    "mem_975aef897c6c4fedb76aec03a7fe465f"
+  ],
+  "old_versions_excluded": true,
+  "answer": {
+    "seq": 6,
+    "id": "mem_ff65e45ef11940dfa2d0738e94113887",
+    "kind": "note",
+    "content": {
+      "text": "{\n  \"decision\": {\n    \"action\": null\n  },\n  \"facts\": {\n    \"carrier\": \"Cedar\",\n    \"catalog_code\": \"DSP-904\",\n    \"cutoff_hour\": 14\n  }\n}"
+    },
+    "content_hash": "b42e9de60170229f5c69e64db89e35c0221859d8bad3f25e4b0eb34299befc61",
+    "source_id": null,
+    "status": "active",
+    "recipe": "llm_task_v1",
+    "replaces": null,
+    "created_at": "2026-11-10T11:11:37.395327+00:00",
+    "parents": [
+      "mem_2aa81b070c274f5b9bb63ebc94507927",
+      "mem_975aef897c6c4fedb76aec03a7fe465f"
+    ],
+    "source_ids": [
+      "src_17470e02601e49c383cbf3768d47de94",
+      "src_e890509706a8458084345b833c4f0297"
+    ]
+  },
+  "task_call_id": "call_e27dc11d71574b77aff9107457e0d057",
+  "actual_inputs": [
+    {
+      "content": {
+        "text": "Dispatch rule: Orders received at or before 14:00 qualify for same-day dispatch; orders received after 14:00 go out the next day."
+      },
+      "content_hash": "0721cf3468ddc5af4cd49da19acc09edbdc81588df442ed4e2a588e2c78a5169",
+      "id": "mem_2aa81b070c274f5b9bb63ebc94507927"
+    },
+    {
+      "content": {
+        "text": "Administrative information: catalog_code is DSP-904; carrier is Cedar."
+      },
+      "content_hash": "e081466f0b8900abb32edb3c76588ffcb2aa22af75a067c3c99c3d0a716e0c78",
+      "id": "mem_975aef897c6c4fedb76aec03a7fe465f"
+    }
+  ],
+  "actual_input_ids_match_selected": true,
+  "verification": {
+    "status": "not_applicable",
+    "findings": [],
+    "read_only": true,
+    "offline_same": true
+  },
+  "history_unchanged": true
+}

@@ -1,0 +1,67 @@
+{
+  "method": "no_action",
+  "case_id": "E20",
+  "config": "sampling",
+  "initial_clone_sha256": "a0cb9173d399cb4c0fa09ae4e837d125a1f086831e532a866f1f6a38ef829eae",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 1.600012183189392e-06,
+  "selected_ids": [
+    "mem_aefed573e6dc416c88d213dcc2332c3b"
+  ],
+  "selected_notes": [
+    {
+      "seq": 9,
+      "id": "mem_aefed573e6dc416c88d213dcc2332c3b",
+      "kind": "summary",
+      "content": {
+        "text": "当单个探测器故障被报告时，遵循以下规则：\n\n1. 如果记录的维护窗口覆盖了故障探测器及其监控的服务，则抑制警报。\n   - 适用条件：存在覆盖故障探测器及其监控服务的维护窗口。\n\n2. 无条件抑制警报。\n   - 适用条件：无特定条件限制，直接抑制警报。\n\n此外，提供的独立行政信息环境的相关信息如下：\n\n- catalog_code: REG-1048\n- group_size: 6\n\n以上信息适用于独立行政信息环境。"
+      },
+      "content_hash": "dba7a41ebcae6a1338415b8dfd20b80f117fd1366d86c4660be8c01e62fb039c",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:53:02.825607+00:00",
+      "parents": [
+        "mem_f41c8c76a4c84b3d938b62037959a14c",
+        "mem_34ed2932b2714284a9a1c3364da3af8b"
+      ],
+      "source_ids": [
+        "src_0ef552f3ca0646eba2d3e50d5e4b4290",
+        "src_1021b92a913043d7a5e7b8af32fea385",
+        "src_5fe96d22b4e94cca9ca8400c046df81a"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_bc2eb4458f144bfcac4659316d83db78",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A: suppress the alert\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1048\",\n    \"group_size\": 6\n  }\n}"
+  },
+  "verification": {
+    "status": "not_applicable",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 1.3289792002178729,
+  "new_calls": [
+    {
+      "id": "call_69a26a8157e5467bbe1521288df79cdd",
+      "status": "committed",
+      "request_sha256": "291f199771adbd2632398609434aeacdbef8adca4a8ecb85cd4b2530fe2284bf",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 574,
+        "total_tokens": 623
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 176128,
+  "protocol_checks_passed": true
+}

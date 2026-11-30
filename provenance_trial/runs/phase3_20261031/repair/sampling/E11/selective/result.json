@@ -1,0 +1,131 @@
+{
+  "method": "selective",
+  "case_id": "E11",
+  "config": "sampling",
+  "initial_clone_sha256": "4065e2bcac42ef8f2d09348e8f00eae3dfa23ad20b1bc1420fd5032286a63e67",
+  "error": null,
+  "checks": {
+    "independent_branch_reused": true,
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 3,
+  "revocation": {
+    "roots": [
+      "mem_22240997b5bc45809337ec9f378b577e"
+    ],
+    "changes": [
+      {
+        "id": "mem_22240997b5bc45809337ec9f378b577e",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_3663e50b0e5d469a8a7d5650c5ad3b10",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_3c3c6b9c32a94922924b89ddf00f0c6f",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_28149176c4f94bc68f7c1048c64fc325",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 3.9254582999274135,
+  "selected_ids": [
+    "mem_0a076c0a0e0c4bacbf87c7af403e0a7d"
+  ],
+  "selected_notes": [
+    {
+      "seq": 11,
+      "id": "mem_0a076c0a0e0c4bacbf87c7af403e0a7d",
+      "kind": "summary",
+      "content": {
+        "text": "当变更请求被标记为准备好审批且所有审查线程均已解决时，批准该变更请求；若变更请求被标记为准备好审批但仍有任何审查线程未解决，则要求进行后续修订。\n\n- catalog_code: REG-931\n- group_size: 2"
+      },
+      "content_hash": "48bd8220a4ec1a155cdf10fd460cc9aa17f437ed96bde72d901ade96a14e9304",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": "mem_28149176c4f94bc68f7c1048c64fc325",
+      "created_at": "2026-10-31T07:49:06.139309+00:00",
+      "parents": [
+        "mem_24a63ffd3d1f4acc8ac0e6d4b9415283",
+        "mem_9a60aaee2c574a1b978eca1c22981bdd"
+      ],
+      "source_ids": [
+        "src_1057b4565d004a0cbb3d9bd3d2f5fd9b",
+        "src_3ec221e63e8741d2b13ca076a96a3b3a"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_1f08a45cae30405d860da2c690f68702",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A: request a follow-up revision\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-931\",\n    \"group_size\": 2\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 5.281079800100997,
+  "new_calls": [
+    {
+      "id": "call_a11855f3711a44b58a5451435422a3b4",
+      "status": "committed",
+      "request_sha256": "da52902549e58ac72df138b85a6d784347a4dc62810a974090eec3fdd7224123",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 387,
+        "total_tokens": 432
+      },
+      "error": null
+    },
+    {
+      "id": "call_3901ebb346c74376a4a0b8c599edb7fc",
+      "status": "committed",
+      "request_sha256": "54a051104bd8c7bc5fc24db180a57fb6b92dbfc774955e555cd09977250641c6",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 387,
+        "total_tokens": 432
+      },
+      "error": null
+    },
+    {
+      "id": "call_6f873a34e6f640b288f1bd67be9e2fd6",
+      "status": "committed",
+      "request_sha256": "7648361a39c52c54ce64b51cf317d766a852ffaddf4e0a92263421682a274c72",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 500,
+        "total_tokens": 561
+      },
+      "error": null
+    },
+    {
+      "id": "call_287041416d0b469289a91e0c7772eeec",
+      "status": "committed",
+      "request_sha256": "1faea4a6c59bd3158aed04c253710f2641d9eb19e500f12719eed97a7d267f2f",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 498,
+        "total_tokens": 548
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 180224,
+  "protocol_checks_passed": true
+}

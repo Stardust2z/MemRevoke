@@ -1,0 +1,77 @@
+# 提交修正版并重建下游
+
+2026-11-10：已增加 Python 接口和 `correct-source` 命令。修正版由调用者提供，系统检查格式、版本关系和受控读写，不判断材料本身的事实真伪。
+
+## 接口
+
+```python
+from memory_store import MemoryStore
+
+store = MemoryStore("memory.sqlite")
+try:
+    result = store.correct_source(
+        old_memory_id="旧的原始来源记忆 ID",
+        content={"facts": {"max_players": "4"}},
+        reason="用户确认原人数上限有误",
+    )
+    print(result)
+finally:
+    store.close()
+```
+
+`content` 使用与 `add_source` 相同的 JSON 结构，例如 `{"text":"新的规则正文"}` 或 `{"facts":{"字段":"字符串值"}}`，也可同时包含 text/facts。传入的是该来源单元的完整新内容。若规则 2 单独入库，就只提交规则 2；如果整篇规则存成一条来源，本接口替换整条来源，尚未实现自动定位、拼接局部文本。
+
+每个修正版获得新的 source_id 和 memory_id，正文独立保存；`memories.replaces` 与 `source_corrections` 记录新旧关系、原因和时间。版本关系不作为 `read_exposure` 边，新版不会因旧版曾被撤回而不可读。origin、channel、trust_label 和 metadata 沿用旧来源，不自动提升信任级别。
+
+保存修正版、撤回旧来源、隔离受影响输出、拒绝旧读取批次，在一个事务中完成；失败会整体回滚。下游重建在其后逐节点进行，失败时保留已经存入的修正版，旧结论仍保持隔离。
+
+## 命令行
+
+先在 `revision.json` 中保存 UTF-8 JSON，例如：
+
+```json
+{"facts":{"max_players":"4"}}
+```
+
+在项目根目录执行：
+
+```powershell
+& 'D:/Anaconda/python.exe' -X utf8 cli.py --db memory.sqlite correct-source --memory mem_旧来源ID --content-file revision.json --reason "用户提供修正版"
+```
+
+也支持 `--text` 或 `--facts`，三者选一个。`--memory` 是原始来源的 memory_id，不是 source_id，也不是摘要 ID。连续纠正时传入上一轮返回的 `new_memory_id`；向已被替换的旧 ID 再次提交会拒绝。
+
+## 重建与返回状态
+
+默认自动重建 `merge_facts_v1` 和 `raw_evidence_v1`。模型摘要需要 Python 传入 `builders=builders_for(store, client)`，或 CLI 加 `--llm` 及可用的 endpoint/model；模型调用继续受原文保留与并发撤回检查约束。未知 recipe 不会被伪装成已修复。
+
+| status | 含义 | correct-source 命令退出码 |
+|---|---|---:|
+| complete | 修正版已保存，本次受影响节点没有遗留隔离项，且修正版仍 active | 0 |
+| pending_rebuild | 使用 `rebuild=False` / `--no-rebuild`，修正版已存入，下游等待重建 | 3 |
+| partial | 已尝试重建，但有失败/不支持的节点，或修正版在过程中失效 | 3 |
+| 参数或写入错误 | 返回 error，原子更新阶段失败时不会留下半个修正版 | 2 |
+
+`complete` 是结构工作流状态，不代表模型答案语义正确或所有记忆都位于当前检索池。未解决的节点列在 `remaining_quarantined_ids` 和 `rebuild.skipped`，成功映射列在 `rebuild.replacements`。
+
+延后或部分完成后，可继续：
+
+```powershell
+& 'D:/Anaconda/python.exe' -X utf8 cli.py --db memory.sqlite rebuild --root mem_原旧来源ID
+```
+
+或者调用 `store.rebuild(old_memory_id, builders=...)`。系统从持久化版本记录解析修正版，不必重新提交或手工传映射。纠正后如果新版本被撤回/hold，不会悄悄丢掉该分支、仅用无关材料发布一个“完整”结果。
+
+已支持“先撤回并重建、后来再提供修正版”：会隔离先前缺失该来源的重建版本，恢复与本次纠正相关的历史输入分支。修复输入权限限定为目标及其历史版本的记录祖先和明确后继版本；仍检查撤回、哈希和临时限制，不开放任意读取。
+
+## 验证与示例
+
+- 新增 15 项功能测试覆盖连续纠正、持久化恢复、旧读取失效、原子回滚、部分失败、来源限制、受控模型调用、CLI 和独立验证器篡改检测。
+- 完整单元回归共 142 项通过。
+- 本轮模型路径使用可控假响应，没有新增真实 7B 实验；不声称语义修复效果。
+
+```powershell
+& 'D:/Anaconda/python.exe' -X utf8 examples/demo_source_correction.py
+```
+
+示例把规则 2 的人数上限从 9 改为 4，保留规则 1、3 和独立记忆，并输出数据库、前后状态、版本映射、依赖图及只读验证报告。本轮结果见 [报告](../runs/source_correction_20261110/report.md)。

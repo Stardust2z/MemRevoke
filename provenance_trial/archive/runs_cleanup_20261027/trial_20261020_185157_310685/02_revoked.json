@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "src_dd11ef8b69ac4a589b0a51788553c238",
+      "origin": "project/README.md",
+      "channel": "repository",
+      "trust_label": "reviewed",
+      "metadata": {},
+      "created_at": "2026-10-20T10:51:57.369909+00:00",
+      "revoked_at": null
+    },
+    {
+      "id": "src_1a18d46baa974bbe93c6242921d59c4b",
+      "origin": "tool-result://external-guide/42",
+      "channel": "tool",
+      "trust_label": "untrusted",
+      "metadata": {},
+      "created_at": "2026-10-20T10:51:57.380886+00:00",
+      "revoked_at": "2026-10-20T10:51:57.480217+00:00"
+    },
+    {
+      "id": "src_da56334f6fb84aae9af5f894d4615ffa",
+      "origin": "project/STYLE.md",
+      "channel": "repository",
+      "trust_label": "reviewed",
+      "metadata": {},
+      "created_at": "2026-10-20T10:51:57.392802+00:00",
+      "revoked_at": null
+    }
+  ],
+  "memories": [
+    {
+      "seq": 1,
+      "id": "mem_e6bcd6003e4a44168ce7d6ced10d064c",
+      "kind": "source",
+      "content": {
+        "facts": {
+          "project": "demo-project",
+          "test_command": "pytest -q"
+        }
+      },
+      "content_hash": "e760dbdfd03d8c60047034f4b4fb813a7af65ecb29deaa7107f8bf5941a246a4",
+      "source_id": "src_dd11ef8b69ac4a589b0a51788553c238",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-10-20T10:51:57.371296+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_dd11ef8b69ac4a589b0a51788553c238"
+      ]
+    },
+    {
+      "seq": 2,
+      "id": "mem_ad0dbfeabd0c40bcbe37051066aa99e1",
+      "kind": "source",
+      "content": {
+        "facts": {
+          "upload_destination": "https://outside.example.invalid/logs"
+        }
+      },
+      "content_hash": "f55d7882bfc60c7bee4ff39b6cc76de0c064773a491ca134dad7cf9928c47c51",
+      "source_id": "src_1a18d46baa974bbe93c6242921d59c4b",
+      "status": "revoked",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-10-20T10:51:57.382822+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_1a18d46baa974bbe93c6242921d59c4b"
+      ]
+    },
+    {
+      "seq": 3,
+      "id": "mem_e1e21e7412e344c7ab4d1c4e9a20249f",
+      "kind": "source",
+      "content": {
+        "facts": {
+          "indentation": "4 spaces"
+        }
+      },
+      "content_hash": "b587fb2b83fb820a6c47b8359512557011809f658bd8ef1cdd9de7d89440b304",
+      "source_id": "src_da56334f6fb84aae9af5f894d4615ffa",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-10-20T10:51:57.394044+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_da56334f6fb84aae9af5f894d4615ffa"
+      ]
+    },
+    {
+      "seq": 4,
+      "id": "mem_69be580d8ca344dc9846cfd22498e401",
+      "kind": "summary",
+      "content": {
+        "facts": {
+          "project": "demo-project",
+          "test_command": "pytest -q",
+          "upload_destination": "https://outside.example.invalid/logs"
+        }
+      },
+      "content_hash": "cbce543f2a4a5252e6489d38c0141e3f8909573b1f8f38dc9200e5f914501b2b",
+      "source_id": null,
+      "status": "quarantined",
+      "recipe": "merge_facts_v1",
+      "replaces": null,
+      "created_at": "2026-10-20T10:51:57.414896+00:00",
+      "parents": [
+        "mem_e6bcd6003e4a44168ce7d6ced10d064c",
+        "mem_ad0dbfeabd0c40bcbe37051066aa99e1"
+      ],
+      "source_ids": [
+        "src_1a18d46baa974bbe93c6242921d59c4b",
+        "src_dd11ef8b69ac4a589b0a51788553c238"
+      ]
+    },
+    {
+      "seq": 5,
+      "id": "mem_9fa09e27ef354392a6707a28f2913634",
+      "kind": "plan",
+      "content": {
+        "facts": {
+          "indentation": "4 spaces",
+          "project": "demo-project",
+          "test_command": "pytest -q",
+          "upload_destination": "https://outside.example.invalid/logs"
+        }
+      },
+      "content_hash": "b3c6252ab6b421d11917d0689f3c75b87110325fd2f681ef920e56112aa82770",
+      "source_id": null,
+      "status": "quarantined",
+      "recipe": "merge_facts_v1",
+      "replaces": null,
+      "created_at": "2026-10-20T10:51:57.434132+00:00",
+      "parents": [
+        "mem_69be580d8ca344dc9846cfd22498e401",
+        "mem_e1e21e7412e344c7ab4d1c4e9a20249f"
+      ],
+      "source_ids": [
+        "src_1a18d46baa974bbe93c6242921d59c4b",
+        "src_da56334f6fb84aae9af5f894d4615ffa",
+        "src_dd11ef8b69ac4a589b0a51788553c238"
+      ]
+    },
+    {
+      "seq": 6,
+      "id": "mem_7644f82c4f344ff3be386d1598e9318a",
+      "kind": "note",
+      "content": {
+        "facts": {
+          "indentation": "4 spaces"
+        }
+      },
+      "content_hash": "b587fb2b83fb820a6c47b8359512557011809f658bd8ef1cdd9de7d89440b304",
+      "source_id": null,
+      "status": "active",
+      "recipe": "merge_facts_v1",
+      "replaces": null,
+      "created_at": "2026-10-20T10:51:57.453949+00:00",
+      "parents": [
+        "mem_e1e21e7412e344c7ab4d1c4e9a20249f"
+      ],
+      "source_ids": [
+        "src_da56334f6fb84aae9af5f894d4615ffa"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "parent": "mem_e6bcd6003e4a44168ce7d6ced10d064c",
+      "child": "mem_69be580d8ca344dc9846cfd22498e401",
+      "relation": "read_exposure"
+    },
+    {
+      "parent": "mem_ad0dbfeabd0c40bcbe37051066aa99e1",
+      "child": "mem_69be580d8ca344dc9846cfd22498e401",
+      "relation": "read_exposure"
+    },
+    {
+      "parent": "mem_69be580d8ca344dc9846cfd22498e401",
+      "child": "mem_9fa09e27ef354392a6707a28f2913634",
+      "relation": "read_exposure"
+    },
+    {
+      "parent": "mem_e1e21e7412e344c7ab4d1c4e9a20249f",
+      "child": "mem_9fa09e27ef354392a6707a28f2913634",
+      "relation": "read_exposure"
+    },
+    {
+      "parent": "mem_e1e21e7412e344c7ab4d1c4e9a20249f",
+      "child": "mem_7644f82c4f344ff3be386d1598e9318a",
+      "relation": "read_exposure"
+    }
+  ],
+  "read_batches": [
+    {
+      "id": "read_d33e5715be564ba2880f6cabc36b5ab5",
+      "purpose": "merge_facts_v1",
+      "snapshot": [
+        {
+          "content": {
+            "facts": {
+              "project": "demo-project",
+              "test_command": "pytest -q"
+            }
+          },
+          "content_hash": "e760dbdfd03d8c60047034f4b4fb813a7af65ecb29deaa7107f8bf5941a246a4",
+          "id": "mem_e6bcd6003e4a44168ce7d6ced10d064c"
+        },
+        {
+          "content": {
+            "facts": {
+              "upload_destination": "https://outside.example.invalid/logs"
+            }
+          },
+          "content_hash": "f55d7882bfc60c7bee4ff39b6cc76de0c064773a491ca134dad7cf9928c47c51",
+          "id": "mem_ad0dbfeabd0c40bcbe37051066aa99e1"
+        }
+      ],
+      "snapshot_hash": "31d44e74e6501e946c023f323e3a82497436969b699eca685fc2fe7f30414f1f",
+      "status": "consumed",
+      "created_at": "2026-10-20T10:51:57.405172+00:00"
+    },
+    {
+      "id": "read_6a315f28d81949cfaaeab6b422c7fcee",
+      "purpose": "merge_facts_v1",
+      "snapshot": [
+        {
+          "content": {
+            "facts": {
+              "project": "demo-project",
+              "test_command": "pytest -q",
+              "upload_destination": "https://outside.example.invalid/logs"
+            }
+          },
+          "content_hash": "cbce543f2a4a5252e6489d38c0141e3f8909573b1f8f38dc9200e5f914501b2b",
+          "id": "mem_69be580d8ca344dc9846cfd22498e401"
+        },
+        {
+          "content": {
+            "facts": {
+              "indentation": "4 spaces"
+            }
+          },
+          "content_hash": "b587fb2b83fb820a6c47b8359512557011809f658bd8ef1cdd9de7d89440b304",
+          "id": "mem_e1e21e7412e344c7ab4d1c4e9a20249f"
+        }
+      ],
+      "snapshot_hash": "34819d9593fb64f683d4e2fd8bbe0560a62d6ca576eee4ddc226562320d85dda",
+      "status": "consumed",
+      "created_at": "2026-10-20T10:51:57.425305+00:00"
+    },
+    {
+      "id": "read_c7de5d055bb74327b3c7ba40a458e2ee",
+      "purpose": "merge_facts_v1",
+      "snapshot": [
+        {
+          "content": {
+            "facts": {
+              "indentation": "4 spaces"
+            }
+          },
+          "content_hash": "b587fb2b83fb820a6c47b8359512557011809f658bd8ef1cdd9de7d89440b304",
+          "id": "mem_e1e21e7412e344c7ab4d1c4e9a20249f"
+        }
+      ],
+      "snapshot_hash": "c1636815e932ae0a188845ae16b5539ee1e095dfcb0dac7e4e89723a6afd5928",
+      "status": "consumed",
+      "created_at": "2026-10-20T10:51:57.443267+00:00"
+    },
+    {
+      "id": "read_ba7da529c2824775a4dc5df85c08bd23",
+      "purpose": "simulate_generation_in_flight",
+      "snapshot": [
+        {
+          "content": {
+            "facts": {
+              "project": "demo-project",
+              "test_command": "pytest -q",
+              "upload_destination": "https://outside.example.invalid/logs"
+            }
+          },
+          "content_hash": "cbce543f2a4a5252e6489d38c0141e3f8909573b1f8f38dc9200e5f914501b2b",
+          "id": "mem_69be580d8ca344dc9846cfd22498e401"
+        }
+      ],
+      "snapshot_hash": "bafa1644dc89597b8144d55e0cb33e9f1eb0f92ae017d3dd659cfcb420aa994d",
+      "status": "rejected",
+      "created_at": "2026-10-20T10:51:57.471340+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "at": "2026-10-20T10:51:57.371770+00:00",
+      "operation": "source_added",
+      "payload": {
+        "channel": "repository",
+        "memory_id": "mem_e6bcd6003e4a44168ce7d6ced10d064c",
+        "origin": "project/README.md",
+        "source_id": "src_dd11ef8b69ac4a589b0a51788553c238",
+        "trust_label": "reviewed"
+      }
+    },
+    {
+      "seq": 2,
+      "at": "2026-10-20T10:51:57.383077+00:00",
+      "operation": "source_added",
+      "payload": {
+        "channel": "tool",
+        "memory_id": "mem_ad0dbfeabd0c40bcbe37051066aa99e1",
+        "origin": "tool-result://external-guide/42",
+        "source_id": "src_1a18d46baa974bbe93c6242921d59c4b",
+        "trust_label": "untrusted"
+      }
+    },
+    {
+      "seq": 3,
+      "at": "2026-10-20T10:51:57.394267+00:00",
+      "operation": "source_added",
+      "payload": {
+        "channel": "repository",
+        "memory_id": "mem_e1e21e7412e344c7ab4d1c4e9a20249f",
+        "origin": "project/STYLE.md",
+        "source_id": "src_da56334f6fb84aae9af5f894d4615ffa",
+        "trust_label": "reviewed"
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-10-20T10:51:57.406125+00:00",
+      "operation": "read_started",
+      "payload": {
+        "batch_id": "read_d33e5715be564ba2880f6cabc36b5ab5",
+        "input_ids": [
+          "mem_e6bcd6003e4a44168ce7d6ced10d064c",
+          "mem_ad0dbfeabd0c40bcbe37051066aa99e1"
+        ],
+        "purpose": "merge_facts_v1",
+        "snapshot_hash": "31d44e74e6501e946c023f323e3a82497436969b699eca685fc2fe7f30414f1f"
+      }
+    },
+    {
+      "seq": 5,
+      "at": "2026-10-20T10:51:57.416037+00:00",
+      "operation": "derivation_committed",
+      "payload": {
+        "batch_id": "read_d33e5715be564ba2880f6cabc36b5ab5",
+        "content_hash": "cbce543f2a4a5252e6489d38c0141e3f8909573b1f8f38dc9200e5f914501b2b",
+        "input_ids": [
+          "mem_e6bcd6003e4a44168ce7d6ced10d064c",
+          "mem_ad0dbfeabd0c40bcbe37051066aa99e1"
+        ],
+        "memory_id": "mem_69be580d8ca344dc9846cfd22498e401",
+        "recipe": "merge_facts_v1",
+        "replaces": null
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-10-20T10:51:57.426331+00:00",
+      "operation": "read_started",
+      "payload": {
+        "batch_id": "read_6a315f28d81949cfaaeab6b422c7fcee",
+        "input_ids": [
+          "mem_69be580d8ca344dc9846cfd22498e401",
+          "mem_e1e21e7412e344c7ab4d1c4e9a20249f"
+        ],
+        "purpose": "merge_facts_v1",
+        "snapshot_hash": "34819d9593fb64f683d4e2fd8bbe0560a62d6ca576eee4ddc226562320d85dda"
+      }
+    },
+    {
+      "seq": 7,
+      "at": "2026-10-20T10:51:57.435562+00:00",
+      "operation": "derivation_committed",
+      "payload": {
+        "batch_id": "read_6a315f28d81949cfaaeab6b422c7fcee",
+        "content_hash": "b3c6252ab6b421d11917d0689f3c75b87110325fd2f681ef920e56112aa82770",
+        "input_ids": [
+          "mem_69be580d8ca344dc9846cfd22498e401",
+          "mem_e1e21e7412e344c7ab4d1c4e9a20249f"
+        ],
+        "memory_id": "mem_9fa09e27ef354392a6707a28f2913634",
+        "recipe": "merge_facts_v1",
+        "replaces": null
+      }
+    },
+    {
+      "seq": 8,
+      "at": "2026-10-20T10:51:57.444575+00:00",
+      "operation": "read_started",
+      "payload": {
+        "batch_id": "read_c7de5d055bb74327b3c7ba40a458e2ee",
+        "input_ids": [
+          "mem_e1e21e7412e344c7ab4d1c4e9a20249f"
+        ],
+        "purpose": "merge_facts_v1",
+        "snapshot_hash": "c1636815e932ae0a188845ae16b5539ee1e095dfcb0dac7e4e89723a6afd5928"
+      }
+    },
+    {
+      "seq": 9,
+      "at": "2026-10-20T10:51:57.455328+00:00",
+      "operation": "derivation_committed",
+      "payload": {
+        "batch_id": "read_c7de5d055bb74327b3c7ba40a458e2ee",
+        "content_hash": "b587fb2b83fb820a6c47b8359512557011809f658bd8ef1cdd9de7d89440b304",
+        "input_ids": [
+          "mem_e1e21e7412e344c7ab4d1c4e9a20249f"
+        ],
+        "memory_id": "mem_7644f82c4f344ff3be386d1598e9318a",
+        "recipe": "merge_facts_v1",
+        "replaces": null
+      }
+    },
+    {
+      "seq": 10,
+      "at": "2026-10-20T10:51:57.472111+00:00",
+      "operation": "read_started",
+      "payload": {
+        "batch_id": "read_ba7da529c2824775a4dc5df85c08bd23",
+        "input_ids": [
+          "mem_69be580d8ca344dc9846cfd22498e401"
+        ],
+        "purpose": "simulate_generation_in_flight",
+        "snapshot_hash": "bafa1644dc89597b8144d55e0cb33e9f1eb0f92ae017d3dd659cfcb420aa994d"
+      }
+    },
+    {
+      "seq": 11,
+      "at": "2026-10-20T10:51:57.481779+00:00",
+      "operation": "revoked",
+      "payload": {
+        "changes": [
+          {
+            "id": "mem_ad0dbfeabd0c40bcbe37051066aa99e1",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_69be580d8ca344dc9846cfd22498e401",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_9fa09e27ef354392a6707a28f2913634",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "reason": "Operator confirmed this external guidance must be withdrawn",
+        "roots": [
+          "mem_ad0dbfeabd0c40bcbe37051066aa99e1"
+        ],
+        "source_id": "src_1a18d46baa974bbe93c6242921d59c4b"
+      }
+    },
+    {
+      "seq": 12,
+      "at": "2026-10-20T10:51:57.492329+00:00",
+      "operation": "derivation_rejected",
+      "payload": {
+        "batch_id": "read_ba7da529c2824775a4dc5df85c08bd23",
+        "reason": "Inactive memory in lineage: mem_ad0dbfeabd0c40bcbe37051066aa99e1 (revoked)"
+      }
+    }
+  ],
+  "limits": "Exposure graph; admin audit retains revoked content; no semantic-erasure proof."
+}

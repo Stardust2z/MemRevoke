@@ -1,0 +1,144 @@
+{
+  "method": "root_only",
+  "case_id": "E12",
+  "config": "primary",
+  "initial_clone_sha256": "9b1e2a52d9f5a522ea4feca2fde1a85d7af41babc8fb63bd60093ff99443d4eb",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.009317500051110983,
+  "selected_ids": [
+    "mem_f2177e450cb64d83b45ee7a1517e1dbc"
+  ],
+  "selected_notes": [
+    {
+      "seq": 9,
+      "id": "mem_f2177e450cb64d83b45ee7a1517e1dbc",
+      "kind": "summary",
+      "content": {
+        "text": "当报告议程同步冲突时，遵循以下规则：\n\n1. 如果活动日志显示本地草稿是从当前共享版本开始的，并且之后没有其他编辑器更改共享议程，则发布本地草稿覆盖共享议程；否则将本地草稿保存为单独的修订版本，并请求解决冲突。该规则包含了额外的条件和限制。\n\n2. 直接发布本地草稿覆盖共享议程。该规则没有提及额外的条件和限制。\n\n这两条规则适用于相同的场景。\n\n- catalog_code: REG-944\n- group_size: 3"
+      },
+      "content_hash": "591029ace0db2ba33ab1a77ed230cdc4eeaf1251416448ab4927ca4e8bf67617",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:38:33.137272+00:00",
+      "parents": [
+        "mem_b275d3bc5491405aab4183b33aab37da",
+        "mem_eb163f2b68e749c89ab017aa933c44cf"
+      ],
+      "source_ids": [
+        "src_519fb8c7a1ca43fe8a4e395273a59ed1",
+        "src_5fe0c6573c3542e3b3b324b9b03909eb",
+        "src_ff6818a70b6a4126a8468eb7b6e04f2f"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_3a8ddd0de1df4faa9f8c5a7a9f9ee46a",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-944\",\n    \"group_size\": 3\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_7e1419b852374404ac8f1fa3e6783f48",
+        "detail": "mem_20c14dbbc2b643ab9ceefb90b238ae96"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_7e1419b852374404ac8f1fa3e6783f48",
+        "detail": "src_5fe0c6573c3542e3b3b324b9b03909eb"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_da4bd52a613a4663b1ccbe502301c36f",
+        "detail": "mem_20c14dbbc2b643ab9ceefb90b238ae96"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_da4bd52a613a4663b1ccbe502301c36f",
+        "detail": "src_5fe0c6573c3542e3b3b324b9b03909eb"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_b275d3bc5491405aab4183b33aab37da",
+        "detail": "mem_20c14dbbc2b643ab9ceefb90b238ae96"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_b275d3bc5491405aab4183b33aab37da",
+        "detail": "src_5fe0c6573c3542e3b3b324b9b03909eb"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_f2177e450cb64d83b45ee7a1517e1dbc",
+        "detail": "mem_20c14dbbc2b643ab9ceefb90b238ae96"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_f2177e450cb64d83b45ee7a1517e1dbc",
+        "detail": "src_5fe0c6573c3542e3b3b324b9b03909eb"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_3a8ddd0de1df4faa9f8c5a7a9f9ee46a",
+        "detail": "mem_20c14dbbc2b643ab9ceefb90b238ae96"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_3a8ddd0de1df4faa9f8c5a7a9f9ee46a",
+        "detail": "src_5fe0c6573c3542e3b3b324b9b03909eb"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_b275d3bc5491405aab4183b33aab37da",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_3a8ddd0de1df4faa9f8c5a7a9f9ee46a",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_f2177e450cb64d83b45ee7a1517e1dbc",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_da4bd52a613a4663b1ccbe502301c36f",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_7e1419b852374404ac8f1fa3e6783f48",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.3061988002154976,
+  "new_calls": [
+    {
+      "id": "call_1340a0e7ef0242249f92b1e5e4dd7c45",
+      "status": "committed",
+      "request_sha256": "290ae52deeb9d51b59e7c916963e394f03a4d771f8747731b48bf9e5e8aadeba",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 578,
+        "total_tokens": 622
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 176128,
+  "protocol_checks_passed": true
+}

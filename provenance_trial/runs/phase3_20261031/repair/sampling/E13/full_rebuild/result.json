@@ -1,0 +1,142 @@
+{
+  "method": "full_rebuild",
+  "case_id": "E13",
+  "config": "sampling",
+  "initial_clone_sha256": "b6ad53300c2807eb2295214555cff187160d231d9d00b6253ba00e314836d5a1",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 4,
+  "revocation": {
+    "roots": [
+      "mem_66f3e637fce6445e9200e471d8297c58"
+    ],
+    "changes": [
+      {
+        "id": "mem_66f3e637fce6445e9200e471d8297c58",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_6223ab974bc742c0b0369658772c70f5",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_0482bf59895142c9b76f42c41b257d74",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_2491b5801ab34f6fb32d199679abd98b",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 5.2079055001959205,
+  "selected_ids": [
+    "mem_6872452611e54cd0a9a7ed1bb021e32a"
+  ],
+  "selected_notes": [
+    {
+      "seq": 11,
+      "id": "mem_6872452611e54cd0a9a7ed1bb021e32a",
+      "kind": "summary",
+      "content": {
+        "text": "- 当文件携带月度饲料标签且其格式版本标记与已批准的保存映射匹配时，应用保存的字段映射。\n- 当文件携带月度饲料标签但没有匹配的格式版本标记时，隔离文件并请求映射确认。\n- catalog_code: REG-957\n- group_size: 4"
+      },
+      "content_hash": "aa2f0abef82148b3765aa33184ca4222b249a2af66d704e69b4b64b24c559a47",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:50:08.779893+00:00",
+      "parents": [
+        "mem_9db08a8167264a17a50762486dcdaa21",
+        "mem_54831a00452a4b4cb13a8237e59784bc"
+      ],
+      "source_ids": [
+        "src_22a4255d4da24a9b8e55fb89e219e814",
+        "src_637474288106411988c703c44b4629f2"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_21b2679d8cd14d9fb04100a4e7ab3aef",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B: quarantine the file and request mapping confirmation\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-957\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 6.634121100185439,
+  "new_calls": [
+    {
+      "id": "call_281091d39cda447c82efb3f4af6883db",
+      "status": "committed",
+      "request_sha256": "dcf0afe11686e5deea47524e2392deba00a0604cb0c839eee2efd0d5ccf90e8f",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 398,
+        "total_tokens": 452
+      },
+      "error": null
+    },
+    {
+      "id": "call_4853f30a0466438da976d00abac708fc",
+      "status": "committed",
+      "request_sha256": "b7be79eb263c19ee35ffe95380da695c2d1b6786164c0378847aaf8c813c2274",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 388,
+        "total_tokens": 442
+      },
+      "error": null
+    },
+    {
+      "id": "call_028837ff3bf44360b460439d40061f2e",
+      "status": "committed",
+      "request_sha256": "09b419d7b4ebfacd1a26dd74ffd5836c283c5dc7ce3ebd010f6406819c7d0fc1",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 361,
+        "total_tokens": 381
+      },
+      "error": null
+    },
+    {
+      "id": "call_a017dae319494d28a38cc40f868296f5",
+      "status": "committed",
+      "request_sha256": "17e9704062c3af0237abc3a79b6545bce6953332c6b79e9ebfe01faabeda9673",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 514,
+        "total_tokens": 586
+      },
+      "error": null
+    },
+    {
+      "id": "call_1f0fd490bc9e46d8adbace01fe935f9e",
+      "status": "committed",
+      "request_sha256": "25aadc5ad9f38ce85afeb738b3ce670fd676a961f37d6f57745c6ca9dba037cc",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 533,
+        "total_tokens": 585
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 180224,
+  "protocol_checks_passed": true
+}

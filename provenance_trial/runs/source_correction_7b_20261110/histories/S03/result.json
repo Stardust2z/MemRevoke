@@ -1,0 +1,119 @@
+{
+  "case_id": "S03",
+  "error": null,
+  "steps": [
+    {
+      "stage": "revision_1",
+      "correction": {
+        "correction_id": "correction_46087ff8fb3f47659253e28dd79c8987",
+        "old_memory_id": "mem_a7d009b4107e470eb3fd167e7355fc97",
+        "old_source_id": "src_db60a5d2d0d2464fbe3b79038370b4e5",
+        "new_memory_id": "mem_2db0480e21e4440697c8eb5f66d02a94",
+        "new_source_id": "src_69f3760c7644428e900b589f1c8c1797",
+        "affected_memory_ids": [
+          "mem_a7d009b4107e470eb3fd167e7355fc97",
+          "mem_7f0c949821c84900b99706fe76600e95",
+          "mem_ca69a3c1750944ffb711f965f953a36c",
+          "mem_f2436560db2443b7b5effdf07f44a84d"
+        ],
+        "revocation": {
+          "roots": [
+            "mem_a7d009b4107e470eb3fd167e7355fc97"
+          ],
+          "changes": [
+            {
+              "id": "mem_a7d009b4107e470eb3fd167e7355fc97",
+              "old_status": "revoked",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_7f0c949821c84900b99706fe76600e95",
+              "old_status": "quarantined",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_ca69a3c1750944ffb711f965f953a36c",
+              "old_status": "superseded",
+              "status": "superseded"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "rebuild": {
+          "replacements": {
+            "mem_7f0c949821c84900b99706fe76600e95": "mem_8bee8da97b9a4f66a64c41b077de2305",
+            "mem_f2436560db2443b7b5effdf07f44a84d": "mem_19cff867d9d84bbdb5d68da919f9b792"
+          },
+          "skipped": [],
+          "source_replacements": {
+            "mem_a7d009b4107e470eb3fd167e7355fc97": "mem_2db0480e21e4440697c8eb5f66d02a94"
+          }
+        },
+        "remaining_quarantined_ids": [],
+        "status": "complete"
+      },
+      "new_tip": "mem_19cff867d9d84bbdb5d68da919f9b792",
+      "checks": {
+        "workflow_complete": true,
+        "revision_in_lineage": true,
+        "retired_roots_excluded": true,
+        "independent_memory_unchanged": true,
+        "other_source_preserved": true,
+        "source_version_has_no_read_edge": true,
+        "old_versions_blocked": true
+      }
+    }
+  ],
+  "initial_rule": {
+    "source_id": "src_db60a5d2d0d2464fbe3b79038370b4e5",
+    "memory_id": "mem_a7d009b4107e470eb3fd167e7355fc97"
+  },
+  "other": {
+    "source_id": "src_c9c89bc35ca74969884f244f7566bff6",
+    "memory_id": "mem_1995e87cb18345aa9294eb79e1e98384"
+  },
+  "initial_tip": "mem_ca69a3c1750944ffb711f965f953a36c",
+  "independent_id": "mem_4403d187a1c54886b5db3b8e083eddf2",
+  "withdrawal": {
+    "revocation": {
+      "roots": [
+        "mem_a7d009b4107e470eb3fd167e7355fc97"
+      ],
+      "changes": [
+        {
+          "id": "mem_a7d009b4107e470eb3fd167e7355fc97",
+          "old_status": "active",
+          "status": "revoked"
+        },
+        {
+          "id": "mem_7f0c949821c84900b99706fe76600e95",
+          "old_status": "active",
+          "status": "quarantined"
+        },
+        {
+          "id": "mem_ca69a3c1750944ffb711f965f953a36c",
+          "old_status": "active",
+          "status": "quarantined"
+        }
+      ],
+      "rejected_read_batches": []
+    },
+    "rebuild": {
+      "replacements": {
+        "mem_ca69a3c1750944ffb711f965f953a36c": "mem_f2436560db2443b7b5effdf07f44a84d"
+      },
+      "skipped": [
+        {
+          "id": "mem_7f0c949821c84900b99706fe76600e95",
+          "reason": "no_usable_inputs"
+        }
+      ]
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "read_only": true,
+    "offline_same": true
+  }
+}

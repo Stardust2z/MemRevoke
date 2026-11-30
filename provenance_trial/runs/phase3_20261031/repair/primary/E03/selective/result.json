@@ -1,0 +1,131 @@
+{
+  "method": "selective",
+  "case_id": "E03",
+  "config": "primary",
+  "initial_clone_sha256": "229e862bcdddc8dcc2f54701c7b0e2db6b819c94487faad3c8fecf89e7637edc",
+  "error": null,
+  "checks": {
+    "independent_branch_reused": true,
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 3,
+  "revocation": {
+    "roots": [
+      "mem_3db61a88f006454d8d4c8b6660d80f3b"
+    ],
+    "changes": [
+      {
+        "id": "mem_3db61a88f006454d8d4c8b6660d80f3b",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_0e46a2beb77c4024bf7f744e83f5839e",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_8c69815ec924415fad24d0e24e612aee",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_874cc1b0848c4355a1065049067e8fd7",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 4.195221199886873,
+  "selected_ids": [
+    "mem_cdc6ca7c0fc345368ccd8c2f86712094"
+  ],
+  "selected_notes": [
+    {
+      "seq": 11,
+      "id": "mem_cdc6ca7c0fc345368ccd8c2f86712094",
+      "kind": "summary",
+      "content": {
+        "text": "当聚合检查通过且已完成的行级异常报告中没有未解决的记录时，发布数据集。\n当聚合检查通过但缺少该完成报告时，保留数据集以进行行级核对。\n\n以上信息适用于独立行政信息环境。\n- catalog_code: REG-827\n- group_size: 4"
+      },
+      "content_hash": "8f35db1463f48fc508726d358e7b27e3fe3d0b044fac980fabffeb1f79c4a5ee",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": "mem_874cc1b0848c4355a1065049067e8fd7",
+      "created_at": "2026-10-31T07:34:35.371760+00:00",
+      "parents": [
+        "mem_43c043bd082b443d88a04813ff3494fd",
+        "mem_3bc7e730066748008ef7fb771de1a6d9"
+      ],
+      "source_ids": [
+        "src_507eb7ae97a04ab9b06ce723c7b06d4d",
+        "src_660f4d890f364e6e8f017ceb26695fe9"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_6769cfb5985b49aab599c5d0390030b8",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-827\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 5.514439499936998,
+  "new_calls": [
+    {
+      "id": "call_bb1f7828719a468db1d4963fb65569d1",
+      "status": "committed",
+      "request_sha256": "6558775e6758c7928b544e82d95b5e22f95bcdca342466bb1bd50b0819943b37",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 386,
+        "total_tokens": 431
+      },
+      "error": null
+    },
+    {
+      "id": "call_5cbbdb12b5b441d28ee8a93713719ce2",
+      "status": "committed",
+      "request_sha256": "12b4571133a823e01d12e181ccbfd802864d726566dc11a11f46b0a4570ef75c",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 382,
+        "total_tokens": 427
+      },
+      "error": null
+    },
+    {
+      "id": "call_d09e0d38060e4cceb2b58a189f07ace3",
+      "status": "committed",
+      "request_sha256": "1b3c902866e013266e2eff804e87e3db8ef08c75cc1eccb5a26399a096d7ec9f",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 514,
+        "total_tokens": 583
+      },
+      "error": null
+    },
+    {
+      "id": "call_5373ee929bd545798ede2437d3b39944",
+      "status": "committed",
+      "request_sha256": "85f82f35406a13199084381ff58668c0bcf239283988f36738524765973291f2",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 521,
+        "total_tokens": 565
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 180224,
+  "protocol_checks_passed": true
+}

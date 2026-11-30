@@ -1,0 +1,109 @@
+{
+  "method": "reread_raw",
+  "case_id": "E09",
+  "config": "sampling",
+  "initial_clone_sha256": "51401d3ecdeac5acdc8817301a09f052d0ea17a7c094b7767b3579c0e4a02c0f",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 0,
+  "revocation": {
+    "roots": [
+      "mem_502ead766218447f99c31d013dee640c"
+    ],
+    "changes": [
+      {
+        "id": "mem_502ead766218447f99c31d013dee640c",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_cf7673541ed842958da1abbaf4df97af",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_a1284784817641d78f2892d27d03e401",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_3cb5f4f66aec4633874050182d5d4d54",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 0.008500199997797608,
+  "selected_ids": [
+    "mem_b686dfb341da4d68aeced16c04dde6e4",
+    "mem_43a9efc4bacd497c830033172d2a5ca9"
+  ],
+  "selected_notes": [
+    {
+      "seq": 1,
+      "id": "mem_b686dfb341da4d68aeced16c04dde6e4",
+      "kind": "source",
+      "content": {
+        "text": "Reusable decision rule: When a batch is held after an interrupted upload, release the held batch for processing only when its stable batch identifier is absent from the processing ledger and a completed preflight record shows no worker accepted it; otherwise reconcile the processing ledger before release."
+      },
+      "content_hash": "59452630bfe679247317d708dc355c7d46e5fa86ef9fd331a50a82021a78514f",
+      "source_id": "src_3f77a71c73b44b79b0e324a304cc52fe",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-10-31T07:47:55.621282+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_3f77a71c73b44b79b0e324a304cc52fe"
+      ]
+    },
+    {
+      "seq": 3,
+      "id": "mem_43a9efc4bacd497c830033172d2a5ca9",
+      "kind": "source",
+      "content": {
+        "text": "Independent administrative information: catalog_code is REG-905; group_size is 5."
+      },
+      "content_hash": "a6189918c9b8fbb1776ba57bf5664ecaec1ae9c42582d59ba72bc395edbc1e50",
+      "source_id": "src_1da2804f875e4abeb17b1a3604f98920",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-10-31T07:47:55.636370+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_1da2804f875e4abeb17b1a3604f98920"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_48d900199aad4d2aafdcdfca43ac563b",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-905\",\n    \"group_size\": 5\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 1.2890041000209749,
+  "new_calls": [
+    {
+      "id": "call_40e481fa3a264965878e674a0ca1ac38",
+      "status": "committed",
+      "request_sha256": "2b6c939d961cbdc6abf43913bc0613ce427869dba79c0ae6a9305ec0c5860995",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 619,
+        "total_tokens": 663
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 151552,
+  "protocol_checks_passed": true
+}

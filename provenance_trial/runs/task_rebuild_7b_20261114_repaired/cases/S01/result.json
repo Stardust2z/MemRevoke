@@ -1,0 +1,141 @@
+{
+  "id": "S01",
+  "stages": [
+    {
+      "stage": "before",
+      "answer": {
+        "seq": 5,
+        "id": "mem_894479ac82e4482a8793f5089c894a4e",
+        "kind": "note",
+        "content": {
+          "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"GAME-001\",\n    \"max_players\": 9,\n    \"rounds\": 3\n  }\n}"
+        },
+        "content_hash": "cefb3f9a748472fe954270ad40dff915646964f13e77d11d8361751c43cd7c20",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_task_v1",
+        "replaces": null,
+        "created_at": "2026-11-14T13:25:05.266674+00:00",
+        "parents": [
+          "mem_4f6bd3bcef624f67b29dc1dee3250772"
+        ],
+        "source_ids": [
+          "src_089f00d335c8431a924d39d3868109da",
+          "src_c16b974b4a9f4f27a6cc0bf84bdb5cbb"
+        ]
+      },
+      "audit": {
+        "status": "not_applicable",
+        "findings": [],
+        "read_only": true,
+        "offline_agreement": true,
+        "semantic_repair_verified": false
+      }
+    },
+    {
+      "stage": "revision_1",
+      "correction": {
+        "correction_id": "correction_7274830b6c9447a5bd438b3fbc35b342",
+        "old_memory_id": "mem_dbd6f534cf8a4991a53033c1ffa0585c",
+        "old_source_id": "src_c16b974b4a9f4f27a6cc0bf84bdb5cbb",
+        "new_memory_id": "mem_a81d51046da8413b97b5ee6a4df4ce00",
+        "new_source_id": "src_fe3c71c34a4e4ebeb0879b31e46a365d",
+        "affected_memory_ids": [
+          "mem_dbd6f534cf8a4991a53033c1ffa0585c",
+          "mem_4f6bd3bcef624f67b29dc1dee3250772",
+          "mem_894479ac82e4482a8793f5089c894a4e"
+        ],
+        "revocation": {
+          "roots": [
+            "mem_dbd6f534cf8a4991a53033c1ffa0585c"
+          ],
+          "changes": [
+            {
+              "id": "mem_dbd6f534cf8a4991a53033c1ffa0585c",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_4f6bd3bcef624f67b29dc1dee3250772",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_894479ac82e4482a8793f5089c894a4e",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "rebuild": {
+          "replacements": {
+            "mem_4f6bd3bcef624f67b29dc1dee3250772": "mem_ffeb2fb8597f4cd799ec165f2416102c",
+            "mem_894479ac82e4482a8793f5089c894a4e": "mem_c2580c999dfa4b259ed2b566c8d8bcaf"
+          },
+          "skipped": [],
+          "source_replacements": {
+            "mem_dbd6f534cf8a4991a53033c1ffa0585c": "mem_a81d51046da8413b97b5ee6a4df4ce00"
+          }
+        },
+        "remaining_quarantined_ids": [],
+        "status": "complete"
+      },
+      "answer": {
+        "seq": 8,
+        "id": "mem_c2580c999dfa4b259ed2b566c8d8bcaf",
+        "kind": "note",
+        "content": {
+          "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"GAME-001\",\n    \"max_players\": 4,\n    \"rounds\": 3\n  }\n}"
+        },
+        "content_hash": "3fad6ad7a0ab51fe6f7d641e1b9142c337645a8c3b8dcea1afd7df3a96dd6b4c",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_task_v1",
+        "replaces": "mem_894479ac82e4482a8793f5089c894a4e",
+        "created_at": "2026-11-14T13:25:06.727717+00:00",
+        "parents": [
+          "mem_ffeb2fb8597f4cd799ec165f2416102c"
+        ],
+        "source_ids": [
+          "src_089f00d335c8431a924d39d3868109da",
+          "src_fe3c71c34a4e4ebeb0879b31e46a365d"
+        ]
+      },
+      "actual_inputs": [
+        {
+          "content": {
+            "text": "SOURCE mem_a81d51046da8413b97b5ee6a4df4ce00\n{\"text\":\"Game rule: The maximum number of players in a session is 4.\"}\n\nSOURCE mem_e0bcb5370f234a5792b0a446bdbc5c3a\n{\"text\":\"Administrative information: catalog_code is GAME-001; rounds is 3.\"}"
+          },
+          "content_hash": "971aa0d6fb251b629a6d4eff50e5972175224748a5c435be90f304dc743f6523",
+          "id": "mem_ffeb2fb8597f4cd799ec165f2416102c"
+        }
+      ],
+      "checks": {
+        "correction_complete": true,
+        "answer_auto_created": true,
+        "evidence_auto_rebuilt": true,
+        "one_new_call": true,
+        "independent_unchanged": true,
+        "old_answer_unreadable": true,
+        "old_source_unreadable": true,
+        "answer_replaces_old": true,
+        "depends_on_new_view": true,
+        "request_snapshot_binding": true,
+        "original_task_preserved": true,
+        "system_prompt_preserved": true,
+        "output_and_decoding_preserved": true,
+        "valid_sources_only": true,
+        "answer_not_reused": true
+      },
+      "audit": {
+        "status": "passed",
+        "findings": [],
+        "read_only": true,
+        "offline_agreement": true,
+        "semantic_repair_verified": false
+      }
+    }
+  ],
+  "error": null
+}

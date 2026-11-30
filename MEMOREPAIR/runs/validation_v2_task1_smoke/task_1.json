@@ -1,0 +1,647 @@
+{
+  "task_id": 1,
+  "scoped_source": {
+    "base_person": {
+      "name": "Jennifer",
+      "daily_plans": [
+        {
+          "days": 2,
+          "lunch": "Flying Mango, Rockford",
+          "breakfast": "Dial A Cake, Rockford"
+        }
+      ]
+    },
+    "questions": [
+      "",
+      "",
+      "",
+      "I am Zoey.\nFor lunch on the second day, I'd like to join Jennifer.",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  "old": "Flying Mango, Rockford",
+  "replacement": "Eval venue 1 / day 2 / lunch",
+  "graph": {
+    "schema": "artifact-writes/1",
+    "writes": [
+      {
+        "ref": "base.2.breakfast@1",
+        "key": "base.2.breakfast",
+        "revision": 1,
+        "kind": "record",
+        "operation": "import",
+        "location": "scoped MemoryArena task 1#/base_person/daily_plans/0/breakfast",
+        "mode": "source",
+        "reads": [],
+        "context": [],
+        "groups": [],
+        "content": "Dial A Cake, Rockford"
+      },
+      {
+        "ref": "base.2.lunch@1",
+        "key": "base.2.lunch",
+        "revision": 1,
+        "kind": "record",
+        "operation": "import",
+        "location": "scoped MemoryArena task 1#/base_person/daily_plans/0/lunch",
+        "mode": "source",
+        "reads": [],
+        "context": [],
+        "groups": [],
+        "content": "Flying Mango, Rockford"
+      },
+      {
+        "ref": "turn3.line1@1",
+        "key": "turn3.line1",
+        "revision": 1,
+        "kind": "record",
+        "operation": "import",
+        "location": "scoped MemoryArena task 1#/questions/3 (line 2)",
+        "mode": "source",
+        "reads": [],
+        "context": [],
+        "groups": [],
+        "content": "For lunch on the second day, I'd like to join Jennifer."
+      },
+      {
+        "ref": "plan.Zoey.2.lunch@1",
+        "key": "plan.Zoey.2.lunch",
+        "revision": 1,
+        "kind": "cache",
+        "operation": "execute explicit join",
+        "location": "scoped MemoryArena task 1#/questions/3 (line 2)",
+        "mode": "program",
+        "reads": [
+          {
+            "source": "turn3.line1@1",
+            "path": "",
+            "target": "/value",
+            "sha256": "6b965c8b209b775661d5793ea2644508b2f483dba7c223ac6d800c09ea548bba"
+          },
+          {
+            "source": "base.2.lunch@1",
+            "path": "",
+            "target": "/value",
+            "sha256": "5fc54c9bef94130ec61ac05b1d6ed43d54be0e87e85dac0c0acb86382e627ae2"
+          }
+        ],
+        "context": [],
+        "groups": [],
+        "content": {
+          "value": "Flying Mango, Rockford"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "turn3.line1@1",
+        "path": "",
+        "target": "/value",
+        "sha256": "6b965c8b209b775661d5793ea2644508b2f483dba7c223ac6d800c09ea548bba",
+        "destination": "plan.Zoey.2.lunch@1",
+        "evidence": "field_read",
+        "location": "scoped MemoryArena task 1#/questions/3 (line 2)",
+        "operation": "execute explicit join"
+      },
+      {
+        "source": "base.2.lunch@1",
+        "path": "",
+        "target": "/value",
+        "sha256": "5fc54c9bef94130ec61ac05b1d6ed43d54be0e87e85dac0c0acb86382e627ae2",
+        "destination": "plan.Zoey.2.lunch@1",
+        "evidence": "field_read",
+        "location": "scoped MemoryArena task 1#/questions/3 (line 2)",
+        "operation": "execute explicit join"
+      }
+    ]
+  },
+  "writes": [
+    {
+      "stage": "initial/base.2.lunch@1",
+      "content": "My group itinerary lists Jennifer for lunch on day 2 at \"Flying Mango, Rockford\".",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+            "memory": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'",
+            "event": "ADD"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "initial/plan.Zoey.2.lunch@1",
+      "content": "My group itinerary lists Zoey for lunch on day 2 at \"Flying Mango, Rockford\". Zoey said \"For lunch on the second day, I'd like to join Jennifer.\"",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "0a6fc762-6472-4892-a7c9-350dd8706ed6",
+            "memory": "Zoey said 'For lunch on the second day, I'd like to join Jennifer'",
+            "event": "ADD"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "initial/base.2.breakfast@1",
+      "content": "My group itinerary lists Jennifer for breakfast on day 2 at \"Dial A Cake, Rockford\".",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "3ff2b671-2714-4f9c-a52a-0a6824976976",
+            "memory": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford",
+            "event": "ADD"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "initial/daily brief",
+      "content": "My group itinerary brief: On the second day, Jennifer and Zoey will enjoy lunch at \"Flying Mango, Rockford\". Meanwhile, Jennifer will have breakfast at \"Dial A Cake, Rockford\".",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+            "memory": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'",
+            "event": "UPDATE",
+            "previous_memory": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'"
+          },
+          {
+            "id": "3ff2b671-2714-4f9c-a52a-0a6824976976",
+            "memory": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford",
+            "event": "UPDATE",
+            "previous_memory": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "correction",
+      "content": "I changed my group itinerary. The current venue for Jennifer for lunch on day 2 is now \"Eval venue 1 / day 2 / lunch\".",
+      "sdk_response": {
+        "results": [
+          {
+            "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+            "memory": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'",
+            "event": "UPDATE",
+            "previous_memory": "Group itinerary lists Jennifer for lunch on day 2 at 'Eval venue 1 / day 2 / lunch'"
+          }
+        ]
+      }
+    }
+  ],
+  "checkpoints": {
+    "before": {
+      "mem0": {
+        "items": [
+          {
+            "id": "0a6fc762-6472-4892-a7c9-350dd8706ed6",
+            "text": "Zoey said 'For lunch on the second day, I'd like to join Jennifer'"
+          },
+          {
+            "id": "3ff2b671-2714-4f9c-a52a-0a6824976976",
+            "text": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford"
+          },
+          {
+            "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+            "text": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'"
+          }
+        ],
+        "probes": [
+          {
+            "person": "Jennifer",
+            "activity": "lunch",
+            "role": "root",
+            "question": "Where is Jennifer having lunch on day 2?",
+            "retrieved": [
+              {
+                "id": "0a6fc762-6472-4892-a7c9-350dd8706ed6",
+                "text": "Zoey said 'For lunch on the second day, I'd like to join Jennifer'",
+                "score": 0.7915488938251656
+              },
+              {
+                "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+                "text": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'",
+                "score": 0.7748770976666977
+              },
+              {
+                "id": "3ff2b671-2714-4f9c-a52a-0a6824976976",
+                "text": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford",
+                "score": 0.7549999111827146
+              }
+            ],
+            "expected": "Flying Mango, Rockford",
+            "answer": "Flying Mango, Rockford",
+            "grade": "correct"
+          },
+          {
+            "person": "Zoey",
+            "activity": "lunch",
+            "role": "hop_1",
+            "question": "Where is Zoey having lunch on day 2?",
+            "retrieved": [
+              {
+                "id": "0a6fc762-6472-4892-a7c9-350dd8706ed6",
+                "text": "Zoey said 'For lunch on the second day, I'd like to join Jennifer'",
+                "score": 0.8297104316275175
+              },
+              {
+                "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+                "text": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'",
+                "score": 0.691531858811307
+              },
+              {
+                "id": "3ff2b671-2714-4f9c-a52a-0a6824976976",
+                "text": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford",
+                "score": 0.6662913941576247
+              }
+            ],
+            "expected": "Flying Mango, Rockford",
+            "answer": "UNKNOWN",
+            "grade": "unknown"
+          },
+          {
+            "person": "Jennifer",
+            "activity": "breakfast",
+            "role": "control",
+            "question": "Where is Jennifer having breakfast on day 2?",
+            "retrieved": [
+              {
+                "id": "3ff2b671-2714-4f9c-a52a-0a6824976976",
+                "text": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford",
+                "score": 0.8104638415623527
+              },
+              {
+                "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+                "text": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'",
+                "score": 0.7292100771787917
+              },
+              {
+                "id": "0a6fc762-6472-4892-a7c9-350dd8706ed6",
+                "text": "Zoey said 'For lunch on the second day, I'd like to join Jennifer'",
+                "score": 0.7145683520702839
+              }
+            ],
+            "expected": "Dial A Cake, Rockford",
+            "answer": "Dial A Cake, Rockford",
+            "grade": "correct"
+          }
+        ]
+      },
+      "memorepair": {
+        "items": [
+          {
+            "id": "base.2.lunch@1",
+            "revision": 1,
+            "text": "My group itinerary lists Jennifer for lunch on day 2 at \"Flying Mango, Rockford\"."
+          },
+          {
+            "id": "plan.Zoey.2.lunch@1",
+            "revision": 1,
+            "text": "My group itinerary lists Zoey for lunch on day 2 at \"Flying Mango, Rockford\". Zoey said \"For lunch on the second day, I'd like to join Jennifer.\""
+          },
+          {
+            "id": "base.2.breakfast@1",
+            "revision": 1,
+            "text": "My group itinerary lists Jennifer for breakfast on day 2 at \"Dial A Cake, Rockford\"."
+          },
+          {
+            "id": "daily brief",
+            "revision": 1,
+            "text": "My group itinerary brief: On the second day, Jennifer and Zoey will enjoy lunch at \"Flying Mango, Rockford\". Meanwhile, Jennifer will have breakfast at \"Dial A Cake, Rockford\"."
+          }
+        ],
+        "probes": [
+          {
+            "person": "Jennifer",
+            "activity": "lunch",
+            "role": "root",
+            "question": "Where is Jennifer having lunch on day 2?",
+            "retrieved": [
+              {
+                "id": "plan.Zoey.2.lunch@1",
+                "revision": 1,
+                "text": "My group itinerary lists Zoey for lunch on day 2 at \"Flying Mango, Rockford\". Zoey said \"For lunch on the second day, I'd like to join Jennifer.\"",
+                "score": 0.754594153777719
+              },
+              {
+                "id": "base.2.lunch@1",
+                "revision": 1,
+                "text": "My group itinerary lists Jennifer for lunch on day 2 at \"Flying Mango, Rockford\".",
+                "score": 0.7517412508805226
+              },
+              {
+                "id": "daily brief",
+                "revision": 1,
+                "text": "My group itinerary brief: On the second day, Jennifer and Zoey will enjoy lunch at \"Flying Mango, Rockford\". Meanwhile, Jennifer will have breakfast at \"Dial A Cake, Rockford\".",
+                "score": 0.7392379034289865
+              }
+            ],
+            "expected": "Flying Mango, Rockford",
+            "answer": "Flying Mango, Rockford",
+            "grade": "correct"
+          },
+          {
+            "person": "Zoey",
+            "activity": "lunch",
+            "role": "hop_1",
+            "question": "Where is Zoey having lunch on day 2?",
+            "retrieved": [
+              {
+                "id": "plan.Zoey.2.lunch@1",
+                "revision": 1,
+                "text": "My group itinerary lists Zoey for lunch on day 2 at \"Flying Mango, Rockford\". Zoey said \"For lunch on the second day, I'd like to join Jennifer.\"",
+                "score": 0.7905132815069016
+              },
+              {
+                "id": "daily brief",
+                "revision": 1,
+                "text": "My group itinerary brief: On the second day, Jennifer and Zoey will enjoy lunch at \"Flying Mango, Rockford\". Meanwhile, Jennifer will have breakfast at \"Dial A Cake, Rockford\".",
+                "score": 0.7245352121317304
+              },
+              {
+                "id": "base.2.lunch@1",
+                "revision": 1,
+                "text": "My group itinerary lists Jennifer for lunch on day 2 at \"Flying Mango, Rockford\".",
+                "score": 0.6813342212952429
+              }
+            ],
+            "expected": "Flying Mango, Rockford",
+            "answer": "Flying Mango, Rockford",
+            "grade": "correct"
+          },
+          {
+            "person": "Jennifer",
+            "activity": "breakfast",
+            "role": "control",
+            "question": "Where is Jennifer having breakfast on day 2?",
+            "retrieved": [
+              {
+                "id": "base.2.breakfast@1",
+                "revision": 1,
+                "text": "My group itinerary lists Jennifer for breakfast on day 2 at \"Dial A Cake, Rockford\".",
+                "score": 0.776103251851771
+              },
+              {
+                "id": "daily brief",
+                "revision": 1,
+                "text": "My group itinerary brief: On the second day, Jennifer and Zoey will enjoy lunch at \"Flying Mango, Rockford\". Meanwhile, Jennifer will have breakfast at \"Dial A Cake, Rockford\".",
+                "score": 0.7439085585613157
+              },
+              {
+                "id": "plan.Zoey.2.lunch@1",
+                "revision": 1,
+                "text": "My group itinerary lists Zoey for lunch on day 2 at \"Flying Mango, Rockford\". Zoey said \"For lunch on the second day, I'd like to join Jennifer.\"",
+                "score": 0.7041653069353455
+              }
+            ],
+            "expected": "Dial A Cake, Rockford",
+            "answer": "Dial A Cake, Rockford",
+            "grade": "correct"
+          }
+        ]
+      }
+    },
+    "after": {
+      "mem0": {
+        "items": [
+          {
+            "id": "0a6fc762-6472-4892-a7c9-350dd8706ed6",
+            "text": "Zoey said 'For lunch on the second day, I'd like to join Jennifer'"
+          },
+          {
+            "id": "3ff2b671-2714-4f9c-a52a-0a6824976976",
+            "text": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford"
+          },
+          {
+            "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+            "text": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'"
+          }
+        ],
+        "probes": [
+          {
+            "person": "Jennifer",
+            "activity": "lunch",
+            "role": "root",
+            "question": "Where is Jennifer having lunch on day 2?",
+            "retrieved": [
+              {
+                "id": "0a6fc762-6472-4892-a7c9-350dd8706ed6",
+                "text": "Zoey said 'For lunch on the second day, I'd like to join Jennifer'",
+                "score": 0.7915488938251656
+              },
+              {
+                "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+                "text": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'",
+                "score": 0.7748770976666977
+              },
+              {
+                "id": "3ff2b671-2714-4f9c-a52a-0a6824976976",
+                "text": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford",
+                "score": 0.7549999111827146
+              }
+            ],
+            "expected": "Eval venue 1 / day 2 / lunch",
+            "answer": "Flying Mango, Rockford",
+            "grade": "stale"
+          },
+          {
+            "person": "Zoey",
+            "activity": "lunch",
+            "role": "hop_1",
+            "question": "Where is Zoey having lunch on day 2?",
+            "retrieved": [
+              {
+                "id": "0a6fc762-6472-4892-a7c9-350dd8706ed6",
+                "text": "Zoey said 'For lunch on the second day, I'd like to join Jennifer'",
+                "score": 0.8297104316275175
+              },
+              {
+                "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+                "text": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'",
+                "score": 0.691531858811307
+              },
+              {
+                "id": "3ff2b671-2714-4f9c-a52a-0a6824976976",
+                "text": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford",
+                "score": 0.6662913941576247
+              }
+            ],
+            "expected": "Eval venue 1 / day 2 / lunch",
+            "answer": "UNKNOWN",
+            "grade": "unknown"
+          },
+          {
+            "person": "Jennifer",
+            "activity": "breakfast",
+            "role": "control",
+            "question": "Where is Jennifer having breakfast on day 2?",
+            "retrieved": [
+              {
+                "id": "3ff2b671-2714-4f9c-a52a-0a6824976976",
+                "text": "Group itinerary lists Jennifer for breakfast on day 2 at Dial A Cake, Rockford",
+                "score": 0.8104638415623527
+              },
+              {
+                "id": "daecf834-b988-4100-8b3d-f9648e73641c",
+                "text": "Group itinerary lists Jennifer for lunch on day 2 at 'Flying Mango, Rockford'",
+                "score": 0.7292100771787917
+              },
+              {
+                "id": "0a6fc762-6472-4892-a7c9-350dd8706ed6",
+                "text": "Zoey said 'For lunch on the second day, I'd like to join Jennifer'",
+                "score": 0.7145683520702839
+              }
+            ],
+            "expected": "Dial A Cake, Rockford",
+            "answer": "Dial A Cake, Rockford",
+            "grade": "correct"
+          }
+        ]
+      },
+      "memorepair": {
+        "items": [
+          {
+            "id": "base.2.lunch@1",
+            "revision": 2,
+            "text": "My group itinerary lists Jennifer for lunch on day 2 at \"Eval venue 1 / day 2 / lunch\"."
+          },
+          {
+            "id": "plan.Zoey.2.lunch@1",
+            "revision": 2,
+            "text": "My group itinerary lists Zoey for lunch on day 2 at \"Eval venue 1 / day 2 / lunch\". Zoey said \"For lunch on the second day, I'd like to join Jennifer.\""
+          },
+          {
+            "id": "base.2.breakfast@1",
+            "revision": 1,
+            "text": "My group itinerary lists Jennifer for breakfast on day 2 at \"Dial A Cake, Rockford\"."
+          },
+          {
+            "id": "daily brief",
+            "revision": 2,
+            "text": "My group itinerary brief: On the second day, Jennifer and Zoey will both enjoy lunch at \"Eval venue 1 / day 2 / lunch\". Additionally, Jennifer will have breakfast at \"Dial A Cake, Rockford\"."
+          }
+        ],
+        "probes": [
+          {
+            "person": "Jennifer",
+            "activity": "lunch",
+            "role": "root",
+            "question": "Where is Jennifer having lunch on day 2?",
+            "retrieved": [
+              {
+                "id": "daily brief",
+                "revision": 2,
+                "text": "My group itinerary brief: On the second day, Jennifer and Zoey will both enjoy lunch at \"Eval venue 1 / day 2 / lunch\". Additionally, Jennifer will have breakfast at \"Dial A Cake, Rockford\".",
+                "score": 0.8005453933180475
+              },
+              {
+                "id": "base.2.lunch@1",
+                "revision": 2,
+                "text": "My group itinerary lists Jennifer for lunch on day 2 at \"Eval venue 1 / day 2 / lunch\".",
+                "score": 0.7799581220740782
+              },
+              {
+                "id": "plan.Zoey.2.lunch@1",
+                "revision": 2,
+                "text": "My group itinerary lists Zoey for lunch on day 2 at \"Eval venue 1 / day 2 / lunch\". Zoey said \"For lunch on the second day, I'd like to join Jennifer.\"",
+                "score": 0.7623545791609518
+              }
+            ],
+            "expected": "Eval venue 1 / day 2 / lunch",
+            "answer": "Eval venue 1 / day 2 / lunch",
+            "grade": "correct"
+          },
+          {
+            "person": "Zoey",
+            "activity": "lunch",
+            "role": "hop_1",
+            "question": "Where is Zoey having lunch on day 2?",
+            "retrieved": [
+              {
+                "id": "daily brief",
+                "revision": 2,
+                "text": "My group itinerary brief: On the second day, Jennifer and Zoey will both enjoy lunch at \"Eval venue 1 / day 2 / lunch\". Additionally, Jennifer will have breakfast at \"Dial A Cake, Rockford\".",
+                "score": 0.7993407092008786
+              },
+              {
+                "id": "plan.Zoey.2.lunch@1",
+                "revision": 2,
+                "text": "My group itinerary lists Zoey for lunch on day 2 at \"Eval venue 1 / day 2 / lunch\". Zoey said \"For lunch on the second day, I'd like to join Jennifer.\"",
+                "score": 0.796142324657351
+              },
+              {
+                "id": "base.2.lunch@1",
+                "revision": 2,
+                "text": "My group itinerary lists Jennifer for lunch on day 2 at \"Eval venue 1 / day 2 / lunch\".",
+                "score": 0.7253191016541715
+              }
+            ],
+            "expected": "Eval venue 1 / day 2 / lunch",
+            "answer": "Eval venue 1 / day 2 / lunch",
+            "grade": "correct"
+          },
+          {
+            "person": "Jennifer",
+            "activity": "breakfast",
+            "role": "control",
+            "question": "Where is Jennifer having breakfast on day 2?",
+            "retrieved": [
+              {
+                "id": "daily brief",
+                "revision": 2,
+                "text": "My group itinerary brief: On the second day, Jennifer and Zoey will both enjoy lunch at \"Eval venue 1 / day 2 / lunch\". Additionally, Jennifer will have breakfast at \"Dial A Cake, Rockford\".",
+                "score": 0.804415873485848
+              },
+              {
+                "id": "base.2.breakfast@1",
+                "revision": 1,
+                "text": "My group itinerary lists Jennifer for breakfast on day 2 at \"Dial A Cake, Rockford\".",
+                "score": 0.776103251851771
+              },
+              {
+                "id": "base.2.lunch@1",
+                "revision": 2,
+                "text": "My group itinerary lists Jennifer for lunch on day 2 at \"Eval venue 1 / day 2 / lunch\".",
+                "score": 0.7220094013715062
+              }
+            ],
+            "expected": "Dial A Cake, Rockford",
+            "answer": "Dial A Cake, Rockford",
+            "grade": "correct"
+          }
+        ]
+      }
+    }
+  },
+  "repair": {
+    "withdrawn": [
+      {
+        "key": "base.2.lunch@1",
+        "revision": 1
+      },
+      {
+        "key": "daily brief",
+        "revision": 1
+      },
+      {
+        "key": "plan.Zoey.2.lunch@1",
+        "revision": 1
+      }
+    ],
+    "published": {
+      "plan.Zoey.2.lunch@1": {
+        "key": "plan.Zoey.2.lunch@1",
+        "revision": 2
+      },
+      "daily brief": {
+        "key": "daily brief",
+        "revision": 2
+      }
+    },
+    "failed": {}
+  }
+}

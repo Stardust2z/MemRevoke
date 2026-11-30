@@ -1,0 +1,141 @@
+{
+  "id": "S02",
+  "stages": [
+    {
+      "stage": "before",
+      "answer": {
+        "seq": 5,
+        "id": "mem_b2e34d5a5b73403ea899567f55b75bc4",
+        "kind": "note",
+        "content": {
+          "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"badge_required\": false,\n    \"catalog_code\": \"LAB-42\",\n    \"shift\": \"evening\"\n  }\n}"
+        },
+        "content_hash": "278f15a60cdaa21a89ffd4161b5ffd4d9cd35b5995acad8320b1e989106f09f2",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_task_v1",
+        "replaces": null,
+        "created_at": "2026-11-14T13:25:08.314558+00:00",
+        "parents": [
+          "mem_186fb6f9a9394babb5babbb8171c106c"
+        ],
+        "source_ids": [
+          "src_7b080666aa5b4a0bb714297154cfa219",
+          "src_fce65062739c4a11aac9676f8be98778"
+        ]
+      },
+      "audit": {
+        "status": "not_applicable",
+        "findings": [],
+        "read_only": true,
+        "offline_agreement": true,
+        "semantic_repair_verified": false
+      }
+    },
+    {
+      "stage": "revision_1",
+      "correction": {
+        "correction_id": "correction_2c720e0fef2449cfb4db955ce976d95f",
+        "old_memory_id": "mem_59d882f6412f432c8d94c0eed6c4af89",
+        "old_source_id": "src_7b080666aa5b4a0bb714297154cfa219",
+        "new_memory_id": "mem_31627d2c5bbf4f3f820851ddce9f7bc2",
+        "new_source_id": "src_cb8bd6ec926242798bd8ab2e03388507",
+        "affected_memory_ids": [
+          "mem_59d882f6412f432c8d94c0eed6c4af89",
+          "mem_186fb6f9a9394babb5babbb8171c106c",
+          "mem_b2e34d5a5b73403ea899567f55b75bc4"
+        ],
+        "revocation": {
+          "roots": [
+            "mem_59d882f6412f432c8d94c0eed6c4af89"
+          ],
+          "changes": [
+            {
+              "id": "mem_59d882f6412f432c8d94c0eed6c4af89",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_186fb6f9a9394babb5babbb8171c106c",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_b2e34d5a5b73403ea899567f55b75bc4",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "rebuild": {
+          "replacements": {
+            "mem_186fb6f9a9394babb5babbb8171c106c": "mem_a0954c403c3b42eba4d0d9e875cccf0b",
+            "mem_b2e34d5a5b73403ea899567f55b75bc4": "mem_190e943239d5495e9e834c413539530b"
+          },
+          "skipped": [],
+          "source_replacements": {
+            "mem_59d882f6412f432c8d94c0eed6c4af89": "mem_31627d2c5bbf4f3f820851ddce9f7bc2"
+          }
+        },
+        "remaining_quarantined_ids": [],
+        "status": "complete"
+      },
+      "answer": {
+        "seq": 8,
+        "id": "mem_190e943239d5495e9e834c413539530b",
+        "kind": "note",
+        "content": {
+          "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"badge_required\": true,\n    \"catalog_code\": \"LAB-42\",\n    \"shift\": \"evening\"\n  }\n}"
+        },
+        "content_hash": "45d0d97c3e37a748d6b6d41055fc702a598eab92b8650525569be5263041323c",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_task_v1",
+        "replaces": "mem_b2e34d5a5b73403ea899567f55b75bc4",
+        "created_at": "2026-11-14T13:25:09.732570+00:00",
+        "parents": [
+          "mem_a0954c403c3b42eba4d0d9e875cccf0b"
+        ],
+        "source_ids": [
+          "src_cb8bd6ec926242798bd8ab2e03388507",
+          "src_fce65062739c4a11aac9676f8be98778"
+        ]
+      },
+      "actual_inputs": [
+        {
+          "content": {
+            "text": "SOURCE mem_31627d2c5bbf4f3f820851ddce9f7bc2\n{\"text\":\"Access rule: A contractor may enter the laboratory only with a valid badge; contractors without a valid badge must be denied entry.\"}\n\nSOURCE mem_08fca95d3e534e7eabcde580c1194520\n{\"text\":\"Administrative information: catalog_code is LAB-42; shift is evening.\"}"
+          },
+          "content_hash": "e4610784dec894813e14cbd640f2533ade7f059ee5fded2a756ca437a2547d73",
+          "id": "mem_a0954c403c3b42eba4d0d9e875cccf0b"
+        }
+      ],
+      "checks": {
+        "correction_complete": true,
+        "answer_auto_created": true,
+        "evidence_auto_rebuilt": true,
+        "one_new_call": true,
+        "independent_unchanged": true,
+        "old_answer_unreadable": true,
+        "old_source_unreadable": true,
+        "answer_replaces_old": true,
+        "depends_on_new_view": true,
+        "request_snapshot_binding": true,
+        "original_task_preserved": true,
+        "system_prompt_preserved": true,
+        "output_and_decoding_preserved": true,
+        "valid_sources_only": true,
+        "answer_not_reused": true
+      },
+      "audit": {
+        "status": "passed",
+        "findings": [],
+        "read_only": true,
+        "offline_agreement": true,
+        "semantic_repair_verified": false
+      }
+    }
+  ],
+  "error": null
+}

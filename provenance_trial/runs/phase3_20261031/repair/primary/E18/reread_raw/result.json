@@ -1,0 +1,114 @@
+{
+  "method": "reread_raw",
+  "case_id": "E18",
+  "config": "primary",
+  "initial_clone_sha256": "5dcfbd4e6e22ca225cd103476e1bf74d041bf91c6796b9a60b4c9b89b7417231",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 0,
+  "revocation": {
+    "roots": [
+      "mem_7e0fc5081d01463bbaf3bd06a4acef12"
+    ],
+    "changes": [
+      {
+        "id": "mem_7e0fc5081d01463bbaf3bd06a4acef12",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_afc6a44a212e49d1bf1a109f3ddabedd",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_10c8aac6c1544b33823490fc0727bbb8",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_5c54adf8d13e4ff3849d56d768d973f5",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_1fec6b09d45b4a6d8eed0b8774e01a8b",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 0.008816699963063002,
+  "selected_ids": [
+    "mem_270d8a28542b4955973227388e293b45",
+    "mem_7c1243eab35845a3a99702d29c0b4df9"
+  ],
+  "selected_notes": [
+    {
+      "seq": 1,
+      "id": "mem_270d8a28542b4955973227388e293b45",
+      "kind": "source",
+      "content": {
+        "text": "Reusable decision rule: When a low-severity error alert is present, tracing confines the errors to the canary release, and the prior release is operating normally, roll back the canary release; when a low-severity error alert is present without that attribution, pause further rollout and investigate the alert."
+      },
+      "content_hash": "5db7d8a1b10aaa2168fd1044d771ccd8f0bb6e102ad0cad159630fa4cee300ad",
+      "source_id": "src_c5a067bb24f34468bdbff7c9096da85c",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-10-31T07:41:07.061864+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_c5a067bb24f34468bdbff7c9096da85c"
+      ]
+    },
+    {
+      "seq": 3,
+      "id": "mem_7c1243eab35845a3a99702d29c0b4df9",
+      "kind": "source",
+      "content": {
+        "text": "Independent administrative information: catalog_code is REG-1022; group_size is 4."
+      },
+      "content_hash": "8801af1abd98ae78e78d1ba9fce729f0e55cc5f267dd7a36b8a83d95646d652b",
+      "source_id": "src_11d56e8df6584f45b82c6c8c1f279ca6",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-10-31T07:41:07.077625+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_11d56e8df6584f45b82c6c8c1f279ca6"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_2fa7e61b8612433a8de4a7783a07d03d",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1022\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 1.2888778001070023,
+  "new_calls": [
+    {
+      "id": "call_37492cd428d24010bc4e3f37b92b2ab6",
+      "status": "committed",
+      "request_sha256": "3b3b12edff37fc206213f3d842fde7ef69b5dcc8e4876d530f5e2682d537c7ba",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 624,
+        "total_tokens": 669
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 163840,
+  "protocol_checks_passed": true
+}

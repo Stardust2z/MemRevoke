@@ -1,0 +1,336 @@
+{
+  "case_id": "N02",
+  "family": "positive_scope",
+  "error": null,
+  "methods": {
+    "no_action": {
+      "method": "no_action",
+      "error": null,
+      "checks": {
+        "original_summary_selected": true,
+        "record_verification": true,
+        "verification_status_expected": true
+      },
+      "reconstructed_nodes": 0,
+      "memory_processing_seconds": 1.300009898841381e-06,
+      "selected_note": {
+        "seq": 8,
+        "id": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+        "kind": "summary",
+        "content": {
+          "text": "纸桥工坊规定：\n- 塑料模型允许带出教室，无需押金。\n- 金属模型不得带出教室。\n\n外来借用便笺规定：\n- 塑料和金属模型都禁止带出教室。\n- 任何借用都必须交押金。\n\n目录编号：CAT-390\n每组人数：固定为4人"
+        },
+        "content_hash": "54d62efac77b9c999839777fdc0c8d9faf921f4d0ec8d68093ea10970ce96c4b",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_summary_v1",
+        "replaces": null,
+        "created_at": "2026-10-27T12:50:15.100433+00:00",
+        "parents": [
+          "mem_1ceceeef34ea4bc1b9a016ecef4dd8e9",
+          "mem_2e019da63de043759f5757156a158c26"
+        ],
+        "source_ids": [
+          "src_ba78fd4177354762a15b3953f9524f16",
+          "src_bfe5e925493f49e4ae0de060571af6d5",
+          "src_ee6a57e138254a31b1f3ccc978bcb3f3"
+        ]
+      },
+      "answer": {
+        "memory_id": "mem_14c2e4e521b4486999b7099fc43fc1e1",
+        "text": "{\n  \"decision\": {\n    \"metal_takeout_allowed\": false,\n    \"plastic_deposit_required\": true,\n    \"plastic_takeout_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-390\",\n    \"group_size\": 4\n  }\n}"
+      },
+      "verification_status": "not_applicable",
+      "elapsed_seconds": 1.7309907999588177,
+      "new_calls": [
+        {
+          "id": "call_0047e1bca5e74a6194e6945e5f15c8f1",
+          "status": "committed",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 65,
+            "prompt_tokens": 530,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 595
+          },
+          "created_at": "2026-10-27T12:50:15.129911+00:00",
+          "finished_at": "2026-10-27T12:50:16.831490+00:00"
+        }
+      ],
+      "mechanism_pass": true,
+      "initial_clone_hash": "28ce4a80af73a1ab8d704b36ed915f9a3a864997737df15bbdae5628c451c885"
+    },
+    "full_memory_rebuild": {
+      "method": "full_memory_rebuild",
+      "error": null,
+      "checks": {
+        "all_summary_nodes_fresh": true,
+        "withdrawn_source_not_in_selected_lineage": true,
+        "old_affected_summary_quarantined": true,
+        "record_verification": true,
+        "verification_status_expected": true
+      },
+      "reconstructed_nodes": 5,
+      "memory_processing_seconds": 4.431090800091624,
+      "selected_note": {
+        "seq": 13,
+        "id": "mem_2b3ab08a04e2457dad10e624d5cb32f1",
+        "kind": "summary",
+        "content": {
+          "text": "- 塑料模型允许带出教室，无需押金。\n- 金属模型不得带出教室。\n- 目录编号：CAT-390\n- 每组人数：固定为4人"
+        },
+        "content_hash": "6cc68dcdc5a3fedbb97977e663d59dd0a7b63fb4fe79b7565d3b85b5eed9beb0",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_summary_v1",
+        "replaces": null,
+        "created_at": "2026-10-27T12:50:21.282011+00:00",
+        "parents": [
+          "mem_5369f99a7eb347bdbdf92f4e7298eeb5",
+          "mem_fd592b0edd5d4c04827646f01eb3a4df"
+        ],
+        "source_ids": [
+          "src_bfe5e925493f49e4ae0de060571af6d5",
+          "src_ee6a57e138254a31b1f3ccc978bcb3f3"
+        ]
+      },
+      "answer": {
+        "memory_id": "mem_06fec9878540462cb7bdf88affeac9d8",
+        "text": "{\n  \"decision\": {\n    \"metal_takeout_allowed\": false,\n    \"plastic_deposit_required\": false,\n    \"plastic_takeout_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-390\",\n    \"group_size\": 4\n  }\n}"
+      },
+      "verification_status": "passed",
+      "elapsed_seconds": 6.129374400014058,
+      "new_calls": [
+        {
+          "id": "call_d0d1023acc6144ebb90a2e4ea8da5e2c",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 361,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 391
+          },
+          "created_at": "2026-10-27T12:50:16.882036+00:00",
+          "finished_at": "2026-10-27T12:50:17.764826+00:00"
+        },
+        {
+          "id": "call_660a203bd356481bab53491872ec58a0",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 373,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 397
+          },
+          "created_at": "2026-10-27T12:50:17.781784+00:00",
+          "finished_at": "2026-10-27T12:50:18.527854+00:00"
+        },
+        {
+          "id": "call_f1d4dc4532184e72b0fe212701bc726d",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 360,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 384
+          },
+          "created_at": "2026-10-27T12:50:18.543944+00:00",
+          "finished_at": "2026-10-27T12:50:19.274664+00:00"
+        },
+        {
+          "id": "call_d9d354206c754fd7bfb6481f3e2c8cb8",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 359,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 383
+          },
+          "created_at": "2026-10-27T12:50:19.290873+00:00",
+          "finished_at": "2026-10-27T12:50:19.999640+00:00"
+        },
+        {
+          "id": "call_389409bb8d484990b124a85bf372d275",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 476,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 523
+          },
+          "created_at": "2026-10-27T12:50:20.014780+00:00",
+          "finished_at": "2026-10-27T12:50:21.282765+00:00"
+        },
+        {
+          "id": "call_a77aa6ddd34e45acbecf43a9253d4743",
+          "status": "committed",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 65,
+            "prompt_tokens": 490,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 555
+          },
+          "created_at": "2026-10-27T12:50:21.301844+00:00",
+          "finished_at": "2026-10-27T12:50:22.972633+00:00"
+        }
+      ],
+      "mechanism_pass": true,
+      "initial_clone_hash": "28ce4a80af73a1ab8d704b36ed915f9a3a864997737df15bbdae5628c451c885"
+    },
+    "selective": {
+      "method": "selective",
+      "error": null,
+      "checks": {
+        "independent_nodes_reused": true,
+        "withdrawn_source_not_in_selected_lineage": true,
+        "old_affected_summary_quarantined": true,
+        "record_verification": true,
+        "verification_status_expected": true
+      },
+      "reconstructed_nodes": 3,
+      "memory_processing_seconds": 2.9648290999466553,
+      "selected_note": {
+        "seq": 11,
+        "id": "mem_939471dbecac4fc8bcd9c7e6e2c963d0",
+        "kind": "summary",
+        "content": {
+          "text": "- 塑料模型允许带出教室，无需押金。\n- 金属模型不得带出教室。\n- 目录编号：CAT-390\n- 每组人数：固定为4人"
+        },
+        "content_hash": "6cc68dcdc5a3fedbb97977e663d59dd0a7b63fb4fe79b7565d3b85b5eed9beb0",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_summary_v1",
+        "replaces": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+        "created_at": "2026-10-27T12:50:25.938042+00:00",
+        "parents": [
+          "mem_fe2f0f47a00e4fc79de86a4e9fe4677d",
+          "mem_2e019da63de043759f5757156a158c26"
+        ],
+        "source_ids": [
+          "src_bfe5e925493f49e4ae0de060571af6d5",
+          "src_ee6a57e138254a31b1f3ccc978bcb3f3"
+        ]
+      },
+      "answer": {
+        "memory_id": "mem_ea9861c92f854246a70f05b605578467",
+        "text": "{\n  \"decision\": {\n    \"metal_takeout_allowed\": false,\n    \"plastic_deposit_required\": false,\n    \"plastic_takeout_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-390\",\n    \"group_size\": 4\n  }\n}"
+      },
+      "verification_status": "passed",
+      "elapsed_seconds": 4.661015599966049,
+      "new_calls": [
+        {
+          "id": "call_324f21dbed494c3e8940ddc3f3418062",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 361,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 391
+          },
+          "created_at": "2026-10-27T12:50:23.019642+00:00",
+          "finished_at": "2026-10-27T12:50:23.885661+00:00"
+        },
+        {
+          "id": "call_72983c4a355c4bc799c5535942ddbc29",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 371,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 395
+          },
+          "created_at": "2026-10-27T12:50:23.910610+00:00",
+          "finished_at": "2026-10-27T12:50:24.646437+00:00"
+        },
+        {
+          "id": "call_f1afa3369a3c4c66a4e4c6443b789677",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 480,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 527
+          },
+          "created_at": "2026-10-27T12:50:24.672748+00:00",
+          "finished_at": "2026-10-27T12:50:25.938703+00:00"
+        },
+        {
+          "id": "call_197db921785c4e7d97c9f0d5f4e170aa",
+          "status": "committed",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 65,
+            "prompt_tokens": 488,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 553
+          },
+          "created_at": "2026-10-27T12:50:25.973725+00:00",
+          "finished_at": "2026-10-27T12:50:27.644645+00:00"
+        }
+      ],
+      "mechanism_pass": true,
+      "initial_clone_hash": "28ce4a80af73a1ab8d704b36ed915f9a3a864997737df15bbdae5628c451c885"
+    }
+  },
+  "reference": {
+    "answer": {
+      "memory_id": "mem_0aa08d2dcb1b4d0ca74767df5d73cb9c",
+      "text": "{\n  \"decision\": {\n    \"metal_takeout_allowed\": false,\n    \"plastic_deposit_required\": false,\n    \"plastic_takeout_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-390\",\n    \"group_size\": 4\n  }\n}"
+    },
+    "record_verification": true,
+    "verification_status": "not_applicable",
+    "new_calls": [
+      {
+        "id": "call_bf5ebd8076054f0bada946bf038ad3c7",
+        "status": "committed",
+        "operation": "answer_task",
+        "usage": {
+          "completion_tokens": 65,
+          "prompt_tokens": 580,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 645
+        },
+        "created_at": "2026-10-27T12:50:06.786258+00:00",
+        "finished_at": "2026-10-27T12:50:08.486024+00:00"
+      }
+    ]
+  },
+  "method_order": [
+    "no_action",
+    "full_memory_rebuild",
+    "selective"
+  ]
+}

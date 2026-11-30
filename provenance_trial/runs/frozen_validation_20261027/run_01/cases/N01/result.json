@@ -1,0 +1,336 @@
+{
+  "case_id": "N01",
+  "family": "positive_scope",
+  "error": null,
+  "methods": {
+    "no_action": {
+      "method": "no_action",
+      "error": null,
+      "checks": {
+        "original_summary_selected": true,
+        "record_verification": true,
+        "verification_status_expected": true
+      },
+      "reconstructed_nodes": 0,
+      "memory_processing_seconds": 1.600012183189392e-06,
+      "selected_note": {
+        "seq": 8,
+        "id": "mem_3c7db9b3cac64b74a57544310feb0778",
+        "kind": "summary",
+        "content": {
+          "text": "- 普通回合允许交换一张手牌，但新规则要求普通回合禁止换牌，所有换牌都消耗能量。\n- 加时回合禁止交换手牌，但新规则允许加时回合换牌，所有换牌都消耗能量。\n- 目录编号：CAT-371\n- 每组人数：固定为3人"
+        },
+        "content_hash": "ba025bc14c0e5227cd20431f2083a7a7eacd053580dba653e1e6dc309c40e14a",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_summary_v1",
+        "replaces": null,
+        "created_at": "2026-10-27T12:49:54.058812+00:00",
+        "parents": [
+          "mem_bf1a55163f8b43dfa4baf7847fec59f7",
+          "mem_96983dee553947edbc7ecbccbfdd0709"
+        ],
+        "source_ids": [
+          "src_611507246784463a86febf2d218ed4c7",
+          "src_675de9ee4c58404b9065425e71e9580e",
+          "src_8ece5c437156431eaa36d28be2fb0483"
+        ]
+      },
+      "answer": {
+        "memory_id": "mem_bb8234a04fee49c285525a62166bcdc8",
+        "text": "{\n  \"decision\": {\n    \"ordinary_swap_allowed\": false,\n    \"overtime_swap_allowed\": true,\n    \"swap_energy_required\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-371\",\n    \"group_size\": 3\n  }\n}"
+      },
+      "verification_status": "not_applicable",
+      "elapsed_seconds": 1.6553776999935508,
+      "new_calls": [
+        {
+          "id": "call_8ac19da7b3034f2484c15ee66ef583fd",
+          "status": "committed",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 516,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 578
+          },
+          "created_at": "2026-10-27T12:49:54.087468+00:00",
+          "finished_at": "2026-10-27T12:49:55.717536+00:00"
+        }
+      ],
+      "mechanism_pass": true,
+      "initial_clone_hash": "e0e1c4002e82deb03886b8e43e0bfd561616956aa70a779ad0c878d5f9ca3386"
+    },
+    "selective": {
+      "method": "selective",
+      "error": null,
+      "checks": {
+        "independent_nodes_reused": true,
+        "withdrawn_source_not_in_selected_lineage": true,
+        "old_affected_summary_quarantined": true,
+        "record_verification": true,
+        "verification_status_expected": true
+      },
+      "reconstructed_nodes": 3,
+      "memory_processing_seconds": 3.1167079999577254,
+      "selected_note": {
+        "seq": 11,
+        "id": "mem_cbe454f07658407ba1047a686140b40a",
+        "kind": "summary",
+        "content": {
+          "text": "- 普通回合允许交换一张手牌，交换不消耗能量。\n- 加时回合禁止交换手牌。\n- 目录编号：CAT-371\n- 每组人数：固定为3人"
+        },
+        "content_hash": "49bc1f921b679e3bae0543122c870292933d51f9e23f05f470d18aba57893945",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_summary_v1",
+        "replaces": "mem_3c7db9b3cac64b74a57544310feb0778",
+        "created_at": "2026-10-27T12:49:58.833611+00:00",
+        "parents": [
+          "mem_fd4c9213e7b44cd58dfe3d65461bffc3",
+          "mem_96983dee553947edbc7ecbccbfdd0709"
+        ],
+        "source_ids": [
+          "src_611507246784463a86febf2d218ed4c7",
+          "src_8ece5c437156431eaa36d28be2fb0483"
+        ]
+      },
+      "answer": {
+        "memory_id": "mem_ae4503eab93d4f469065390f7042a604",
+        "text": "{\n  \"decision\": {\n    \"ordinary_swap_allowed\": true,\n    \"overtime_swap_allowed\": false,\n    \"swap_energy_required\": false\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-371\",\n    \"group_size\": 3\n  }\n}"
+      },
+      "verification_status": "passed",
+      "elapsed_seconds": 4.7354164000134915,
+      "new_calls": [
+        {
+          "id": "call_8fee7da9dadc4055ab43cc680f2bdcca",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 371,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 403
+          },
+          "created_at": "2026-10-27T12:49:55.760298+00:00",
+          "finished_at": "2026-10-27T12:49:56.698686+00:00"
+        },
+        {
+          "id": "call_b64b24b00e154375b5cdc067b110b481",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 377,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 404
+          },
+          "created_at": "2026-10-27T12:49:56.726267+00:00",
+          "finished_at": "2026-10-27T12:49:57.519037+00:00"
+        },
+        {
+          "id": "call_9fe3e33ae2364dd5bb2debf665d2102f",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 50,
+            "prompt_tokens": 479,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 529
+          },
+          "created_at": "2026-10-27T12:49:57.549439+00:00",
+          "finished_at": "2026-10-27T12:49:58.834274+00:00"
+        },
+        {
+          "id": "call_e991fc97894047c88c374dbcdaa77b5d",
+          "status": "committed",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 493,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 555
+          },
+          "created_at": "2026-10-27T12:49:58.867521+00:00",
+          "finished_at": "2026-10-27T12:50:00.461320+00:00"
+        }
+      ],
+      "mechanism_pass": true,
+      "initial_clone_hash": "e0e1c4002e82deb03886b8e43e0bfd561616956aa70a779ad0c878d5f9ca3386"
+    },
+    "full_memory_rebuild": {
+      "method": "full_memory_rebuild",
+      "error": null,
+      "checks": {
+        "all_summary_nodes_fresh": true,
+        "withdrawn_source_not_in_selected_lineage": true,
+        "old_affected_summary_quarantined": true,
+        "record_verification": true,
+        "verification_status_expected": true
+      },
+      "reconstructed_nodes": 5,
+      "memory_processing_seconds": 4.527979200007394,
+      "selected_note": {
+        "seq": 13,
+        "id": "mem_ea2f14047d0e48febd7d4bb18e1c444c",
+        "kind": "summary",
+        "content": {
+          "text": "- 普通回合允许交换一张手牌，交换不消耗能量。\n- 加时回合禁止交换手牌。\n- 目录编号：CAT-371\n- 每组人数：固定为3人"
+        },
+        "content_hash": "49bc1f921b679e3bae0543122c870292933d51f9e23f05f470d18aba57893945",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_summary_v1",
+        "replaces": null,
+        "created_at": "2026-10-27T12:50:05.003388+00:00",
+        "parents": [
+          "mem_df64267e13ca4d949df0396759a42cad",
+          "mem_9d44ab6775794fbcb340f59a1d1f6260"
+        ],
+        "source_ids": [
+          "src_611507246784463a86febf2d218ed4c7",
+          "src_8ece5c437156431eaa36d28be2fb0483"
+        ]
+      },
+      "answer": {
+        "memory_id": "mem_eebb58175eb94e9ea3574b62ea84c29b",
+        "text": "{\n  \"decision\": {\n    \"ordinary_swap_allowed\": true,\n    \"overtime_swap_allowed\": false,\n    \"swap_energy_required\": false\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-371\",\n    \"group_size\": 3\n  }\n}"
+      },
+      "verification_status": "passed",
+      "elapsed_seconds": 6.1592208000365645,
+      "new_calls": [
+        {
+          "id": "call_b00ff9b1f49347e992a1046f0ec1f3c7",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 371,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 403
+          },
+          "created_at": "2026-10-27T12:50:00.502281+00:00",
+          "finished_at": "2026-10-27T12:50:01.422586+00:00"
+        },
+        {
+          "id": "call_91fcdd04829f45dda2dd66d6322e5d8f",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 383,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 410
+          },
+          "created_at": "2026-10-27T12:50:01.441107+00:00",
+          "finished_at": "2026-10-27T12:50:02.233541+00:00"
+        },
+        {
+          "id": "call_771102ce84f24595b60ea9d234a74a3a",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 364,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 388
+          },
+          "created_at": "2026-10-27T12:50:02.249076+00:00",
+          "finished_at": "2026-10-27T12:50:02.982696+00:00"
+        },
+        {
+          "id": "call_c0165eda2a0c42d3bc01ba592c7925fc",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 391
+          },
+          "created_at": "2026-10-27T12:50:03.000395+00:00",
+          "finished_at": "2026-10-27T12:50:03.705157+00:00"
+        },
+        {
+          "id": "call_1ee4e3f2338b4c06a0a13c1aacbfb7da",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 50,
+            "prompt_tokens": 485,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 535
+          },
+          "created_at": "2026-10-27T12:50:03.721214+00:00",
+          "finished_at": "2026-10-27T12:50:05.004091+00:00"
+        },
+        {
+          "id": "call_c9d92cc6c6ea4527adc4f9f47b8f6572",
+          "status": "committed",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 492,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 554
+          },
+          "created_at": "2026-10-27T12:50:05.023027+00:00",
+          "finished_at": "2026-10-27T12:50:06.627251+00:00"
+        }
+      ],
+      "mechanism_pass": true,
+      "initial_clone_hash": "e0e1c4002e82deb03886b8e43e0bfd561616956aa70a779ad0c878d5f9ca3386"
+    }
+  },
+  "reference": {
+    "answer": {
+      "memory_id": "mem_0a55fb18829e402ab31958060dab97f8",
+      "text": "{\n  \"decision\": {\n    \"ordinary_swap_allowed\": true,\n    \"overtime_swap_allowed\": false,\n    \"swap_energy_required\": false\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-371\",\n    \"group_size\": 3\n  }\n}"
+    },
+    "record_verification": true,
+    "verification_status": "not_applicable",
+    "new_calls": [
+      {
+        "id": "call_d57a42a4ab5242d4be537f4cab5f301d",
+        "status": "committed",
+        "operation": "answer_task",
+        "usage": {
+          "completion_tokens": 62,
+          "prompt_tokens": 586,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 648
+        },
+        "created_at": "2026-10-27T12:49:45.465565+00:00",
+        "finished_at": "2026-10-27T12:49:47.450507+00:00"
+      }
+    ]
+  },
+  "method_order": [
+    "no_action",
+    "selective",
+    "full_memory_rebuild"
+  ]
+}

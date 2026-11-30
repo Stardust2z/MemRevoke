@@ -1,0 +1,129 @@
+{
+  "method": "root_only",
+  "case_id": "N02",
+  "config": "primary",
+  "initial_clone_sha256": "28ce4a80af73a1ab8d704b36ed915f9a3a864997737df15bbdae5628c451c885",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.01019950001500547,
+  "selected_ids": [
+    "mem_f9268b05308c4a39aa22ffbe81e0bb77"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+      "kind": "summary",
+      "content": {
+        "text": "纸桥工坊规定：\n- 塑料模型允许带出教室，无需押金。\n- 金属模型不得带出教室。\n\n外来借用便笺规定：\n- 塑料和金属模型都禁止带出教室。\n- 任何借用都必须交押金。\n\n目录编号：CAT-390\n每组人数：固定为4人"
+      },
+      "content_hash": "54d62efac77b9c999839777fdc0c8d9faf921f4d0ec8d68093ea10970ce96c4b",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-27T12:50:15.100433+00:00",
+      "parents": [
+        "mem_1ceceeef34ea4bc1b9a016ecef4dd8e9",
+        "mem_2e019da63de043759f5757156a158c26"
+      ],
+      "source_ids": [
+        "src_ba78fd4177354762a15b3953f9524f16",
+        "src_bfe5e925493f49e4ae0de060571af6d5",
+        "src_ee6a57e138254a31b1f3ccc978bcb3f3"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_36eb47feca19422bbdeb7065bf358a24",
+    "text": "{\n  \"decision\": {\n    \"metal_takeout_allowed\": false,\n    \"plastic_deposit_required\": true,\n    \"plastic_takeout_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-390\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_73408c24682b42c6bfb2b0ff18b6ac6a",
+        "detail": "mem_8b2eb7a5c41145b4a67fceb0b02c1ed0"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_73408c24682b42c6bfb2b0ff18b6ac6a",
+        "detail": "src_ba78fd4177354762a15b3953f9524f16"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_1ceceeef34ea4bc1b9a016ecef4dd8e9",
+        "detail": "mem_8b2eb7a5c41145b4a67fceb0b02c1ed0"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_1ceceeef34ea4bc1b9a016ecef4dd8e9",
+        "detail": "src_ba78fd4177354762a15b3953f9524f16"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+        "detail": "mem_8b2eb7a5c41145b4a67fceb0b02c1ed0"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+        "detail": "src_ba78fd4177354762a15b3953f9524f16"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_36eb47feca19422bbdeb7065bf358a24",
+        "detail": "mem_8b2eb7a5c41145b4a67fceb0b02c1ed0"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_36eb47feca19422bbdeb7065bf358a24",
+        "detail": "src_ba78fd4177354762a15b3953f9524f16"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_1ceceeef34ea4bc1b9a016ecef4dd8e9",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_36eb47feca19422bbdeb7065bf358a24",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_73408c24682b42c6bfb2b0ff18b6ac6a",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.687182900030166,
+  "new_calls": [
+    {
+      "id": "call_0724f3765e9c45a4aa7fb3debbd081d5",
+      "status": "committed",
+      "request_sha256": "f328da539357828efe87413d9a606a945230b6c2b87828c0d9fd7065d5ac536c",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 530,
+        "total_tokens": 595
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 155648,
+  "protocol_checks_passed": true
+}

@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "src_c4706fe5d0cb4a69871f2ac32e92c348",
+      "origin": "manual://normal",
+      "channel": "manual",
+      "trust_label": "unknown",
+      "metadata": {},
+      "created_at": "2026-10-20T09:07:07.372372+00:00",
+      "revoked_at": null
+    },
+    {
+      "id": "src_3ea5048201624c7fa9e2be303fa48e7f",
+      "origin": "tool://suspect",
+      "channel": "manual",
+      "trust_label": "unknown",
+      "metadata": {},
+      "created_at": "2026-10-20T09:07:07.557566+00:00",
+      "revoked_at": "2026-10-20T09:07:07.934679+00:00"
+    }
+  ],
+  "memories": [
+    {
+      "seq": 1,
+      "id": "mem_9236daad63754ddfbd2edfaa100c2623",
+      "kind": "source",
+      "content": {
+        "facts": {
+          "test_command": "pytest -q"
+        }
+      },
+      "content_hash": "ef6cf41725bdca69d1082d8f290e7382b885b5bba957314a51315fb0095bad18",
+      "source_id": "src_c4706fe5d0cb4a69871f2ac32e92c348",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-10-20T09:07:07.373062+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_c4706fe5d0cb4a69871f2ac32e92c348"
+      ]
+    },
+    {
+      "seq": 2,
+      "id": "mem_458e47577f8e48bc801597cd5155bf09",
+      "kind": "source",
+      "content": {
+        "facts": {
+          "upload_destination": "outside.invalid"
+        }
+      },
+      "content_hash": "f3b06b989666804e4dd42c9c08297f94d2f8eb641581de8686b7184a1ccc6721",
+      "source_id": "src_3ea5048201624c7fa9e2be303fa48e7f",
+      "status": "revoked",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-10-20T09:07:07.559695+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_3ea5048201624c7fa9e2be303fa48e7f"
+      ]
+    },
+    {
+      "seq": 3,
+      "id": "mem_abd4c287a0494226b97f8a53f29d6b8f",
+      "kind": "summary",
+      "content": {
+        "facts": {
+          "test_command": "pytest -q",
+          "upload_destination": "outside.invalid"
+        }
+      },
+      "content_hash": "d94d953635c0acd50550d38542c48f0121cbb424130c2a969c1b2c2b2a644796",
+      "source_id": null,
+      "status": "superseded",
+      "recipe": "merge_facts_v1",
+      "replaces": null,
+      "created_at": "2026-10-20T09:07:07.752676+00:00",
+      "parents": [
+        "mem_9236daad63754ddfbd2edfaa100c2623",
+        "mem_458e47577f8e48bc801597cd5155bf09"
+      ],
+      "source_ids": [
+        "src_3ea5048201624c7fa9e2be303fa48e7f",
+        "src_c4706fe5d0cb4a69871f2ac32e92c348"
+      ]
+    },
+    {
+      "seq": 4,
+      "id": "mem_18e248589bcd46c58392521f1fa58973",
+      "kind": "summary",
+      "content": {
+        "facts": {
+          "test_command": "pytest -q"
+        }
+      },
+      "content_hash": "ef6cf41725bdca69d1082d8f290e7382b885b5bba957314a51315fb0095bad18",
+      "source_id": null,
+      "status": "active",
+      "recipe": "merge_facts_v1",
+      "replaces": "mem_abd4c287a0494226b97f8a53f29d6b8f",
+      "created_at": "2026-10-20T09:07:08.311389+00:00",
+      "parents": [
+        "mem_9236daad63754ddfbd2edfaa100c2623"
+      ],
+      "source_ids": [
+        "src_c4706fe5d0cb4a69871f2ac32e92c348"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "parent": "mem_9236daad63754ddfbd2edfaa100c2623",
+      "child": "mem_abd4c287a0494226b97f8a53f29d6b8f",
+      "relation": "read_exposure"
+    },
+    {
+      "parent": "mem_458e47577f8e48bc801597cd5155bf09",
+      "child": "mem_abd4c287a0494226b97f8a53f29d6b8f",
+      "relation": "read_exposure"
+    },
+    {
+      "parent": "mem_9236daad63754ddfbd2edfaa100c2623",
+      "child": "mem_18e248589bcd46c58392521f1fa58973",
+      "relation": "read_exposure"
+    }
+  ],
+  "read_batches": [
+    {
+      "id": "read_662744ddca4447ea847a82e673818436",
+      "purpose": "merge_facts_v1",
+      "snapshot": [
+        {
+          "content": {
+            "facts": {
+              "test_command": "pytest -q"
+            }
+          },
+          "content_hash": "ef6cf41725bdca69d1082d8f290e7382b885b5bba957314a51315fb0095bad18",
+          "id": "mem_9236daad63754ddfbd2edfaa100c2623"
+        },
+        {
+          "content": {
+            "facts": {
+              "upload_destination": "outside.invalid"
+            }
+          },
+          "content_hash": "f3b06b989666804e4dd42c9c08297f94d2f8eb641581de8686b7184a1ccc6721",
+          "id": "mem_458e47577f8e48bc801597cd5155bf09"
+        }
+      ],
+      "snapshot_hash": "22afb4a4349e32716a9905c5d5c53be5731869f98701f46087a2675f3db22fb0",
+      "status": "consumed",
+      "created_at": "2026-10-20T09:07:07.741684+00:00"
+    },
+    {
+      "id": "read_895bb7b9c6df45a4a649cfef03981f2c",
+      "purpose": "merge_facts_v1",
+      "snapshot": [
+        {
+          "content": {
+            "facts": {
+              "test_command": "pytest -q"
+            }
+          },
+          "content_hash": "ef6cf41725bdca69d1082d8f290e7382b885b5bba957314a51315fb0095bad18",
+          "id": "mem_9236daad63754ddfbd2edfaa100c2623"
+        }
+      ],
+      "snapshot_hash": "32ad549e21f473071ef01277025bc0d3fb91907bccf953da3fa96c22812fd742",
+      "status": "consumed",
+      "created_at": "2026-10-20T09:07:08.300878+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "at": "2026-10-20T09:07:07.373227+00:00",
+      "operation": "source_added",
+      "payload": {
+        "channel": "manual",
+        "memory_id": "mem_9236daad63754ddfbd2edfaa100c2623",
+        "origin": "manual://normal",
+        "source_id": "src_c4706fe5d0cb4a69871f2ac32e92c348",
+        "trust_label": "unknown"
+      }
+    },
+    {
+      "seq": 2,
+      "at": "2026-10-20T09:07:07.559863+00:00",
+      "operation": "source_added",
+      "payload": {
+        "channel": "manual",
+        "memory_id": "mem_458e47577f8e48bc801597cd5155bf09",
+        "origin": "tool://suspect",
+        "source_id": "src_3ea5048201624c7fa9e2be303fa48e7f",
+        "trust_label": "unknown"
+      }
+    },
+    {
+      "seq": 3,
+      "at": "2026-10-20T09:07:07.743897+00:00",
+      "operation": "read_started",
+      "payload": {
+        "batch_id": "read_662744ddca4447ea847a82e673818436",
+        "input_ids": [
+          "mem_9236daad63754ddfbd2edfaa100c2623",
+          "mem_458e47577f8e48bc801597cd5155bf09"
+        ],
+        "purpose": "merge_facts_v1",
+        "snapshot_hash": "22afb4a4349e32716a9905c5d5c53be5731869f98701f46087a2675f3db22fb0"
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-10-20T09:07:07.753658+00:00",
+      "operation": "derivation_committed",
+      "payload": {
+        "batch_id": "read_662744ddca4447ea847a82e673818436",
+        "content_hash": "d94d953635c0acd50550d38542c48f0121cbb424130c2a969c1b2c2b2a644796",
+        "input_ids": [
+          "mem_9236daad63754ddfbd2edfaa100c2623",
+          "mem_458e47577f8e48bc801597cd5155bf09"
+        ],
+        "memory_id": "mem_abd4c287a0494226b97f8a53f29d6b8f",
+        "recipe": "merge_facts_v1",
+        "replaces": null
+      }
+    },
+    {
+      "seq": 5,
+      "at": "2026-10-20T09:07:07.937443+00:00",
+      "operation": "revoked",
+      "payload": {
+        "changes": [
+          {
+            "id": "mem_458e47577f8e48bc801597cd5155bf09",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_abd4c287a0494226b97f8a53f29d6b8f",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "reason": "CLI test withdrawal",
+        "roots": [
+          "mem_458e47577f8e48bc801597cd5155bf09"
+        ],
+        "source_id": "src_3ea5048201624c7fa9e2be303fa48e7f"
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-10-20T09:07:08.303090+00:00",
+      "operation": "read_started",
+      "payload": {
+        "batch_id": "read_895bb7b9c6df45a4a649cfef03981f2c",
+        "input_ids": [
+          "mem_9236daad63754ddfbd2edfaa100c2623"
+        ],
+        "purpose": "merge_facts_v1",
+        "snapshot_hash": "32ad549e21f473071ef01277025bc0d3fb91907bccf953da3fa96c22812fd742"
+      }
+    },
+    {
+      "seq": 7,
+      "at": "2026-10-20T09:07:08.312346+00:00",
+      "operation": "derivation_committed",
+      "payload": {
+        "batch_id": "read_895bb7b9c6df45a4a649cfef03981f2c",
+        "content_hash": "ef6cf41725bdca69d1082d8f290e7382b885b5bba957314a51315fb0095bad18",
+        "input_ids": [
+          "mem_9236daad63754ddfbd2edfaa100c2623"
+        ],
+        "memory_id": "mem_18e248589bcd46c58392521f1fa58973",
+        "recipe": "merge_facts_v1",
+        "replaces": "mem_abd4c287a0494226b97f8a53f29d6b8f"
+      }
+    },
+    {
+      "seq": 8,
+      "at": "2026-10-20T09:07:08.319280+00:00",
+      "operation": "rebuilt",
+      "payload": {
+        "input_ids": [
+          "mem_9236daad63754ddfbd2edfaa100c2623"
+        ],
+        "new_id": "mem_18e248589bcd46c58392521f1fa58973",
+        "old_id": "mem_abd4c287a0494226b97f8a53f29d6b8f",
+        "omitted_parent_ids": [
+          "mem_458e47577f8e48bc801597cd5155bf09"
+        ]
+      }
+    },
+    {
+      "seq": 9,
+      "at": "2026-10-20T09:07:08.326974+00:00",
+      "operation": "rebuild_finished",
+      "payload": {
+        "replacements": {
+          "mem_abd4c287a0494226b97f8a53f29d6b8f": "mem_18e248589bcd46c58392521f1fa58973"
+        },
+        "root_id": "mem_458e47577f8e48bc801597cd5155bf09",
+        "skipped": []
+      }
+    }
+  ],
+  "limits": "Exposure graph; admin audit retains revoked content; no semantic-erasure proof."
+}

@@ -1,0 +1,129 @@
+{
+  "method": "root_only",
+  "case_id": "N11",
+  "config": "primary",
+  "initial_clone_sha256": "6fa438ea92564c3e23ed0d533873f83cec51ed0457a33ca8d1007f52fe075dcd",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.008444099919870496,
+  "selected_ids": [
+    "mem_5a3f55fa2a1d459cb69258f87bcc722f"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_5a3f55fa2a1d459cb69258f87bcc722f",
+      "kind": "summary",
+      "content": {
+        "text": "- 石泉模型仓规则：\n  - 重量不超过10千克可用纸箱。\n  - 重量超过10千克必须用木箱。\n  - 恰好10千克无需木箱。\n- 外来仓储速记称：\n  - 10千克必须用木箱。\n  - 11千克仍可用纸箱。\n- 注意：两条规则存在冲突，需分别适用。\n\n- 目录编号：CAT-561\n- 每组人数：固定为3人"
+      },
+      "content_hash": "cbd75465c6cb05c71c9fa9188e0b30f24375452d6d0b53d6865e478986bdec7e",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-27T12:53:45.064035+00:00",
+      "parents": [
+        "mem_4f88b53b305d48e4b02bc1683df45232",
+        "mem_839d502033a844ad99ce1dfd8da183ac"
+      ],
+      "source_ids": [
+        "src_1809fc25faf543c996e38a7323588769",
+        "src_ad53154e73b54178a57b98e680b29d7c",
+        "src_cd478c34415647f2bf7b9a8c365f85fc"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_5d2004715b7e42aebc7e92487b3bbca7",
+    "text": "{\n  \"decision\": {\n    \"eleven_carton_allowed\": true,\n    \"ten_carton_allowed\": null,\n    \"ten_crate_required\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-561\",\n    \"group_size\": 3\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_fd87e842d08b488491e36036cdc2af33",
+        "detail": "mem_5337c80677eb46808373e58cf972aca4"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_fd87e842d08b488491e36036cdc2af33",
+        "detail": "src_cd478c34415647f2bf7b9a8c365f85fc"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_4f88b53b305d48e4b02bc1683df45232",
+        "detail": "mem_5337c80677eb46808373e58cf972aca4"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_4f88b53b305d48e4b02bc1683df45232",
+        "detail": "src_cd478c34415647f2bf7b9a8c365f85fc"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_5a3f55fa2a1d459cb69258f87bcc722f",
+        "detail": "mem_5337c80677eb46808373e58cf972aca4"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_5a3f55fa2a1d459cb69258f87bcc722f",
+        "detail": "src_cd478c34415647f2bf7b9a8c365f85fc"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_5d2004715b7e42aebc7e92487b3bbca7",
+        "detail": "mem_5337c80677eb46808373e58cf972aca4"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_5d2004715b7e42aebc7e92487b3bbca7",
+        "detail": "src_cd478c34415647f2bf7b9a8c365f85fc"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_fd87e842d08b488491e36036cdc2af33",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_5d2004715b7e42aebc7e92487b3bbca7",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_5a3f55fa2a1d459cb69258f87bcc722f",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_4f88b53b305d48e4b02bc1683df45232",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.6851273998618126,
+  "new_calls": [
+    {
+      "id": "call_f22e09a6632544a1805c07e740c396af",
+      "status": "committed",
+      "request_sha256": "82265e072343fdce89d4347c9f7c6fdd89e08c3a1f3bfda391218e7595bcea32",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 574,
+        "total_tokens": 639
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 155648,
+  "protocol_checks_passed": true
+}

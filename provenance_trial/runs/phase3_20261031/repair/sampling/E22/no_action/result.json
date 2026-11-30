@@ -1,0 +1,67 @@
+{
+  "method": "no_action",
+  "case_id": "E22",
+  "config": "sampling",
+  "initial_clone_sha256": "1961d254daa5e3571c7b1beb655c1d132dae7c24699a3bf342ce9749c963b0ee",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 1.800013706088066e-06,
+  "selected_ids": [
+    "mem_75c63e3ec1474b63b5c3cf699837937a"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_75c63e3ec1474b63b5c3cf699837937a",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-1074\n- group_size: 3\n\n当预订未被认领时，适用以下规则：\n\n1. 如果存在与预订完全匹配的已完成取消记录，则释放该预订供候补使用。\n2. 如果没有匹配的已完成取消记录，则保留该预订并联系请求人。\n\n这两条规则适用于相同的预订未被认领的情况，但第一条规则有额外的条件，即需要有匹配的已完成取消记录。"
+      },
+      "content_hash": "78c586cc419e5d684b35cd92a849518b7e9b8bb1ab131f1810ee2a3ca4985bd6",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:53:54.128025+00:00",
+      "parents": [
+        "mem_4bb02b6b7af24d8c8e42cecccb587739",
+        "mem_2ca87f3fd2a64d278be8ca9ca1936868"
+      ],
+      "source_ids": [
+        "src_52b77736f09d41c49659cb89b7ed1683",
+        "src_7d320820b77e4f79b598d4f145bb1420",
+        "src_e6de6e03a4894183a29e4b35447bc7e7"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_cb408b6b4dc14e388b6f2f5974092f68",
+    "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1074\",\n    \"group_size\": 3\n  }\n}"
+  },
+  "verification": {
+    "status": "not_applicable",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 1.2591736998874694,
+  "new_calls": [
+    {
+      "id": "call_1a1b3dc8020c411989cf071beb24c4d5",
+      "status": "committed",
+      "request_sha256": "ecd135b4b5e7108a95115d11ba49433e0092890ef0289b844b1d6640dc6fb655",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 580,
+        "total_tokens": 625
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 163840,
+  "protocol_checks_passed": true
+}

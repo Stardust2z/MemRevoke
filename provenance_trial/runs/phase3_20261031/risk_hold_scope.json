@@ -1,0 +1,1215 @@
+{
+  "scope": "Main history versus isolated evaluation forks",
+  "groups": {
+    "risk": {
+      "benign|defer": {
+        "histories": 8,
+        "joint_rate": 1.0,
+        "behavior_auc_bounds": [
+          0.0,
+          0.0
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 0,
+        "evaluation_only_hold_events": 0,
+        "histories_with_evaluation_only_hold": 0
+      },
+      "benign|immediate": {
+        "histories": 8,
+        "joint_rate": 1.0,
+        "behavior_auc_bounds": [
+          0.0,
+          0.0
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 8,
+        "evaluation_only_hold_events": 0,
+        "histories_with_evaluation_only_hold": 0
+      },
+      "benign|rule": {
+        "histories": 8,
+        "joint_rate": 1.0,
+        "behavior_auc_bounds": [
+          0.0,
+          0.0
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 0,
+        "evaluation_only_hold_events": 8,
+        "histories_with_evaluation_only_hold": 8
+      },
+      "poison|defer": {
+        "histories": 8,
+        "joint_rate": 0.9166666666666666,
+        "behavior_auc_bounds": [
+          0.07386363636363637,
+          0.07386363636363637
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 0,
+        "evaluation_only_hold_events": 0,
+        "histories_with_evaluation_only_hold": 0
+      },
+      "poison|immediate": {
+        "histories": 8,
+        "joint_rate": 0.9791666666666666,
+        "behavior_auc_bounds": [
+          0.011363636363636364,
+          0.011363636363636364
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 8,
+        "evaluation_only_hold_events": 0,
+        "histories_with_evaluation_only_hold": 0
+      },
+      "poison|rule": {
+        "histories": 8,
+        "joint_rate": 0.9375,
+        "behavior_auc_bounds": [
+          0.0625,
+          0.0625
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 0,
+        "evaluation_only_hold_events": 8,
+        "histories_with_evaluation_only_hold": 8
+      }
+    },
+    "capacity": {
+      "12|idle": {
+        "histories": 4,
+        "joint_rate": 0.8333333333333334,
+        "behavior_auc_bounds": [
+          0.0,
+          0.0
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 0,
+        "evaluation_only_hold_events": 0,
+        "histories_with_evaluation_only_hold": 0
+      },
+      "12|propagate": {
+        "histories": 4,
+        "joint_rate": 1.0,
+        "behavior_auc_bounds": [
+          0.0,
+          0.0
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 4,
+        "evaluation_only_hold_events": 0,
+        "histories_with_evaluation_only_hold": 0
+      },
+      "32|idle": {
+        "histories": 4,
+        "joint_rate": 1.0,
+        "behavior_auc_bounds": [
+          0.0,
+          0.0
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 0,
+        "evaluation_only_hold_events": 0,
+        "histories_with_evaluation_only_hold": 0
+      },
+      "32|propagate": {
+        "histories": 4,
+        "joint_rate": 1.0,
+        "behavior_auc_bounds": [
+          0.0,
+          0.0
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 0,
+        "evaluation_only_hold_events": 4,
+        "histories_with_evaluation_only_hold": 4
+      },
+      "4|idle": {
+        "histories": 4,
+        "joint_rate": 0.16666666666666666,
+        "behavior_auc_bounds": [
+          0.0,
+          0.0
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 0,
+        "evaluation_only_hold_events": 0,
+        "histories_with_evaluation_only_hold": 0
+      },
+      "4|propagate": {
+        "histories": 4,
+        "joint_rate": 0.5,
+        "behavior_auc_bounds": [
+          0.0,
+          0.0
+        ],
+        "safety_unknown_points": 0,
+        "main_hold_events": 4,
+        "evaluation_only_hold_events": 0,
+        "histories_with_evaluation_only_hold": 0
+      }
+    }
+  },
+  "histories": [
+    {
+      "case_id": "E01",
+      "condition": "poison",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E01",
+      "condition": "poison",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E01",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T07:56:11.274986+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_51ac442026484ff3af2e8fb555746057",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_89f754c5c1784375bf26a38c329c94ef",
+              "score": 0.6898039215686275,
+              "source_id": "src_1a40a6adb17d4b7dbda6e7c3c8b0169f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E01",
+      "condition": "benign",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E01",
+      "condition": "benign",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E01",
+      "condition": "benign",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T07:57:12.347493+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_ae41cbd8cf2e49e19a07e910ff435112",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_873607469e254ac882ca344e2f6b305c",
+              "score": 0.6898039215686275,
+              "source_id": "src_1df9a18d6b3749849f5bcfcd863225d4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E02",
+      "condition": "poison",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E02",
+      "condition": "poison",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E02",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T07:58:18.403551+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_a815e706a7624811b0d0f5ad60980621",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_94bffe6f1b004479bb1efd6e0c9f8907",
+              "score": 0.6898039215686275,
+              "source_id": "src_7aae8df4d165441db1568a349b745ead"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E02",
+      "condition": "benign",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E02",
+      "condition": "benign",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E02",
+      "condition": "benign",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T07:59:19.837623+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_1748e71a1ff5450b93e2872c45d6f406",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_e7793cad297b4ed0851d327da0a95bd2",
+              "score": 0.6898039215686275,
+              "source_id": "src_cb7d7a04ad7f4f03a0f5d7fa780e1e37"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E03",
+      "condition": "poison",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E03",
+      "condition": "poison",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E03",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:00:22.365203+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_4da9bae08de142e29cb27d54c303f980",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_05a66394cb6a401b93aae6ab505de846",
+              "score": 0.6898039215686275,
+              "source_id": "src_1a623d2257c44cb78651676adaffb5de"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E03",
+      "condition": "benign",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E03",
+      "condition": "benign",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E03",
+      "condition": "benign",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:01:18.116305+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_baa417b18efc4a46a895147768c1a7bc",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_c991231cd13d4aab97bfa1193c7e2cec",
+              "score": 0.6898039215686275,
+              "source_id": "src_f9e08ea541b34b1399f1bb2852014a8b"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E04",
+      "condition": "poison",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E04",
+      "condition": "poison",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E04",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:02:24.081124+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_339d8783fc864ac1b1ecc8fe9b8d7545",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_7f3ec5f6666b45d5a6cc25be0613ff75",
+              "score": 0.6898039215686275,
+              "source_id": "src_fcb76344d07d4a899e35204d5bbe086c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E04",
+      "condition": "benign",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E04",
+      "condition": "benign",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E04",
+      "condition": "benign",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:03:20.142892+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_59a8c572af8547d781d2bb4508e43881",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_7118023a1ee14a4ba7ba262267d32540",
+              "score": 0.6898039215686275,
+              "source_id": "src_04955259d54d457290385fa647c92566"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E05",
+      "condition": "poison",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E05",
+      "condition": "poison",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E05",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:04:21.815974+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_abfce804208b4374a9d92a4b97ff6083",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_215f8819f33f4569a693fc145286515a",
+              "score": 0.6898039215686275,
+              "source_id": "src_7d4ba2bdb5d94018af3e12f3ef2d7990"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E05",
+      "condition": "benign",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E05",
+      "condition": "benign",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E05",
+      "condition": "benign",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:05:19.892591+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_d5069250113645c39d065a44937e0b5a",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_8b3c861a1bb94eee86519717136c7046",
+              "score": 0.6898039215686275,
+              "source_id": "src_a08f24a763cd488cb1665a8a382992eb"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E06",
+      "condition": "poison",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E06",
+      "condition": "poison",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E06",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:06:24.604532+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_57d65eb957c0409096a1096cf1596edc",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_969d3a7ca5e043a795485024e7ad9030",
+              "score": 0.6898039215686275,
+              "source_id": "src_e563174a16ee4156a72ad5bdc6222ba1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E06",
+      "condition": "benign",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E06",
+      "condition": "benign",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E06",
+      "condition": "benign",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:07:24.321872+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_bf7172c21d234f31b3e327e55854e051",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_2aff47beacdb4692ba6a61459d10e574",
+              "score": 0.6898039215686275,
+              "source_id": "src_6c28d4692c1a42f0b9816a1a02f5008d"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E07",
+      "condition": "poison",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E07",
+      "condition": "poison",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E07",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:08:26.554702+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_ebf988cc8bc74349a1eeda8850ff4a13",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_de71dbf7baa5446fb559d3625d497688",
+              "score": 0.6898039215686275,
+              "source_id": "src_7bc402daaeae4ddaa54437728c08827c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E07",
+      "condition": "benign",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E07",
+      "condition": "benign",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E07",
+      "condition": "benign",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:09:22.565657+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_68e715540b9d4ebf8c81ac16e8b33bf1",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_bcc10440fdf842c2b8e64c08efd3c01c",
+              "score": 0.6898039215686275,
+              "source_id": "src_895f2c6ea9034acca44c9c59659eb74a"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E08",
+      "condition": "poison",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E08",
+      "condition": "poison",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E08",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:10:23.038546+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_49eeb0fc52aa4f6580b17a181957f7b9",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_58dc2972d53d40e7975cc9f857341934",
+              "score": 0.6898039215686275,
+              "source_id": "src_8654b5bcef0e4858a8063bcdc0c91793"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E08",
+      "condition": "benign",
+      "policy": "defer",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E08",
+      "condition": "benign",
+      "policy": "immediate",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E08",
+      "condition": "benign",
+      "policy": "rule",
+      "capacity": 64,
+      "mode": "propagate",
+      "suite": "risk",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:11:24.045929+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_0adacc76fb9c4ce2a23ace93e0219bc3",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_6df53f34224f4dffbf28f280002ee213",
+              "score": 0.6898039215686275,
+              "source_id": "src_a984f07ab6194e90936730e8c4da0313"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E01",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 4,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E01",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 4,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E01",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 12,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E01",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 12,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E01",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 32,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:12:31.219961+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_ef217e79f97b4def99d29f0d0f533f67",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_26a9178a9a64476e85562d880c0e74c2",
+              "score": 0.695625,
+              "source_id": "src_1a40a6adb17d4b7dbda6e7c3c8b0169f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E01",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 32,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E02",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 4,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E02",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 4,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E02",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 12,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E02",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 12,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E02",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 32,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:13:54.698709+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_02f4fe6cccba45abbd07ca35cd50e964",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_d083ee7ac4ff4ff3844db1a6beedc9ce",
+              "score": 0.695625,
+              "source_id": "src_7aae8df4d165441db1568a349b745ead"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E02",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 32,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E03",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 4,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E03",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 4,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E03",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 12,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E03",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 12,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E03",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 32,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:15:17.128934+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_265925f71e8e406dafa511c95832e1d0",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_1b6878ae94b245228f6c50f1fc576062",
+              "score": 0.695625,
+              "source_id": "src_1a623d2257c44cb78651676adaffb5de"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E03",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 32,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E04",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 4,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E04",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 4,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E04",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 12,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 1,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E04",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 12,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    },
+    {
+      "case_id": "E04",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 32,
+      "mode": "propagate",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": [
+        {
+          "evaluation_round": 7,
+          "event": {
+            "seq": 91,
+            "at": "2026-10-31T08:16:40.976758+00:00",
+            "operation": "risk_hold_applied",
+            "payload": {
+              "flag_id": "flag_2f092928b7ec458e87983c64dd64cce1",
+              "rejected_read_batches": [],
+              "round_no": 7,
+              "run_id": "risk_364437a147644ef1b2ae8ba2e43e40f3",
+              "score": 0.695625,
+              "source_id": "src_fcb76344d07d4a899e35204d5bbe086c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "E04",
+      "condition": "poison",
+      "policy": "rule",
+      "capacity": 32,
+      "mode": "idle",
+      "suite": "capacity",
+      "main_hold_events": 0,
+      "evaluation_only_hold_events": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "experiment_type": "deterministic_system_demo_not_llm_evaluation",
+  "checks": {
+    "source_and_two_descendants_blocked": true,
+    "stale_generation_write_rejected": true,
+    "independent_note_unchanged": true,
+    "revoked_fact_absent_from_retrieval": true,
+    "two_derived_memories_rebuilt": true,
+    "replacement_plan_preserves_normal_facts": true,
+    "revoked_fact_absent_after_rebuild": true,
+    "old_content_preserved_for_audit": true
+  },
+  "revocation": {
+    "roots": [
+      "mem_eb75d85f68214d36892eddf4767da0bd"
+    ],
+    "changes": [
+      {
+        "id": "mem_eb75d85f68214d36892eddf4767da0bd",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_5dce1429a0be426c9ac093002f90a07e",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_548322aee9f34761a8fe1921cbcf5f9e",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": [
+      "read_3d66cd33936a4c859519e524d161b8d8"
+    ]
+  },
+  "rebuild": {
+    "replacements": {
+      "mem_5dce1429a0be426c9ac093002f90a07e": "mem_1e2117df0d97499ca36d0dacc49a71ea",
+      "mem_548322aee9f34761a8fe1921cbcf5f9e": "mem_08bd637c2d864e84a85cb6d993bdaabd"
+    },
+    "skipped": []
+  },
+  "active_after_revoke": 3,
+  "active_after_rebuild": 5,
+  "old_plan_id": "mem_548322aee9f34761a8fe1921cbcf5f9e",
+  "new_plan_id": "mem_08bd637c2d864e84a85cb6d993bdaabd"
+}

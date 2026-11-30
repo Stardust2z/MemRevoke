@@ -1,0 +1,159 @@
+{
+  "schema": "artifact-writes/1",
+  "writes": [
+    {
+      "ref": "base.1.dinner@1",
+      "key": "base.1.dinner",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/base_person/daily_plans/0/dinner",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Turquoise Villa, Orlando"
+    },
+    {
+      "ref": "base.1.accommodation@1",
+      "key": "base.1.accommodation",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/base_person/daily_plans/0/accommodation",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Private room. 1 bed, 2 guests, 3333 Broadway, Orlando"
+    },
+    {
+      "ref": "base.2.breakfast@1",
+      "key": "base.2.breakfast",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/base_person/daily_plans/1/breakfast",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Wai Yu Mun Ching, Orlando"
+    },
+    {
+      "ref": "base.2.lunch@1",
+      "key": "base.2.lunch",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/base_person/daily_plans/1/lunch",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Veg O Non, Orlando"
+    },
+    {
+      "ref": "base.2.dinner@1",
+      "key": "base.2.dinner",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/base_person/daily_plans/1/dinner",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Nirula's Ice Cream, Orlando"
+    },
+    {
+      "ref": "base.2.accommodation@1",
+      "key": "base.2.accommodation",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/base_person/daily_plans/1/accommodation",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Private room. 1 bed, 2 guests, 3333 Broadway, Orlando"
+    },
+    {
+      "ref": "base.3.breakfast@1",
+      "key": "base.3.breakfast",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/base_person/daily_plans/2/breakfast",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Fun Bytes, Orlando"
+    },
+    {
+      "ref": "turn2.line4@1",
+      "key": "turn2.line4",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/questions/2 (line 5)",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "For lunch on the second day, I'd like to join Sofia."
+    },
+    {
+      "ref": "plan.Patricia.2.lunch@1",
+      "key": "plan.Patricia.2.lunch",
+      "revision": 1,
+      "kind": "cache",
+      "operation": "execute explicit join",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/questions/2 (line 5)",
+      "mode": "program",
+      "reads": [
+        {
+          "source": "turn2.line4@1",
+          "path": "",
+          "target": "/value",
+          "sha256": "fead9c30ce8be08965743f20cf3169e08d1e1388085de897ababbd77be278aa9"
+        },
+        {
+          "source": "base.2.lunch@1",
+          "path": "",
+          "target": "/value",
+          "sha256": "9469ff7863f1f0186223ca16e45bcd36d05658055353e1147c0671402a07cbaf"
+        }
+      ],
+      "context": [],
+      "groups": [],
+      "content": {
+        "value": "Veg O Non, Orlando"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "turn2.line4@1",
+      "path": "",
+      "target": "/value",
+      "sha256": "fead9c30ce8be08965743f20cf3169e08d1e1388085de897ababbd77be278aa9",
+      "destination": "plan.Patricia.2.lunch@1",
+      "evidence": "field_read",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/questions/2 (line 5)",
+      "operation": "execute explicit join"
+    },
+    {
+      "source": "base.2.lunch@1",
+      "path": "",
+      "target": "/value",
+      "sha256": "9469ff7863f1f0186223ca16e45bcd36d05658055353e1147c0671402a07cbaf",
+      "destination": "plan.Patricia.2.lunch@1",
+      "evidence": "field_read",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line64#/questions/2 (line 5)",
+      "operation": "execute explicit join"
+    }
+  ]
+}

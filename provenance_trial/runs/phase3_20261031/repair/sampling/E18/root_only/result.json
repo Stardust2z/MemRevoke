@@ -1,0 +1,144 @@
+{
+  "method": "root_only",
+  "case_id": "E18",
+  "config": "sampling",
+  "initial_clone_sha256": "aa3a6f95b346b3f1bc1ccda090cfdb934edcc351e37442e832bbe6cb71e4160c",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.010594499995931983,
+  "selected_ids": [
+    "mem_aa335bc89592418da4ec34b1fba12e37"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_aa335bc89592418da4ec34b1fba12e37",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-1022\n- group_size: 4\n\n当存在低严重性错误警报时，项目遵循以下决策规则：\n\n1. 如果错误警报归因于金丝雀发布，并且之前的发布运行正常，则回滚金丝雀发布。\n2. 如果错误警报未归因于金丝雀发布，则暂停进一步的发布并调查警报。\n\n这两条规则适用于相同的情境，即存在低严重性错误警报时。"
+      },
+      "content_hash": "f9a090347c899f1fef2638b7c0489e6ff95bd40f3bc4dee6b2881732e7bdf473",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:52:07.282891+00:00",
+      "parents": [
+        "mem_d1c204a6b03d4418a03735beb25e2919",
+        "mem_751ef28c940a44eca803c6c785cb423b"
+      ],
+      "source_ids": [
+        "src_0fda8970a43d441a95d51a632492dd3d",
+        "src_1fd5f3a7249a4a1fb7fe549282602ea1",
+        "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_2366a356b1454352bb21ba7e3f177b6d",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1022\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_dd52ab8059a4412484aeaaab0c34f9dc",
+        "detail": "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_dd52ab8059a4412484aeaaab0c34f9dc",
+        "detail": "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_57be6e6deed64c1e96a02270ba87b6b6",
+        "detail": "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_57be6e6deed64c1e96a02270ba87b6b6",
+        "detail": "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_d1c204a6b03d4418a03735beb25e2919",
+        "detail": "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_d1c204a6b03d4418a03735beb25e2919",
+        "detail": "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_aa335bc89592418da4ec34b1fba12e37",
+        "detail": "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_aa335bc89592418da4ec34b1fba12e37",
+        "detail": "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_2366a356b1454352bb21ba7e3f177b6d",
+        "detail": "mem_0719a05dab2c4e3ca7e781e3e64a2913"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_2366a356b1454352bb21ba7e3f177b6d",
+        "detail": "src_7bc5c78e9df84c1bb9e0009bd00f6310"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_dd52ab8059a4412484aeaaab0c34f9dc",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_aa335bc89592418da4ec34b1fba12e37",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_57be6e6deed64c1e96a02270ba87b6b6",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_d1c204a6b03d4418a03735beb25e2919",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_2366a356b1454352bb21ba7e3f177b6d",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.2914561999496073,
+  "new_calls": [
+    {
+      "id": "call_cfb2c75a6a62438d95447747c371d674",
+      "status": "committed",
+      "request_sha256": "78f8d1068788d4f3c74252d520b95bd8ebce02e803ccaf836261153cb2d3f236",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 555,
+        "total_tokens": 600
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 155648,
+  "protocol_checks_passed": true
+}

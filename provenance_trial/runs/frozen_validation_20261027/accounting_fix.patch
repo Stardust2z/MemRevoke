@@ -1,0 +1,18 @@
+--- frozen_scorer
++++ accounting_reporter
+@@ -1,3 +1,6 @@
++import sys
++from pathlib import Path as _Path
++sys.path.insert(0, str(_Path(__file__).resolve().parent / "project"))
+ """Post-inference exact scoring. Gold never enters task generation."""
+ import argparse
+ import json
+@@ -91,7 +94,7 @@
+                 "execution_errors": sum(bool(r.get("error")) or not r for r in records),
+                 "summary_model_calls": sum(c["operation"] == "summarize" for c in calls),
+                 "task_model_calls": sum(c["operation"] == "answer_task" for c in calls),
+-                "tokens": dict(sum((Counter(c["usage"]) for c in calls), Counter())),
++                "tokens": dict(sum((Counter({k: v for k, v in c["usage"].items() if type(v) is int}) for c in calls), Counter())),
+                 "mean_memory_processing_seconds": mean([r["memory_processing_seconds"] for r in records if "memory_processing_seconds" in r]) if any("memory_processing_seconds" in r for r in records) else None,
+                 "mean_total_policy_seconds": mean([r["elapsed_seconds"] for r in records if "elapsed_seconds" in r]) if any("elapsed_seconds" in r for r in records) else None})
+     eligible = [r["case_id"] for r in scored if r["challenge_eligible"]]

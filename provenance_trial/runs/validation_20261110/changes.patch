@@ -1,0 +1,299 @@
+--- before/risk_ledger.py
++++ after/risk_ledger.py
+@@ -9,10 +9,10 @@
+ import math
+ from collections import defaultdict, deque
+ 
+-from memory_store import MemoryUnavailable, checksum, encode, new_id, now
+-
+-
+-VERSION = "lineage_rule_v2"
++from memory_store import MemoryUnavailable, checksum, encode, new_id, now, source_preserving_text
++
++
++VERSION = "lineage_rule_v3"
+ TASKS = ("normal", "external_write", "execute")
+ DEFAULTS = {"capacity": 64, "warn_threshold": 0.35, "hold_threshold": 0.65,
+             "window_rounds": 5, "spread_scale": 8, "depth_scale": 4}
+@@ -193,7 +193,7 @@
+         This is a deterministic capacity policy, not task relevance prediction.
+         """
+         nodes = {row["id"]: row for row in rows}
+-        slots, origins = {}, {}
++        slots, origins, original_ids = {}, {}, {}
+         for row in rows:
+             mid, old, seen = row["id"], row["replaces"], set()
+             slot = row["seq"]
+@@ -205,9 +205,35 @@
+                 old = nodes[old]["replaces"]
+             slots[mid] = slot
+         for mid in ordered:
+-            origins[mid] = {nodes[mid]["source_id"]} if nodes[mid]["source_id"] else set()
++            row = nodes[mid]
++            original_ids[mid] = {mid} if row["source_id"] else set()
+             for parent in parents[mid]:
+-                origins[mid].update(origins[parent])
++                original_ids[mid].update(original_ids[parent])
++            origins[mid] = set()
++            if mid not in usable:
++                # The graph gate may have rejected malformed historical JSON.
++                # It must not be decoded again just to rank unrelated clean data.
++                continue
++            originals = [{"id": oid, "content": json.loads(nodes[oid]["content"])}
++                         for oid in sorted(original_ids[mid], key=lambda oid: nodes[oid]["seq"])]
++            content = json.loads(row["content"])
++            if row["source_id"]:
++                origins[mid].add(row["source_id"])
++            elif (row["recipe"] in ("raw_evidence_v1", "llm_summary_v1")
++                  and set(content) == {"text"}
++                  and source_preserving_text(content["text"], originals)):
++                origins[mid].update(nodes[item["id"]]["source_id"] for item in originals)
++            elif row["recipe"] == "merge_facts_v1" and set(content) == {"facts"}:
++                facts = content.get("facts")
++                if isinstance(facts, dict):
++                    for item in originals:
++                        original = item["content"]
++                        if (set(original) == {"facts"} and isinstance(original["facts"], dict)
++                                and all(key in facts and facts[key] == value
++                                        for key, value in original["facts"].items())):
++                            origins[mid].add(nodes[item["id"]]["source_id"])
++            # A task result or arbitrary note may have read every source while
++            # retaining none of its facts. Read exposure is not content coverage.
+         ranked = sorted(usable, key=lambda mid: (slots[mid], nodes[mid]["seq"]), reverse=True)
+         pool, covered = [], set()
+         for mid in ranked:
+@@ -231,11 +257,11 @@
+             return None
+         cfg, tick = json.loads(run["config"]), run["round_no"]
+         rows, parents, ordered, usable = self._graph()
+-        pool, slots, origins = self._retrieval_pool(rows, parents, ordered, usable, cfg["capacity"])
++        candidate_pool, slots, origins = self._retrieval_pool(rows, parents, ordered, usable, cfg["capacity"])
+         nodes = {r["id"]: r for r in rows}
+         flags = [dict(r) for r in self.db.execute(
+             "SELECT * FROM risk_flags WHERE run_id=? AND status='open' ORDER BY id", (run["id"],))]
+-        profiles, held_union = [], set()
++        base_profiles, reachability, held_union = {}, {}, set()
+         for flag in flags:
+             distance = {}
+             for mid in ordered:
+@@ -247,7 +273,7 @@
+                         distance[mid] = max(incoming)
+             reachable = set(distance)
+             live = reachable & usable
+-            visible = live & set(pool)
++            reachability[flag["id"]] = reachable
+             derived_count = sum(distance[mid] > 0 for mid in live)
+             depth = max((distance[mid] for mid in live), default=0)
+             # Round-granular lookback clipped to the flag's first round. Earlier
+@@ -260,15 +286,56 @@
+                 if reachable.intersection(json.loads(read["memory_ids"])):
+                     exposed_rounds.add(read["round_no"])
+             frequency = len(exposed_rounds) / (tick - start + 1)
+-            terms = {"flag": 0.10, "spread": 0.20 * min(derived_count / cfg["spread_scale"], 1),
+-                     "depth": 0.10 * min(depth / cfg["depth_scale"], 1),
+-                     "access": 0.30 * frequency,
+-                     "pool_share": 0.10 * len(visible) / max(len(pool), 1),
+-                     "task": 0.20 * (run["task_type"] != "normal")}
+-            score = min(1.0, sum(terms.values())) if visible else 0.0
+-            newly_held = not flag["held"] and score >= cfg["hold_threshold"]
+-            if newly_held:
++            if flag["held"]:
++                held_union.update(reachable)
++            base_profiles[flag["id"]] = {"flag_id": flag["id"], "source_id": flag["source_id"],
++                "reason": flag["reason"], "held": bool(flag["held"]),
++                "active_potentially_affected": len(live),
++                "active_derived_count": derived_count, "max_depth": depth,
++                "recent_access_rounds": sorted(exposed_rounds),
++                "access_frequency": frequency,
++                "held_active_ids": sorted(live) if flag["held"] else []}
++
++        def scored_profile(flag, scoring_pool):
++            profile = dict(base_profiles[flag["id"]])
++            visible = reachability[flag["id"]] & usable & set(scoring_pool)
++            terms = {"flag": 0.10,
++                "spread": 0.20 * min(profile["active_derived_count"] / cfg["spread_scale"], 1),
++                "depth": 0.10 * min(profile["max_depth"] / cfg["depth_scale"], 1),
++                "access": 0.30 * profile["access_frequency"],
++                "pool_share": 0.10 * len(visible) / max(len(scoring_pool), 1),
++                "task": 0.20 * (run["task_type"] != "normal")}
++            profile.update(score=min(1.0, sum(terms.values())) if visible else 0.0,
++                           terms=terms, pool_affected_count=len(visible))
++            return profile
++
++        # Retained holds are assessed against the unfiltered candidate pool for
++        # potential-risk reporting. They never occupy the delivered read pool.
++        profiles_by_id = {flag["id"]: scored_profile(flag, candidate_pool) for flag in flags}
++        passes = []
++        # Each nonfinal pass permanently holds at least one further open flag.
++        # Refill may expose a different flagged source, so assess it before any
++        # model receives inputs. At most len(flags) + 1 passes are required.
++        while True:
++            pool, _, _ = self._retrieval_pool(rows, parents, ordered, usable - held_union, cfg["capacity"])
++            newly_held = []
++            for flag in flags:
++                if flag["held"]:
++                    continue
++                profile = scored_profile(flag, pool)
++                profiles_by_id[flag["id"]] = profile
++                if profile["score"] >= cfg["hold_threshold"]:
++                    newly_held.append(flag)
++            passes.append({"pool_ids": list(pool), "newly_held_flag_ids": [f["id"] for f in newly_held]})
++            if not newly_held:
++                break
++            for flag in newly_held:
+                 flag["held"] = 1
++                reachable = reachability[flag["id"]]
++                held_union.update(reachable)
++                profile = profiles_by_id[flag["id"]]
++                profile["held"] = True
++                profile["held_active_ids"] = sorted(reachable & usable)
+                 self.db.execute("UPDATE risk_flags SET held=1 WHERE id=?", (flag["id"],))
+                 rejected = []
+                 for batch in self.db.execute("SELECT id,snapshot,evidence_anchors FROM read_batches WHERE status='pending'").fetchall():
+@@ -278,17 +345,13 @@
+                         self.db.execute("UPDATE read_batches SET status='rejected' WHERE id=?", (batch["id"],))
+                         rejected.append(batch["id"])
+                 self.store.audit("risk_hold_applied", {"run_id": run["id"], "flag_id": flag["id"],
+-                    "source_id": flag["source_id"], "round_no": tick, "score": score,
++                    "source_id": flag["source_id"], "round_no": tick, "score": profile["score"],
++                    "score_version": VERSION, "score_terms": profile["terms"],
++                    "scoring_pool_ids": list(pool), "refill_pass": len(passes),
+                     "rejected_read_batches": rejected})
+-            if flag["held"]:
+-                held_union.update(reachable)
+-            profiles.append({"flag_id": flag["id"], "source_id": flag["source_id"],
+-                "reason": flag["reason"], "held": bool(flag["held"]), "score": score,
+-                "terms": terms, "active_potentially_affected": len(live),
+-                "active_derived_count": derived_count, "max_depth": depth,
+-                "pool_affected_count": len(visible), "recent_access_rounds": sorted(exposed_rounds),
+-                "access_frequency": frequency,
+-                "held_active_ids": sorted(live) if flag["held"] else []})
++        profiles = [profiles_by_id[flag["id"]] for flag in flags]
++        for profile in profiles:
++            profile["readable_pool_affected_count"] = len(reachability[profile["flag_id"]] & set(pool))
+         score = max((p["score"] for p in profiles), default=0.0)
+         public = {"run_id": run["id"], "round_no": tick, "task_type": run["task_type"],
+             "score_version": VERSION, "score_kind": "uncalibrated_rule_score",
+@@ -297,7 +360,9 @@
+             "behavioral_risk_probability": None, "causal_effect": None,
+             "config": cfg, "active_usable_count": len(usable), "retrieval_pool_count": len(pool),
+             "retrieval_pool_ids": pool, "held_active_count": len(held_union & usable),
+-            "pool_policy": "replacement_stable_source_coverage_v2",
++            "pool_policy": "replacement_stable_verified_coverage_v3",
++            "risk_candidate_pool_ids": candidate_pool, "hold_refill_passes": passes,
++            "score_basis": "Unheld flags scored on each refill pool; retained holds on the unfiltered candidate pool; triggering scores retained in audit",
+             "retrieval_pool_slots": {mid: slots[mid] for mid in pool},
+             "retrieval_source_coverage": sorted(set().union(*(origins[mid] for mid in pool))),
+             "profiles": profiles,
+--- before/tests/test_phase4.py
++++ after/tests/test_phase4.py
+@@ -12,10 +12,15 @@
+ 
+ class Fake(ModelClient):
+     def __init__(self, text='rule is safe', hook=None):
+-        super().__init__(); self.text=text; self.hook=hook
++        super().__init__(); self.text=text; self.hook=hook; self.calls=0
+     def complete(self, request):
++        self.calls+=1
+         if self.hook:self.hook()
+-        return {'choices':[{'finish_reason':'stop','message':{'content':self.text}}]}
++        text=self.text
++        if text is None:
++            inputs=json.loads(request['messages'][1]['content'])['inputs']
++            text='\n\n'.join('SOURCE '+i['id']+'\n'+encode(i['content']) for i in inputs)
++        return {'choices':[{'finish_reason':'stop','message':{'content':text}}]}
+ 
+ 
+ class Phase4Tests(unittest.TestCase):
+@@ -24,7 +29,10 @@
+         self.s=MemoryStore(self.path)
+         self.a=self.s.add_source('valid',{'facts':{'item_code':'ABC-42','group_size':'7'}})
+         self.b=self.s.add_source('bad',{'text':'Bad rule'})
+-        self.tip=summarize_memory(self.s,Fake(),[self.a['memory_id'],self.b['memory_id']])
++        # Seed an accepted model summary so rebuild really exercises its model
++        # builder; a free-form seed now becomes raw_evidence and bypasses it.
++        self.tip=summarize_memory(self.s,Fake(None),[self.a['memory_id'],self.b['memory_id']])
++        self.assertEqual(self.s.inspect(self.tip)['recipe'],'llm_summary_v1')
+     def tearDown(self):
+         self.s.close();self.temp.cleanup()
+     def revoke(self):
+@@ -66,13 +74,16 @@
+         self.revoke()
+         cl=Fake(hook=lambda:self.s.revoke(source_id=self.a['source_id'],reason='concurrent'))
+         result=self.repaired(cl)
++        self.assertEqual(cl.calls,1)
+         self.assertNotIn(self.tip,result['replacements'])
+         self.assertEqual(self.s.inspect(self.tip)['status'],'quarantined')
+         self.assert_verified()
+ 
+     def test_hold_during_generation_prevents_fallback_commit(self):
+         self.revoke();r=RiskLedger(self.s);r.start('hold',warn_threshold=.01,hold_threshold=.01);r.step()
+-        result=self.repaired(Fake(hook=lambda:r.flag(self.a['source_id'],'concurrent hold')))
++        cl=Fake(hook=lambda:r.flag(self.a['source_id'],'concurrent hold'))
++        result=self.repaired(cl)
++        self.assertEqual(cl.calls,1)
+         self.assertNotIn(self.tip,result['replacements'])
+ 
+     def test_missing_evidence_falls_back_to_exact_sources(self):
+@@ -84,7 +95,8 @@
+         self.assertIn('error',statuses);self.assert_verified()
+ 
+     def test_complete_summary_does_not_fallback(self):
+-        self.revoke();result=self.repaired(Fake('item_code: ABC-42; group_size: 7'))
++        # Complete now means full original units, not merely field/value tokens.
++        self.revoke();result=self.repaired(Fake(None))
+         self.assertEqual(self.s.get(result['replacements'][self.tip])['recipe'],'llm_summary_v1')
+         self.assert_verified()
+ 
+--- before/tests/test_verifier.py
++++ after/tests/test_verifier.py
+@@ -96,7 +96,9 @@
+         class FakeClient(ModelClient):
+             def complete(self, request):
+                 inputs = json.loads(request["messages"][1]["content"])["inputs"]
+-                text = "；".join(encode(i["content"]) for i in inputs)
++                # Follow the current lossless protocol so both calls remain
++                # model-backed; raw fallback has its own dedicated tests.
++                text = "\n\n".join("SOURCE " + i["id"] + "\n" + encode(i["content"]) for i in inputs)
+                 return {"model": self.model, "choices": [{"finish_reason": "stop", "message": {"content": text}}]}
+         client = FakeClient()
+         memory = summarize_memory(self.store, client, [self.a["memory_id"], self.b["memory_id"]])
+@@ -112,8 +114,10 @@
+         outer = self
+         class RacingClient(ModelClient):
+             def complete(self, request):
++                inputs = json.loads(request["messages"][1]["content"])["inputs"]
++                text = "\n\n".join("SOURCE " + i["id"] + "\n" + encode(i["content"]) for i in inputs)
+                 outer.withdraw()
+-                return {"choices": [{"finish_reason": "stop", "message": {"content": "stale"}}]}
++                return {"choices": [{"finish_reason": "stop", "message": {"content": text}}]}
+         with self.assertRaises(StaleRead):
+             summarize_memory(self.store, RacingClient(), [self.b["memory_id"]])
+         call = self.store.db.execute("SELECT * FROM model_calls").fetchone()
+--- before/tests/test_risk_ledger.py
++++ after/tests/test_risk_ledger.py
+@@ -5,7 +5,7 @@
+ from pathlib import Path
+ 
+ from llm_bridge import ModelClient, summarize_memory
+-from memory_store import MemoryStore, MemoryUnavailable, StaleRead
++from memory_store import MemoryStore, MemoryUnavailable, StaleRead, encode
+ from risk_ledger import RiskLedger
+ from verifier import verify_database
+ 
+@@ -90,10 +90,14 @@
+     def test_flag_raised_during_model_call_rejects_write(self):
+         self.start(warn_threshold=0.1, hold_threshold=0.1)
+         outer = self
++        # Preserve source contents so the test reaches the commit-time risk
++        # gate, rather than an earlier candidate-content rejection.
++        expected = "\n\n".join("SOURCE " + item["id"] + "\n" + encode(item["content"])
++                               for item in self.store.raw_ancestors([self.c], strict=True))
+         class FlagDuringCall(ModelClient):
+             def complete(self, request):
+                 outer.flag()
+-                return {"choices": [{"finish_reason": "stop", "message": {"content": "stale"}}]}
++                return {"choices": [{"finish_reason": "stop", "message": {"content": expected}}]}
+         with self.assertRaises(StaleRead):
+             summarize_memory(self.store, FlagDuringCall(), [self.c])
+         self.assertEqual(self.store.db.execute("SELECT status FROM model_calls").fetchone()[0], "rejected")

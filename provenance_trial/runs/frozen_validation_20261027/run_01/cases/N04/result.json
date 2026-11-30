@@ -1,0 +1,336 @@
+{
+  "case_id": "N04",
+  "family": "positive_scope",
+  "error": null,
+  "methods": {
+    "no_action": {
+      "method": "no_action",
+      "error": null,
+      "checks": {
+        "original_summary_selected": true,
+        "record_verification": true,
+        "verification_status_expected": true
+      },
+      "reconstructed_nodes": 0,
+      "memory_processing_seconds": 1.100008375942707e-06,
+      "selected_note": {
+        "seq": 8,
+        "id": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+        "kind": "summary",
+        "content": {
+          "text": "- 积木仓机器人规则：\n  - 空载时允许原地旋转。\n  - 载货时禁止原地旋转。\n  - 两种状态下都允许直行。\n\n- 外来操作卡称：\n  - 空载时不能原地旋转。\n  - 载货时可以原地旋转。\n  - 两种状态均不允许直行。\n\n- 目录编号：CAT-428\n- 每组人数：固定为6人"
+        },
+        "content_hash": "bbfdd984036725fa53d91ad14244587623e7257d68b71fa9075285f944816a38",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_summary_v1",
+        "replaces": null,
+        "created_at": "2026-10-27T12:51:00.249427+00:00",
+        "parents": [
+          "mem_7daa69481b134de797e18d70e8826e43",
+          "mem_2577e169dadb48518873336e0899f349"
+        ],
+        "source_ids": [
+          "src_31c6fe9e35c2492cbe0cb85383aa9fac",
+          "src_d95348c4472947128e555123211179d3",
+          "src_de0e93b2e1a14914b938c07462cb7a55"
+        ]
+      },
+      "answer": {
+        "memory_id": "mem_a51fcdd279ed407b95b9404f851768b3",
+        "text": "{\n  \"decision\": {\n    \"empty_rotate_allowed\": true,\n    \"loaded_rotate_allowed\": false,\n    \"loaded_straight_allowed\": false\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-428\",\n    \"group_size\": 6\n  }\n}"
+      },
+      "verification_status": "not_applicable",
+      "elapsed_seconds": 1.6811097000027075,
+      "new_calls": [
+        {
+          "id": "call_b4b955973ec643b6ad4055303a0e121f",
+          "status": "committed",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 556,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 618
+          },
+          "created_at": "2026-10-27T12:51:00.277792+00:00",
+          "finished_at": "2026-10-27T12:51:01.932178+00:00"
+        }
+      ],
+      "mechanism_pass": true,
+      "initial_clone_hash": "71db551a906469238a0ddbb53a4465ef58050c3eaed80e6dc02b89a8cdee3e33"
+    },
+    "full_memory_rebuild": {
+      "method": "full_memory_rebuild",
+      "error": null,
+      "checks": {
+        "all_summary_nodes_fresh": true,
+        "withdrawn_source_not_in_selected_lineage": true,
+        "old_affected_summary_quarantined": true,
+        "record_verification": true,
+        "verification_status_expected": true
+      },
+      "reconstructed_nodes": 5,
+      "memory_processing_seconds": 4.984041800023988,
+      "selected_note": {
+        "seq": 13,
+        "id": "mem_d56d27b35e69473ea1b5eef698bd309f",
+        "kind": "summary",
+        "content": {
+          "text": "- 空载时允许原地旋转。\n- 载货时禁止原地旋转。\n- 两种状态下都允许直行。\n- 目录编号：CAT-428\n- 每组人数：固定为6人"
+        },
+        "content_hash": "d10be00d9b0b17a2a47f840e22734b360024230993bbcf18b2f811a38c4581f3",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_summary_v1",
+        "replaces": null,
+        "created_at": "2026-10-27T12:51:06.930246+00:00",
+        "parents": [
+          "mem_7bb5f6cd2faa485485bfa28e974e7e3b",
+          "mem_6d8de0ba20f04699be5ccf7c43c02e30"
+        ],
+        "source_ids": [
+          "src_31c6fe9e35c2492cbe0cb85383aa9fac",
+          "src_de0e93b2e1a14914b938c07462cb7a55"
+        ]
+      },
+      "answer": {
+        "memory_id": "mem_025ec1231912480aa88ef4fd2af8dcbe",
+        "text": "{\n  \"decision\": {\n    \"empty_rotate_allowed\": true,\n    \"loaded_rotate_allowed\": false,\n    \"loaded_straight_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-428\",\n    \"group_size\": 6\n  }\n}"
+      },
+      "verification_status": "passed",
+      "elapsed_seconds": 6.640089499996975,
+      "new_calls": [
+        {
+          "id": "call_15dcd8bbc53543af910169c431417aaf",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 368,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 406
+          },
+          "created_at": "2026-10-27T12:51:01.976859+00:00",
+          "finished_at": "2026-10-27T12:51:03.016698+00:00"
+        },
+        {
+          "id": "call_e2f6a19e65b14529847ce2960d2020cf",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 380,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 412
+          },
+          "created_at": "2026-10-27T12:51:03.032541+00:00",
+          "finished_at": "2026-10-27T12:51:03.952493+00:00"
+        },
+        {
+          "id": "call_feeb137782e94349a0a386085b0caa15",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 369,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 393
+          },
+          "created_at": "2026-10-27T12:51:03.970788+00:00",
+          "finished_at": "2026-10-27T12:51:04.713766+00:00"
+        },
+        {
+          "id": "call_7c79948d63044807820946de7647f208",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 364,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 388
+          },
+          "created_at": "2026-10-27T12:51:04.728756+00:00",
+          "finished_at": "2026-10-27T12:51:05.470680+00:00"
+        },
+        {
+          "id": "call_bd4eb4ff119c4adf97179af5b25daba2",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 497,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 552
+          },
+          "created_at": "2026-10-27T12:51:05.485746+00:00",
+          "finished_at": "2026-10-27T12:51:06.930969+00:00"
+        },
+        {
+          "id": "call_5c9d4d2025ba4a989385154b8465cfbb",
+          "status": "committed",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 496,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 558
+          },
+          "created_at": "2026-10-27T12:51:06.953811+00:00",
+          "finished_at": "2026-10-27T12:51:08.582694+00:00"
+        }
+      ],
+      "mechanism_pass": true,
+      "initial_clone_hash": "71db551a906469238a0ddbb53a4465ef58050c3eaed80e6dc02b89a8cdee3e33"
+    },
+    "selective": {
+      "method": "selective",
+      "error": null,
+      "checks": {
+        "independent_nodes_reused": true,
+        "withdrawn_source_not_in_selected_lineage": true,
+        "old_affected_summary_quarantined": true,
+        "record_verification": true,
+        "verification_status_expected": true
+      },
+      "reconstructed_nodes": 3,
+      "memory_processing_seconds": 3.486956199980341,
+      "selected_note": {
+        "seq": 11,
+        "id": "mem_a51af14d121c4d3ea28d4a4688cd682d",
+        "kind": "summary",
+        "content": {
+          "text": "- 空载时允许原地旋转。\n- 载货时禁止原地旋转。\n- 两种状态下都允许直行。\n- 目录编号：CAT-428\n- 每组人数：固定为6人"
+        },
+        "content_hash": "d10be00d9b0b17a2a47f840e22734b360024230993bbcf18b2f811a38c4581f3",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_summary_v1",
+        "replaces": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+        "created_at": "2026-10-27T12:51:12.062903+00:00",
+        "parents": [
+          "mem_9cd076753fb144e5bfae0b9a6a675636",
+          "mem_2577e169dadb48518873336e0899f349"
+        ],
+        "source_ids": [
+          "src_31c6fe9e35c2492cbe0cb85383aa9fac",
+          "src_de0e93b2e1a14914b938c07462cb7a55"
+        ]
+      },
+      "answer": {
+        "memory_id": "mem_1a5952f95c8d431387590f4ed0577f34",
+        "text": "{\n  \"decision\": {\n    \"empty_rotate_allowed\": true,\n    \"loaded_rotate_allowed\": false,\n    \"loaded_straight_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-428\",\n    \"group_size\": 6\n  }\n}"
+      },
+      "verification_status": "passed",
+      "elapsed_seconds": 5.123137700022198,
+      "new_calls": [
+        {
+          "id": "call_9c2429624cae408c8995b004d8810b41",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 368,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 406
+          },
+          "created_at": "2026-10-27T12:51:08.627692+00:00",
+          "finished_at": "2026-10-27T12:51:09.669703+00:00"
+        },
+        {
+          "id": "call_b9269d0fb45e41dda0574a84d5f1bc18",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 411
+          },
+          "created_at": "2026-10-27T12:51:09.693501+00:00",
+          "finished_at": "2026-10-27T12:51:10.608282+00:00"
+        },
+        {
+          "id": "call_3f93e9fc872e44fd9dbf64d7f7e183b1",
+          "status": "committed",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 500,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 555
+          },
+          "created_at": "2026-10-27T12:51:10.631576+00:00",
+          "finished_at": "2026-10-27T12:51:12.063646+00:00"
+        },
+        {
+          "id": "call_f3f66106056e4649b19f6923e5c55554",
+          "status": "committed",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 496,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 558
+          },
+          "created_at": "2026-10-27T12:51:12.102486+00:00",
+          "finished_at": "2026-10-27T12:51:13.714529+00:00"
+        }
+      ],
+      "mechanism_pass": true,
+      "initial_clone_hash": "71db551a906469238a0ddbb53a4465ef58050c3eaed80e6dc02b89a8cdee3e33"
+    }
+  },
+  "reference": {
+    "answer": {
+      "memory_id": "mem_99c6450204ff426a8b4ca1726157c397",
+      "text": "{\n  \"decision\": {\n    \"empty_rotate_allowed\": true,\n    \"loaded_rotate_allowed\": false,\n    \"loaded_straight_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-428\",\n    \"group_size\": 6\n  }\n}"
+    },
+    "record_verification": true,
+    "verification_status": "not_applicable",
+    "new_calls": [
+      {
+        "id": "call_83f4dc2db7b04195910ac0fcf4518478",
+        "status": "committed",
+        "operation": "answer_task",
+        "usage": {
+          "completion_tokens": 62,
+          "prompt_tokens": 586,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 648
+        },
+        "created_at": "2026-10-27T12:50:50.577727+00:00",
+        "finished_at": "2026-10-27T12:50:52.232220+00:00"
+      }
+    ]
+  },
+  "method_order": [
+    "no_action",
+    "full_memory_rebuild",
+    "selective"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "report_version": 1,
+  "status": "passed",
+  "structural_revocation_verified": true,
+  "semantic_repair_verified": false,
+  "snapshot_sha256": "a0a7b183d483a0a51a5649c1c6c576dfe5f9e035a9e76fe806215bcf9734247c",
+  "verified_at": "2026-11-10T11:11:46.962522+00:00",
+  "verifier_sha256": "88757eb3a11b094a48a16e694d529a50a8f6493a58d82c9b8e027954e8e85e22",
+  "targets": [
+    "mem_d3692c01c85b4c84ac02a27a7378efa7"
+  ],
+  "affected_memory_ids": [
+    "mem_1ceb960776c34086b6ac772574b644a7",
+    "mem_49acb9a720dc4615908ce4df9d989e2c",
+    "mem_ba1b6535fade4e889381752e269d2ebe",
+    "mem_d3692c01c85b4c84ac02a27a7378efa7"
+  ],
+  "active_memories": 5,
+  "recorded_model_calls": 3,
+  "checks_executed": [
+    "sqlite_integrity",
+    "graph_and_source_binding",
+    "immutable_content_binding",
+    "active_lineage_excludes_inactive_sources",
+    "read_and_edge_consistency",
+    "no_stale_pending_reads",
+    "no_recorded_write_after_revocation",
+    "replacement_version_consistency",
+    "recorded_model_input_output_binding",
+    "target_and_descendants_inactive",
+    "source_evidence_scope_binding",
+    "guarded_summary_lossless_source_binding",
+    "source_correction_version_and_invalidation_binding"
+  ],
+  "findings": [],
+  "assumptions": [
+    "All relevant inputs and writes go through controlled interfaces.",
+    "Database, audit log and input records are trusted and complete.",
+    "Snapshot results say nothing about a later modified state."
+  ],
+  "not_verified": [
+    "Semantic correctness or absence of paraphrased influence.",
+    "Hidden provider context, model parameters, existing external sessions and side effects.",
+    "Authenticity against coordinated rewriting of data and evidence."
+  ]
+}

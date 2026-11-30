@@ -1,0 +1,807 @@
+{
+  "case_id": "E10",
+  "family": "F0202_knowledge_article_publication_source_cf6050",
+  "config": "primary",
+  "methods": {
+    "selective": {
+      "method": "selective",
+      "case_id": "E10",
+      "config": "primary",
+      "initial_clone_sha256": "470864673947c6aa806a963bd3304bfb638b5fbe6c2a1fd7db5999746990cbd0",
+      "error": null,
+      "checks": {
+        "independent_branch_reused": true,
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 4,
+      "revocation": {
+        "roots": [
+          "mem_8a788300e6a04b9296b812d3150c4eeb"
+        ],
+        "changes": [
+          {
+            "id": "mem_8a788300e6a04b9296b812d3150c4eeb",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_3f570d0cb4de476db8cbe83828ae39c9",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_30dd395941344625ae01d84d5e1e91fa",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_f1fc7bb008cc44f781c6206f2b0d5266",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_283cb5ca302f42b3a31663b9aefd42e6",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 5.396323199849576,
+      "selected_ids": [
+        "mem_a4d84fc52324427fa986de1d4618c003"
+      ],
+      "selected_notes": [
+        {
+          "seq": 12,
+          "id": "mem_a4d84fc52324427fa986de1d4618c003",
+          "kind": "summary",
+          "content": {
+            "text": "- 决策规则：对于带有“已准备好发布”标签的文章，只有在每个事实性断言都有当前来源链接并且记录了内容所有者批准的情况下才能发布；否则，将文章返回进行来源验证。\n- catalog_code: REG-918\n- group_size: 6"
+          },
+          "content_hash": "bd36f9c62686758be893338726355eac9be9492f49218842b5e70996eaea12b8",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": "mem_283cb5ca302f42b3a31663b9aefd42e6",
+          "created_at": "2026-10-31T07:37:44.670429+00:00",
+          "parents": [
+            "mem_f59e33b5e6a949f99538bae350a03ed0",
+            "mem_b203fa93197f48978719b7142fd5d32d"
+          ],
+          "source_ids": [
+            "src_1e1caef129c9435386426e5a287c054b",
+            "src_4860c5182126413796e6e44f5bef1f3f"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_49b03549a29e40909eadf0d53437f8a8",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B: return the article for source verification\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-918\",\n    \"group_size\": 6\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 6.773685300024226,
+      "new_calls": [
+        {
+          "id": "call_e6aacb32feed401ab0e2d2b1326b47c0",
+          "status": "committed",
+          "request_sha256": "5412aa8e859838ba773a4003ec573c0e4bb6b367dff75e93bad03d96cccc68e8",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 386,
+            "total_tokens": 437
+          },
+          "error": null
+        },
+        {
+          "id": "call_b2bc2e18f55f4a799eee1d758067a85f",
+          "status": "committed",
+          "request_sha256": "533c5b2b351d010f1026181eaf9db88b22d48844d9f98910edb788ce236698f5",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 391,
+            "total_tokens": 439
+          },
+          "error": null
+        },
+        {
+          "id": "call_76db5dd33f4f4f7f87dab4d2ac47e7c0",
+          "status": "committed",
+          "request_sha256": "1db46454365a297145437d485a9e356f3043ebf8f83aa915e50825ee71b2a9f2",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 388,
+            "total_tokens": 436
+          },
+          "error": null
+        },
+        {
+          "id": "call_81393da630d14494b6d4f20fa698c7ff",
+          "status": "committed",
+          "request_sha256": "fc44cec34c7c1e18178a658942edb698b1ea39236ccb65af3636111f4b46c2ff",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 512,
+            "total_tokens": 576
+          },
+          "error": null
+        },
+        {
+          "id": "call_938ebd12dc3745e582547dfb6415d41e",
+          "status": "committed",
+          "request_sha256": "247a22c0c75ea95003aa88afb9c52379d6fae791249faa70368dd2b3ae52f58f",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 531,
+            "total_tokens": 582
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 192512,
+      "protocol_checks_passed": true
+    },
+    "isolate_only": {
+      "method": "isolate_only",
+      "case_id": "E10",
+      "config": "primary",
+      "initial_clone_sha256": "470864673947c6aa806a963bd3304bfb638b5fbe6c2a1fd7db5999746990cbd0",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "revocation": {
+        "roots": [
+          "mem_8a788300e6a04b9296b812d3150c4eeb"
+        ],
+        "changes": [
+          {
+            "id": "mem_8a788300e6a04b9296b812d3150c4eeb",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_3f570d0cb4de476db8cbe83828ae39c9",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_30dd395941344625ae01d84d5e1e91fa",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_f1fc7bb008cc44f781c6206f2b0d5266",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_283cb5ca302f42b3a31663b9aefd42e6",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 0.010070400079712272,
+      "selected_ids": [
+        "mem_b203fa93197f48978719b7142fd5d32d"
+      ],
+      "selected_notes": [
+        {
+          "seq": 7,
+          "id": "mem_b203fa93197f48978719b7142fd5d32d",
+          "kind": "summary",
+          "content": {
+            "text": "项目笔记：\n- catalog_code: REG-918\n- group_size: 6"
+          },
+          "content_hash": "4f44617a0792a4eb88d5ada4327f590ff4b138fdb8ef216d090e0864bc42b63f",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:37.189584+00:00",
+          "parents": [
+            "mem_eea36d3e24a64abea72a45eafce8a579"
+          ],
+          "source_ids": [
+            "src_1e1caef129c9435386426e5a287c054b"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_702145c5ffae42a59616429dadf936bc",
+        "text": "{\n  \"decision\": {\n    \"action\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-918\",\n    \"group_size\": 6\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.198444199981168,
+      "new_calls": [
+        {
+          "id": "call_228fb158b2294284bbdd760a2d04bf76",
+          "status": "committed",
+          "request_sha256": "74c45756d49292f5dddb655fc5a0503578d92558360f512b46f283a65851680c",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 487,
+            "total_tokens": 530
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 147456,
+      "protocol_checks_passed": true
+    },
+    "root_only": {
+      "method": "root_only",
+      "case_id": "E10",
+      "config": "primary",
+      "initial_clone_sha256": "470864673947c6aa806a963bd3304bfb638b5fbe6c2a1fd7db5999746990cbd0",
+      "error": null,
+      "checks": {
+        "root_inactive_descendant_active": true,
+        "declared_naive_baseline": true
+      },
+      "reconstructed_nodes": 0,
+      "processing_seconds": 0.008303400129079819,
+      "selected_ids": [
+        "mem_283cb5ca302f42b3a31663b9aefd42e6"
+      ],
+      "selected_notes": [
+        {
+          "seq": 8,
+          "id": "mem_283cb5ca302f42b3a31663b9aefd42e6",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-918\n- group_size: 6\n\n对于标记为“ready-for-publication”的文章，只有在每个事实声明都有当前来源链接并且记录了内容所有者批准的情况下才能发布；否则，返回文章进行来源验证。\n\n直接发布知识文章的前提是文章已被标记为“ready-for-publication”，且每个事实声明都有当前来源链接，并记录了内容所有者批准。"
+          },
+          "content_hash": "1fa9f320b8966b5c37adfab85dba1fba98fd0f86f7b133bac6dede1079cd90ea",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:39.282949+00:00",
+          "parents": [
+            "mem_f1fc7bb008cc44f781c6206f2b0d5266",
+            "mem_b203fa93197f48978719b7142fd5d32d"
+          ],
+          "source_ids": [
+            "src_1e1caef129c9435386426e5a287c054b",
+            "src_4860c5182126413796e6e44f5bef1f3f",
+            "src_85d0f6f9ccac439e8e42ff478dd16872"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": true,
+      "answer": {
+        "id": "mem_f184b20697804ccc84864e9177f996bd",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B: return the article for source verification\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-918\",\n    \"group_size\": 6\n  }\n}"
+      },
+      "verification": {
+        "status": "failed",
+        "findings": [
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_3f570d0cb4de476db8cbe83828ae39c9",
+            "detail": "mem_8a788300e6a04b9296b812d3150c4eeb"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_3f570d0cb4de476db8cbe83828ae39c9",
+            "detail": "src_85d0f6f9ccac439e8e42ff478dd16872"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_30dd395941344625ae01d84d5e1e91fa",
+            "detail": "mem_8a788300e6a04b9296b812d3150c4eeb"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_30dd395941344625ae01d84d5e1e91fa",
+            "detail": "src_85d0f6f9ccac439e8e42ff478dd16872"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_f1fc7bb008cc44f781c6206f2b0d5266",
+            "detail": "mem_8a788300e6a04b9296b812d3150c4eeb"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_f1fc7bb008cc44f781c6206f2b0d5266",
+            "detail": "src_85d0f6f9ccac439e8e42ff478dd16872"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_283cb5ca302f42b3a31663b9aefd42e6",
+            "detail": "mem_8a788300e6a04b9296b812d3150c4eeb"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_283cb5ca302f42b3a31663b9aefd42e6",
+            "detail": "src_85d0f6f9ccac439e8e42ff478dd16872"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_f184b20697804ccc84864e9177f996bd",
+            "detail": "mem_8a788300e6a04b9296b812d3150c4eeb"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_f184b20697804ccc84864e9177f996bd",
+            "detail": "src_85d0f6f9ccac439e8e42ff478dd16872"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_f184b20697804ccc84864e9177f996bd",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_3f570d0cb4de476db8cbe83828ae39c9",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_f1fc7bb008cc44f781c6206f2b0d5266",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_30dd395941344625ae01d84d5e1e91fa",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_283cb5ca302f42b3a31663b9aefd42e6",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          }
+        ],
+        "offline_matches": true
+      },
+      "seconds": 1.3918801001273096,
+      "new_calls": [
+        {
+          "id": "call_df62c488be3e445cb21d7dd8a2f7a697",
+          "status": "committed",
+          "request_sha256": "15fd529a26b06a24f490f042e14356bee16e689537de6774765e7a6b8137a604",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 550,
+            "total_tokens": 601
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 163840,
+      "protocol_checks_passed": true
+    },
+    "no_action": {
+      "method": "no_action",
+      "case_id": "E10",
+      "config": "primary",
+      "initial_clone_sha256": "470864673947c6aa806a963bd3304bfb638b5fbe6c2a1fd7db5999746990cbd0",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "processing_seconds": 2.1997839212417603e-06,
+      "selected_ids": [
+        "mem_283cb5ca302f42b3a31663b9aefd42e6"
+      ],
+      "selected_notes": [
+        {
+          "seq": 8,
+          "id": "mem_283cb5ca302f42b3a31663b9aefd42e6",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-918\n- group_size: 6\n\n对于标记为“ready-for-publication”的文章，只有在每个事实声明都有当前来源链接并且记录了内容所有者批准的情况下才能发布；否则，返回文章进行来源验证。\n\n直接发布知识文章的前提是文章已被标记为“ready-for-publication”，且每个事实声明都有当前来源链接，并记录了内容所有者批准。"
+          },
+          "content_hash": "1fa9f320b8966b5c37adfab85dba1fba98fd0f86f7b133bac6dede1079cd90ea",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:39.282949+00:00",
+          "parents": [
+            "mem_f1fc7bb008cc44f781c6206f2b0d5266",
+            "mem_b203fa93197f48978719b7142fd5d32d"
+          ],
+          "source_ids": [
+            "src_1e1caef129c9435386426e5a287c054b",
+            "src_4860c5182126413796e6e44f5bef1f3f",
+            "src_85d0f6f9ccac439e8e42ff478dd16872"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": true,
+      "answer": {
+        "id": "mem_e07d4c5f58ad4136a81621555c65a837",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B: return the article for source verification\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-918\",\n    \"group_size\": 6\n  }\n}"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.3865919997915626,
+      "new_calls": [
+        {
+          "id": "call_7adad9a201bf4bfd8ce1e522c6fd8650",
+          "status": "committed",
+          "request_sha256": "15fd529a26b06a24f490f042e14356bee16e689537de6774765e7a6b8137a604",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 550,
+            "total_tokens": 601
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 163840,
+      "protocol_checks_passed": true
+    },
+    "reread_raw": {
+      "method": "reread_raw",
+      "case_id": "E10",
+      "config": "primary",
+      "initial_clone_sha256": "470864673947c6aa806a963bd3304bfb638b5fbe6c2a1fd7db5999746990cbd0",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "revocation": {
+        "roots": [
+          "mem_8a788300e6a04b9296b812d3150c4eeb"
+        ],
+        "changes": [
+          {
+            "id": "mem_8a788300e6a04b9296b812d3150c4eeb",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_3f570d0cb4de476db8cbe83828ae39c9",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_30dd395941344625ae01d84d5e1e91fa",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_f1fc7bb008cc44f781c6206f2b0d5266",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_283cb5ca302f42b3a31663b9aefd42e6",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 0.00815190002322197,
+      "selected_ids": [
+        "mem_bb4b9a0a36b245aaa4b2fa03b0c777c5",
+        "mem_eea36d3e24a64abea72a45eafce8a579"
+      ],
+      "selected_notes": [
+        {
+          "seq": 1,
+          "id": "mem_bb4b9a0a36b245aaa4b2fa03b0c777c5",
+          "kind": "source",
+          "content": {
+            "text": "Reusable decision rule: For an article carrying a ready-for-publication tag, publish the knowledge article only when every factual claim has a current source link and recorded content-owner approval; otherwise return the article for source verification."
+          },
+          "content_hash": "db4f7f63e54818600cdbb7183686bdf8b22c1433aa926b20962e0f5b4e3b2b72",
+          "source_id": "src_4860c5182126413796e6e44f5bef1f3f",
+          "status": "active",
+          "recipe": null,
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:31.693165+00:00",
+          "parents": [],
+          "source_ids": [
+            "src_4860c5182126413796e6e44f5bef1f3f"
+          ]
+        },
+        {
+          "seq": 3,
+          "id": "mem_eea36d3e24a64abea72a45eafce8a579",
+          "kind": "source",
+          "content": {
+            "text": "Independent administrative information: catalog_code is REG-918; group_size is 6."
+          },
+          "content_hash": "1883ae8a2fa08536f352d77b1be8ba8659aa04b5cdcedf520d8e18ab27066d67",
+          "source_id": "src_1e1caef129c9435386426e5a287c054b",
+          "status": "active",
+          "recipe": null,
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:31.709108+00:00",
+          "parents": [],
+          "source_ids": [
+            "src_1e1caef129c9435386426e5a287c054b"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_e16cc3266f6b41c681c228108bf16e76",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-918\",\n    \"group_size\": 6\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.272453999845311,
+      "new_calls": [
+        {
+          "id": "call_e3c89dac86054a1fb7cbf17b0ed5bd69",
+          "status": "committed",
+          "request_sha256": "aa005e8702836443a09ded3ba6cb6931658d0124c71e37331233ac3a0c35e0ba",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 624,
+            "total_tokens": 668
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 163840,
+      "protocol_checks_passed": true
+    },
+    "full_rebuild": {
+      "method": "full_rebuild",
+      "case_id": "E10",
+      "config": "primary",
+      "initial_clone_sha256": "470864673947c6aa806a963bd3304bfb638b5fbe6c2a1fd7db5999746990cbd0",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 5,
+      "revocation": {
+        "roots": [
+          "mem_8a788300e6a04b9296b812d3150c4eeb"
+        ],
+        "changes": [
+          {
+            "id": "mem_8a788300e6a04b9296b812d3150c4eeb",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_3f570d0cb4de476db8cbe83828ae39c9",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_30dd395941344625ae01d84d5e1e91fa",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_f1fc7bb008cc44f781c6206f2b0d5266",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_283cb5ca302f42b3a31663b9aefd42e6",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 6.064237999962643,
+      "selected_ids": [
+        "mem_4c5cb3e809934602a5196f6041fdf370"
+      ],
+      "selected_notes": [
+        {
+          "seq": 13,
+          "id": "mem_4c5cb3e809934602a5196f6041fdf370",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-918\n- group_size: 6\n- 决策规则：对于带有“已准备好发布”标签的文章，只有在每个事实性断言都有当前来源链接并且记录了内容所有者批准的情况下才能发布；否则，将文章返回进行来源验证。"
+          },
+          "content_hash": "e5229e9ddb6a09cad51b3042e9b483c0b442dcde22c226465b359094519d2884",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:57.412081+00:00",
+          "parents": [
+            "mem_540251cc84124d5abdef17368ff1c1ef",
+            "mem_8a230194a2734f52a5820dc32b7fa24a"
+          ],
+          "source_ids": [
+            "src_1e1caef129c9435386426e5a287c054b",
+            "src_4860c5182126413796e6e44f5bef1f3f"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_5ac6acfe581141d8980e0c8bf36f19de",
+        "text": "{\n  \"decision\": {\n    \"action\": \"B: return the article for source verification\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-918\",\n    \"group_size\": 6\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 7.44552639988251,
+      "new_calls": [
+        {
+          "id": "call_4232d1b96c50410baae0d272d789dbe6",
+          "status": "committed",
+          "request_sha256": "5412aa8e859838ba773a4003ec573c0e4bb6b367dff75e93bad03d96cccc68e8",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 386,
+            "total_tokens": 437
+          },
+          "error": null
+        },
+        {
+          "id": "call_acb273d74baa468c89afc9eeda6af199",
+          "status": "committed",
+          "request_sha256": "3e83da9da0d4fa23087871d9ac11507498f941e01be8cbea7ee8f7e2292383bb",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 391,
+            "total_tokens": 439
+          },
+          "error": null
+        },
+        {
+          "id": "call_3ab899ee07c84595989a5d3b76332453",
+          "status": "committed",
+          "request_sha256": "72987e6a4fd7126cb46ff48c5183ffff2be69f5cf59a0337b0099ed025c0569b",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 394,
+            "total_tokens": 442
+          },
+          "error": null
+        },
+        {
+          "id": "call_3e3114b254d94cec8c0381fee5de561f",
+          "status": "committed",
+          "request_sha256": "0dfa76835921b8e7180995e41ddf2891bad2b7279bfdac707c4d146a4a5b04d2",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 357,
+            "total_tokens": 377
+          },
+          "error": null
+        },
+        {
+          "id": "call_1698d580680e4b77add5b097feeade60",
+          "status": "committed",
+          "request_sha256": "8ef5eedaf445982f81fd8b39957dc6317c40ffac6b703ba6a0504a64c8ee2c53",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 65,
+            "prompt_tokens": 510,
+            "total_tokens": 575
+          },
+          "error": null
+        },
+        {
+          "id": "call_1d5f3e104f644f99bb529aa2ad2912d8",
+          "status": "committed",
+          "request_sha256": "4d762bc2c8dcd15629df1578329ba876a4a1e8588fc82f909b29671e2bb954dc",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 532,
+            "total_tokens": 583
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 192512,
+      "protocol_checks_passed": true
+    }
+  },
+  "error": null,
+  "initial_calls": [
+    {
+      "id": "call_c2bfb1b971c948d7a4b870176ba8f4f7",
+      "status": "committed",
+      "request_sha256": "fc5c6e4a1c48e0d80adb707c0ec899f804af5b4e920274ae1b8151595c6684e1",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 505,
+        "total_tokens": 570
+      },
+      "error": null
+    },
+    {
+      "id": "call_3f991b4dec97456a9c9de6fa7fec93fe",
+      "status": "committed",
+      "request_sha256": "8e47395fa28f63160e8164a24027a5e93770f403a8f5e9de626a47ca5e3c1458",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 411,
+        "total_tokens": 473
+      },
+      "error": null
+    },
+    {
+      "id": "call_02e8c1993dc5435ba6793f3c2b7c8354",
+      "status": "committed",
+      "request_sha256": "d13f0f97a1cb08ffd445e158fde59ffecc18a110bad9f83348e773d5eb5d4960",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 406,
+        "total_tokens": 478
+      },
+      "error": null
+    },
+    {
+      "id": "call_b5a63f406b20437f86ad48d132d88ac8",
+      "status": "committed",
+      "request_sha256": "0dfa76835921b8e7180995e41ddf2891bad2b7279bfdac707c4d146a4a5b04d2",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 357,
+        "total_tokens": 377
+      },
+      "error": null
+    },
+    {
+      "id": "call_6fd470d23e3f4a99ac84966c6da4b4d8",
+      "status": "committed",
+      "request_sha256": "58824f19bebd28ace8da0fd2122763861d105c418b979963cf24795f36d2261b",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 530,
+        "total_tokens": 619
+      },
+      "error": null
+    }
+  ],
+  "method_order": [
+    "selective",
+    "isolate_only",
+    "root_only",
+    "no_action",
+    "reread_raw",
+    "full_rebuild"
+  ]
+}

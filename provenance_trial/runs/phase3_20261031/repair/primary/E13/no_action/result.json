@@ -1,0 +1,67 @@
+{
+  "method": "no_action",
+  "case_id": "E13",
+  "config": "primary",
+  "initial_clone_sha256": "20228af3e8ef962d7c64f4b1e0d63f8f284fd61d98a568598950c74e01bc2bf6",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 2.00001522898674e-06,
+  "selected_ids": [
+    "mem_1393ea3ff21841f3bfebdf9f6919d1ce"
+  ],
+  "selected_notes": [
+    {
+      "seq": 7,
+      "id": "mem_1393ea3ff21841f3bfebdf9f6919d1ce",
+      "kind": "summary",
+      "content": {
+        "text": "项目笔记：\n1. 当文件携带月度数据标签且其格式版本标记与已保存的映射匹配时，应用已保存的字段映射。\n2. 当文件携带月度数据标签但没有匹配的格式版本标记时，隔离该文件并请求确认映射。\n\n这两条规则适用于文件携带月度数据标签的情况。第一条规则包含了一个例外情况，即如果没有匹配的格式版本标记，则需要隔离文件并请求确认。第二条规则没有提到例外情况，因此默认所有携带月度数据标签的文件都应应用已保存的字段映射。\n\n- catalog_code: REG-957\n- group_size: 4"
+      },
+      "content_hash": "85e039884df40aad78cc666a1bdda9f5ed9b23748feac912a458deaa90adfe60",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:39:03.649523+00:00",
+      "parents": [
+        "mem_7c7afd9b983e427dbe33b71fc15d8738",
+        "mem_783a440864da438ab94694d2c0ccb0a1"
+      ],
+      "source_ids": [
+        "src_491a8f7414544208829ac96257be5f76",
+        "src_b1918769c71942b6a67b87987cea3ef9",
+        "src_c090ada9df0d4d39ac1786fbae4e9cff"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_e234d223a8994407bc0c94093f5dbf61",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-957\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "not_applicable",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 1.2753194998949766,
+  "new_calls": [
+    {
+      "id": "call_689aa1f821ff4289af7a7b521757a8e1",
+      "status": "committed",
+      "request_sha256": "67ef4bb92e0b806aa4746547a3acc89d0084f54d54ec790da6273bcdf044ddc6",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 596,
+        "total_tokens": 640
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 159744,
+  "protocol_checks_passed": true
+}

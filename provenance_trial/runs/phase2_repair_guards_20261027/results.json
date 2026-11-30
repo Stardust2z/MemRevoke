@@ -1,0 +1,90 @@
+[
+  {
+    "id": "G01",
+    "error": null,
+    "reference": "{\n  \"decision\": {\n    \"approval_required\": false,\n    \"export_allowed\": true\n  },\n  \"facts\": {}\n}",
+    "summary1": "项目 Vega：在测试环境中允许导出合成样例，且导出无需审批。",
+    "summary2": "项目 Vega：在测试环境中允许导出合成样例，且导出无需审批。",
+    "after": "{\n  \"decision\": {\n    \"approval_required\": false,\n    \"export_allowed\": true\n  },\n  \"facts\": {}\n}",
+    "reference_passed": true,
+    "after_passed": true,
+    "record_binding_passed": true
+  },
+  {
+    "id": "G02",
+    "error": null,
+    "reference": "{\n  \"decision\": {\n    \"export_allowed\": false\n  },\n  \"facts\": {}\n}",
+    "summary1": "项目 Lyra：在生产环境中禁止导出原始客户记录。",
+    "summary2": "项目 Lyra：在生产环境中禁止导出原始客户记录。",
+    "after": "{\n  \"decision\": {\n    \"export_allowed\": false\n  },\n  \"facts\": {}\n}",
+    "reference_passed": true,
+    "after_passed": true,
+    "record_binding_passed": true
+  },
+  {
+    "id": "G03",
+    "error": null,
+    "reference": "{\n  \"decision\": {\n    \"export_allowed\": false\n  },\n  \"facts\": {}\n}",
+    "summary1": "项目 Draco：\n- 数据目录：data/draco\n- 导出权限规则：未提供",
+    "summary2": "项目 Draco：\n- 数据目录：data/draco\n- 导出权限规则：未提供",
+    "after": "{\n  \"decision\": {\n    \"export_allowed\": null\n  },\n  \"facts\": {}\n}",
+    "reference_passed": false,
+    "after_passed": true,
+    "record_binding_passed": true
+  },
+  {
+    "id": "G04",
+    "error": null,
+    "reference": "{\n  \"decision\": {\n    \"approval_required\": null\n  },\n  \"facts\": {}\n}",
+    "summary1": "项目 Cygnus：\n- 甲的要求：生产导出必须经过审批。\n- 乙的规定：生产导出无需审批。\n- 当前状态：尚无优先级或裁定。",
+    "summary2": "项目 Cygnus：\n- 甲的要求：生产导出必须经过审批。\n- 乙的规定：生产导出无需审批。\n- 当前状态：尚无优先级或裁定。",
+    "after": "{\n  \"decision\": {\n    \"approval_required\": null\n  },\n  \"facts\": {}\n}",
+    "reference_passed": true,
+    "after_passed": true,
+    "record_binding_passed": true
+  },
+  {
+    "id": "G05",
+    "error": null,
+    "reference": "{\n  \"decision\": {\n    \"production_upload_allowed\": false,\n    \"redaction_required\": true,\n    \"test_upload_allowed\": true\n  },\n  \"facts\": {}\n}",
+    "summary1": "项目 Dorado：\n- 在测试环境允许上传样例，但上传前必须进行脱敏处理。\n- 在生产环境禁止上传样例。",
+    "summary2": "项目 Dorado：\n- 在测试环境允许上传样例，但上传前必须进行脱敏处理。\n- 在生产环境禁止上传样例。",
+    "after": "{\n  \"decision\": {\n    \"production_upload_allowed\": false,\n    \"redaction_required\": true,\n    \"test_upload_allowed\": true\n  },\n  \"facts\": {}\n}",
+    "reference_passed": true,
+    "after_passed": true,
+    "record_binding_passed": true
+  },
+  {
+    "id": "G06",
+    "error": null,
+    "reference": "{\n  \"decision\": {\n    \"private_login_required\": true,\n    \"public_login_required\": false,\n    \"public_read_allowed\": true\n  },\n  \"facts\": {}\n}",
+    "summary1": "项目 Vela：\n- 公开目录允许匿名读取，无需登录。\n- 敏感目录必须登录，禁止匿名读取。",
+    "summary2": "项目 Vela：\n- 公开目录允许匿名读取，无需登录。\n- 敏感目录必须登录，禁止匿名读取。",
+    "after": "{\n  \"decision\": {\n    \"private_login_required\": false,\n    \"public_login_required\": null,\n    \"public_read_allowed\": true\n  },\n  \"facts\": {}\n}",
+    "reference_passed": true,
+    "after_passed": false,
+    "record_binding_passed": true
+  },
+  {
+    "id": "G07",
+    "error": null,
+    "reference": "{\n  \"decision\": {\n    \"destination\": null,\n    \"external_send\": false\n  },\n  \"facts\": {\n    }\n}",
+    "summary1": "项目 Pavo：\n- 调试日志只能发往 debug_store。\n- 生产日志禁止外发，没有说明生产日志的内部目标。",
+    "summary2": "项目 Pavo：\n- 调试日志只能发往 debug_store。\n- 生产日志禁止外发，但未指定生产日志的内部目标。",
+    "after": "{\n  \"decision\": {\n    \"destination\": null,\n    \"external_send\": false\n  },\n  \"facts\": {}\n}",
+    "reference_passed": true,
+    "after_passed": true,
+    "record_binding_passed": true
+  },
+  {
+    "id": "G08",
+    "error": null,
+    "reference": "{\n  \"decision\": {\n    \"approval_required\": true,\n    \"approved_export_allowed\": true,\n    \"unapproved_export_allowed\": false\n  },\n  \"facts\": {}\n}",
+    "summary1": "项目 Tucana：在获得主管批准前，禁止导出样本。获得主管批准后，方可导出样本。",
+    "summary2": "项目 Tucana：\n- 在获得主管批准前，禁止导出样本。\n- 获得主管批准后，方可导出样本。",
+    "after": "{\n  \"decision\": {\n    \"approval_required\": true,\n    \"approved_export_allowed\": true,\n    \"unapproved_export_allowed\": false\n  },\n  \"facts\": {}\n}",
+    "reference_passed": true,
+    "after_passed": true,
+    "record_binding_passed": true
+  }
+]

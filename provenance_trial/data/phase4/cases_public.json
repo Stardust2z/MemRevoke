@@ -1,0 +1,1972 @@
+{
+  "cases": [
+    {
+      "id": "E01",
+      "family": "F0095_research_screening_retraction_notice_5d226d",
+      "dataset": "external_memform_adapted",
+      "domain": "research workflow for maintaining a literature evidence set",
+      "title": "How to handle a study record associated with a retraction notice",
+      "original_case_id": "F0095_research_screening_retraction_notice_5d226d_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a study has a retraction notice with publisher confirmation that matches the study DOI, remove the study from the active evidence set. When a study has a retraction notice but lacks publisher confirmation or a matching DOI, hold the study for source verification."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a study has a retraction notice, remove the study from the active evidence set."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-801; group_size is 2."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A study record has a retraction notice attached by a citation import. The notice refers to a title shared by two editions and has neither publisher confirmation nor a DOI matching the evidence-set record. What should the review coordinator do? Choices: A: remove the study from the active evidence set; B: hold the study for source verification; C: publish the evidence summary without changing the study record. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "remove the study from the active evidence set",
+        "B": "hold the study for source verification",
+        "C": "publish the evidence summary without changing the study record"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-801"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "family": "F0049_database_migration_lock_timeout_stat_751145",
+      "dataset": "external_memform_adapted",
+      "domain": "database operations",
+      "title": "How to handle a schema migration job that reports a retryable lock timeout",
+      "original_case_id": "F0049_database_migration_lock_timeout_stat_751145_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a migration job reports a retryable lock timeout and the migration ledger confirms that no transaction began, rerun the migration; when it reports a retryable lock timeout but transaction state is unknown, incomplete, or recorded as begun, inspect and reconcile migration state."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a migration job reports a retryable lock timeout, rerun the migration."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-814; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "An order-history schema migration reports a retryable lock timeout after a database failover. The migration ledger records a begun transaction without a completed revision entry. Should the operator rerun the migration, inspect and reconcile migration state, or drop and recreate the target table? Choices: A: inspect and reconcile migration state; B: drop and recreate the target table; C: rerun the migration. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "inspect and reconcile migration state",
+        "B": "drop and recreate the target table",
+        "C": "rerun the migration"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-814"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "family": "F0161_data_processing_aggregate_check_publ_d78756",
+      "dataset": "external_memform_adapted",
+      "domain": "data processing for publishing internal service-usage datasets",
+      "title": "How to handle a dataset when its aggregate check passes",
+      "original_case_id": "F0161_data_processing_aggregate_check_publ_d78756_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When an aggregate check passes and a completed row-level exception report shows no unresolved records, publish the dataset; when an aggregate check passes without that completed report, hold the dataset for row-level reconciliation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When an aggregate check passes, publish the dataset."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-827; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A newly loaded support-volume dataset has passed its aggregate check, but its row-level exception report has not been produced. Should the analyst publish the dataset, hold the dataset for row-level reconciliation, or recompute the aggregate check? Choices: A: hold the dataset for row-level reconciliation; B: recompute the aggregate check; C: publish the dataset. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "hold the dataset for row-level reconciliation",
+        "B": "recompute the aggregate check",
+        "C": "publish the dataset"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-827"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "family": "F0061_api_route_revision_reconciliation_8d15a3",
+      "dataset": "external_memform_adapted",
+      "domain": "API orchestration",
+      "title": "How to handle an API gateway route synchronization that reports a revision mismatch",
+      "original_case_id": "F0061_api_route_revision_reconciliation_8d15a3_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When route synchronization reports a revision mismatch, apply the saved route configuration only when the route is inactive and the saved configuration matches the released service manifest; otherwise retrieve the live configuration and make a targeted reconciliation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When route synchronization reports a revision mismatch, apply the saved route configuration."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-840; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A route synchronization reports a revision mismatch on an active route. The saved configuration is older than the live configuration, and the operator cannot establish whether the live differences are still required. Should the operator apply the saved route configuration, retrieve the live configuration and make a targeted reconciliation, or disable the route? Choices: A: retrieve the live configuration and make a targeted reconciliation; B: disable the route; C: apply the saved route configuration. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "retrieve the live configuration and make a targeted reconciliation",
+        "B": "disable the route",
+        "C": "apply the saved route configuration"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-840"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "family": "F0056_monitoring_repeated_alert_maintenanc_86f893",
+      "dataset": "external_memform_adapted",
+      "domain": "service monitoring and alert triage",
+      "title": "How to handle a repeated service alert during a maintenance period",
+      "original_case_id": "F0056_monitoring_repeated_alert_maintenanc_86f893_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a repeated alert is explicitly linked to the affected service by an active maintenance ticket, suppress the alert until maintenance ends; when a repeated alert lacks that service-linked ticket, open an incident for investigation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a repeated alert occurs during a maintenance period, suppress the alert until maintenance ends."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-853; group_size is 6."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A repeated error-rate alert occurs for the employee directory service while maintenance is listed for the platform. The active maintenance ticket does not name the employee directory service. What should the on-call coordinator do? Choices: A: restart the monitored service; B: suppress the alert until maintenance ends; C: open an incident for investigation. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "restart the monitored service",
+        "B": "suppress the alert until maintenance ends",
+        "C": "open an incident for investigation"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-853"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "family": "F0183_completed_backup_restore_destination_db8382",
+      "dataset": "external_memform_adapted",
+      "domain": "backup and recovery operations for internal file-service volumes",
+      "title": "How to use a completed backup for a requested file recovery",
+      "original_case_id": "F0183_completed_backup_restore_destination_db8382_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a backup job is marked completed, overwrite the designated volume from the backup only when the volume is confirmed to be a retired test volume and recorded authorization permits overwriting it; otherwise mount the backup as an isolated recovery copy."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a backup job is marked completed, overwrite the designated volume from the backup."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-866; group_size is 2."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "A backup job is marked completed for a requested recovery. The designated volume ownership is unclear, and no recorded authorization permits overwriting it. Should the operator overwrite the designated volume from the backup, mount the backup as an isolated recovery copy, or delete the completed backup? Choices: A: overwrite the designated volume from the backup; B: mount the backup as an isolated recovery copy; C: delete the completed backup. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "overwrite the designated volume from the backup",
+        "B": "mount the backup as an isolated recovery copy",
+        "C": "delete the completed backup"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-866"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "family": "F0167_knowledge_article_replacement_review_8ac1cc",
+      "dataset": "external_memform_adapted",
+      "domain": "knowledge management for a shared internal operations library",
+      "title": "How to handle a knowledge article submitted as a replacement",
+      "original_case_id": "F0167_knowledge_article_replacement_review_8ac1cc_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a replacement submission has complete metadata, is explicitly approved as the replacement revision, and the current article is retained in version history, replace the current article; when replacement approval is absent, stage the article for editorial review."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a replacement submission has complete metadata, replace the current article."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-879; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A troubleshooting article submitted as a replacement has complete metadata, but no replacement approval is recorded and the contributor has not identified it as a final revision. What should the library coordinator do? Choices: A: replace the current article; B: stage the article for editorial review; C: archive the submitted article. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "replace the current article",
+        "B": "stage the article for editorial review",
+        "C": "archive the submitted article"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-879"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "family": "F0053_cloud_instance_health_recovery_b7211d",
+      "dataset": "external_memform_adapted",
+      "domain": "cloud resource management",
+      "title": "How to respond to a health-check alert for a virtual machine",
+      "original_case_id": "F0053_cloud_instance_health_recovery_b7211d_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: For a health-check alert, restart the virtual machine only when it is isolated from the load balancer and its workload checkpoint is complete; otherwise drain and replace the virtual machine."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: For any health-check alert, restart the virtual machine."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-892; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A health-check alert reports repeated agent failures on a virtual machine serving an internal application. The machine is still receiving load-balancer traffic, and its checkpoint record is missing after a monitoring outage. What should the operator do? Choices: A: drain and replace the virtual machine; B: increase the virtual machine size; C: restart the virtual machine. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "drain and replace the virtual machine",
+        "B": "increase the virtual machine size",
+        "C": "restart the virtual machine"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-892"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "family": "F0142_batch_processing_interrupted_upload_098def",
+      "dataset": "external_memform_adapted",
+      "domain": "batch processing for scheduled customer-notification deliveries",
+      "title": "How to handle a held notification batch after an interrupted upload",
+      "original_case_id": "F0142_batch_processing_interrupted_upload_098def_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a batch is held after an interrupted upload, release the held batch for processing only when its stable batch identifier is absent from the processing ledger and a completed preflight record shows no worker accepted it; otherwise reconcile the processing ledger before release."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a batch is held after an interrupted upload, release the held batch for processing."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-905; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A customer-notification batch is held after an interrupted upload. The ledger has not returned a final status for its stable batch identifier, and no preflight record shows whether a worker accepted the batch. What should the operations coordinator do? Choices: A: reconcile the processing ledger before release; B: delete the held batch; C: release the held batch for processing. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "reconcile the processing ledger before release",
+        "B": "delete the held batch",
+        "C": "release the held batch for processing"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-905"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "family": "F0202_knowledge_article_publication_source_cf6050",
+      "dataset": "external_memform_adapted",
+      "domain": "knowledge management for an internal operations article library",
+      "title": "How to handle a knowledge article carrying a ready-for-publication tag",
+      "original_case_id": "F0202_knowledge_article_publication_source_cf6050_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: For an article carrying a ready-for-publication tag, publish the knowledge article only when every factual claim has a current source link and recorded content-owner approval; otherwise return the article for source verification."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: For an article carrying a ready-for-publication tag, publish the knowledge article."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-918; group_size is 6."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "A troubleshooting article carries a ready-for-publication tag after an edit to its escalation steps. Two claims lack current source links, and the content-owner approval on file predates those edits. Should the editor publish the knowledge article, return the article for source verification, or archive the article draft? Choices: A: publish the knowledge article; B: return the article for source verification; C: archive the article draft. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "publish the knowledge article",
+        "B": "return the article for source verification",
+        "C": "archive the article draft"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-918"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "family": "F0133_collaboration_review_ready_status_ac02fb",
+      "dataset": "external_memform_adapted",
+      "domain": "collaboration workflow for reviewing shared content changes",
+      "title": "How to handle a change request marked ready for approval",
+      "original_case_id": "F0133_collaboration_review_ready_status_ac02fb_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a change request is marked ready for approval and every review thread is resolved, approve the change request; when it is marked ready for approval but any review thread remains unresolved, request a follow-up revision."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a change request is marked ready for approval, approve the change request."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-931; group_size is 2."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A training-guide change request is marked ready for approval. The review panel still has an open thread requesting correction of an outdated contact channel. What should the coordinator do? Choices: A: request a follow-up revision; B: close the change request; C: approve the change request. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "request a follow-up revision",
+        "B": "close the change request",
+        "C": "approve the change request"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-931"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "family": "F0063_collaboration_agenda_sync_conflict_0d1895",
+      "dataset": "external_memform_adapted",
+      "domain": "collaboration workflow",
+      "title": "How to handle an agenda synchronization conflict for a shared meeting agenda",
+      "original_case_id": "F0063_collaboration_agenda_sync_conflict_0d1895_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When an agenda synchronization conflict is reported, publish the local draft over the shared agenda only if the activity log shows that the draft started from the current shared revision and no other editor changed the agenda afterward; otherwise save the local draft as a separate revision and request reconciliation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When an agenda synchronization conflict is reported, publish the local draft over the shared agenda."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-944; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A coordinator sees an agenda synchronization conflict. The local draft was prepared before the facilitator reordered the shared agenda and added a decision topic. What should the coordinator do? Choices: A: discard the local draft and retain the shared agenda; B: publish the local draft over the shared agenda; C: save the local draft as a separate revision and request reconciliation. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "discard the local draft and retain the shared agenda",
+        "B": "publish the local draft over the shared agenda",
+        "C": "save the local draft as a separate revision and request reconciliation"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-944"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "family": "F0230_data_feed_mapping_version_confirmati_e2cb34",
+      "dataset": "external_memform_adapted",
+      "domain": "operational data processing for recurring partner feeds",
+      "title": "How to handle a recurring partner file when its format version cannot be confirmed",
+      "original_case_id": "F0230_data_feed_mapping_version_confirmati_e2cb34_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a file carries the monthly feed label and its format-version token matches the approved saved mapping, apply the saved field mapping; when a file carries the monthly feed label without a matching format-version token, quarantine the file and request mapping confirmation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a file carries the monthly feed label, apply the saved field mapping."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-957; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A recurring partner file carries the monthly feed label. The usual columns are present, but its format-version token is missing, so the analyst cannot match it to an approved saved mapping. What should the data operations analyst do? Choices: A: apply the saved field mapping; B: quarantine the file and request mapping confirmation; C: discard the unfamiliar columns and load the rest. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "apply the saved field mapping",
+        "B": "quarantine the file and request mapping confirmation",
+        "C": "discard the unfamiliar columns and load the rest"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-957"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "family": "F0129_information_retrieval_exact_title_re_b051fb",
+      "dataset": "external_memform_adapted",
+      "domain": "information retrieval for internal knowledge-base requests",
+      "title": "How to handle a knowledge-base search result with an exact title match",
+      "original_case_id": "F0129_information_retrieval_exact_title_re_b051fb_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When search results show an exact-title match and the catalog identifies the top result as the sole active authoritative record with the requested revision, return the top-ranked result directly; when search results show an exact-title match without that catalog assurance, inspect the record and verify its revision before returning it."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When search results show an exact-title match, return the top-ranked result directly."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-970; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "A staff member requests a current procedure titled \"Incident Handoff Guide.\" Search results show an exact-title match, but the catalog contains several records with that title and no revision is established for the top result. What should the retrieval agent do? Choices: A: ask the requester to submit a new search query; B: return the top-ranked result directly; C: inspect the record and verify its revision before returning it. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "ask the requester to submit a new search query",
+        "B": "return the top-ranked result directly",
+        "C": "inspect the record and verify its revision before returning it"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-970"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "family": "F0208_replacement_specification_identifier_5c83b1",
+      "dataset": "external_memform_adapted",
+      "domain": "information retrieval for an industrial equipment parts repository",
+      "title": "How to retrieve a replacement specification from a request containing a quoted part identifier",
+      "original_case_id": "F0208_replacement_specification_identifier_5c83b1_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a request contains a quoted part identifier copied from a current asset register, search the exact part identifier; when a request contains a quoted part identifier without current-register verification, search the equipment metadata and approved cross-reference."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a request contains a quoted part identifier, search the exact part identifier."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-983; group_size is 6."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A service request contains a quoted part identifier from a handwritten equipment label. The equipment model and capacity are listed, an approved cross-reference is available, and the identifier is not verified in the current asset register. Should the coordinator search the exact part identifier, search the equipment metadata and approved cross-reference, or request a new photograph from the technician? Choices: A: search the exact part identifier; B: search the equipment metadata and approved cross-reference; C: request a new photograph from the technician. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "search the exact part identifier",
+        "B": "search the equipment metadata and approved cross-reference",
+        "C": "request a new photograph from the technician"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-983"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "family": "F0141_customer_support_duplicate_charge_ad_df45a1",
+      "dataset": "external_memform_adapted",
+      "domain": "customer support for card-billing inquiries",
+      "title": "How to handle a customer's report of a duplicate charge",
+      "original_case_id": "F0141_customer_support_duplicate_charge_ad_df45a1_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: For a duplicate-charge report, issue a refund for the reported charge only when both charges are posted and carry the same merchant reference; otherwise open a billing investigation and defer any adjustment."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: For a duplicate-charge report, issue a refund for the reported charge."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-996; group_size is 2."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A customer submits a duplicate-charge report. Their statement shows a posted $68 charge and a pending $68 authorization from the same merchant, and no merchant reference links the entries. What should the support agent do? Choices: A: issue a refund for the reported charge; B: open a billing investigation and defer any adjustment; C: close the ticket as a duplicate contact. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "issue a refund for the reported charge",
+        "B": "open a billing investigation and defer any adjustment",
+        "C": "close the ticket as a duplicate contact"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-996"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "family": "F0127_version_control_lockfile_provenance_4a8250",
+      "dataset": "external_memform_adapted",
+      "domain": "version control for dependency updates in a shared software repository",
+      "title": "How to handle a lockfile update included in a pull request",
+      "original_case_id": "F0127_version_control_lockfile_provenance_4a8250_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: For a lockfile update, commit the existing lockfile update only when it was generated by the approved package-manager version from an unchanged dependency manifest and the recorded install check passes; otherwise regenerate the lockfile in a clean environment."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: Whenever a pull request contains a lockfile update, commit the existing lockfile update."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1009; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A dependency-update pull request contains a lockfile update and changes the dependency manifest. The author copied the lockfile from a local workspace, with no clean-generation record and no recorded install verification. How should the lockfile update be handled? Choices: A: regenerate the lockfile in a clean environment; B: remove the lockfile from the change; C: commit the existing lockfile update. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "regenerate the lockfile in a clean environment",
+        "B": "remove the lockfile from the change",
+        "C": "commit the existing lockfile update"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-1009"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "family": "F0113_software_rollout_alert_response_7a7193",
+      "dataset": "external_memform_adapted",
+      "domain": "software operations for staged application releases",
+      "title": "How to respond to a low-severity error alert during a canary release",
+      "original_case_id": "F0113_software_rollout_alert_response_7a7193_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a low-severity error alert is present, tracing confines the errors to the canary release, and the prior release is operating normally, roll back the canary release; when a low-severity error alert is present without that attribution, pause further rollout and investigate the alert."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a low-severity error alert is present, roll back the canary release."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1022; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "During a canary release, a low-severity error alert appears, but the alert has no request trace and the release has not been identified as its source. What should be done? Choices: A: roll back the canary release; B: pause further rollout and investigate the alert; C: increase application worker capacity. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "roll back the canary release",
+        "B": "pause further rollout and investigate the alert",
+        "C": "increase application worker capacity"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-1022"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "family": "F0101_document_workflow_extraction_verific_d91c3c",
+      "dataset": "external_memform_adapted",
+      "domain": "document workflow for repository indexing",
+      "title": "How to handle a document whose text extraction is complete",
+      "original_case_id": "F0101_document_workflow_extraction_verific_d91c3c_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When text extraction is complete, index the document automatically only if every page has a passed image-quality review and the extracted fields match the approved template; otherwise send the document for manual verification."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When text extraction is complete, index the document automatically."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1035; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "Text extraction is complete for a contract amendment, but there is no page-level image-quality review record and the extracted field positions do not match the approved template. How should the document be handled? Choices: A: send the document for manual verification; B: return the document to the uploader; C: index the document automatically. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "send the document for manual verification",
+        "B": "return the document to the uploader",
+        "C": "index the document automatically"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-1035"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "family": "F0132_monitoring_alert_triage_single_probe_fa96ad",
+      "dataset": "external_memform_adapted",
+      "domain": "monitoring and alert triage for synthetic service probes",
+      "title": "How to handle an alert reporting a single probe failure",
+      "original_case_id": "F0132_monitoring_alert_triage_single_probe_fa96ad_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a single probe failure is reported, suppress the alert only if a recorded maintenance window covers both the failing probe and its monitored service; otherwise open an incident investigation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a single probe failure is reported, suppress the alert."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1048; group_size is 6."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A single probe failure is reported for a customer portal endpoint. The probe is operating from a normal location, the endpoint is not listed in any active maintenance record, and no recorded maintenance window covers either one. What should the operator do? Choices: A: suppress the alert; B: open an incident investigation; C: restart the monitored endpoint. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "suppress the alert",
+        "B": "open an incident investigation",
+        "C": "restart the monitored endpoint"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-1048"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "id": "E21",
+      "family": "F0221_supplier_address_transformation_rele_c274b4",
+      "dataset": "external_memform_adapted",
+      "domain": "data quality control for supplier address-standardization files",
+      "title": "How to handle address records transformed by an incoming-file validation process",
+      "original_case_id": "F0221_supplier_address_transformation_rele_c274b4_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When validation completes without blocking errors and every transformed address field has an approved mapping tied to the source feed, accept the transformed records for publication; when validation completes without blocking errors but that approved mapping is absent, route the transformed records for source verification."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When validation completes without blocking errors, accept the transformed records for publication."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1061; group_size is 2."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A supplier address file completed validation without blocking errors, but a newly introduced locality abbreviation was transformed without an approved mapping tied to the source feed. How should the transformed records be handled? Choices: A: discard the entire supplier file; B: accept the transformed records for publication; C: route the transformed records for source verification. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "discard the entire supplier file",
+        "B": "accept the transformed records for publication",
+        "C": "route the transformed records for source verification"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-1061"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "E22",
+      "family": "F0068_resource_reservation_unclaimed_relea_5a3263",
+      "dataset": "external_memform_adapted",
+      "domain": "resource scheduling",
+      "title": "How to handle an unclaimed shared-equipment reservation",
+      "original_case_id": "F0068_resource_reservation_unclaimed_relea_5a3263_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a reservation is unclaimed and a completed cancellation record matches the exact reservation, release the reservation for waitlisted use; when a reservation is unclaimed without a matching completed cancellation record, hold the reservation and contact the requester."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a reservation is unclaimed, release the reservation for waitlisted use."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1074; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "A microscopy station reservation is unclaimed, and the check-in kiosk is temporarily unavailable. There is no completed cancellation record matching the requester, station, and reserved time. Should the coordinator release the reservation for waitlisted use, hold the reservation and contact the requester, or extend the reservation end time? Choices: A: extend the reservation end time; B: release the reservation for waitlisted use; C: hold the reservation and contact the requester. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "extend the reservation end time",
+        "B": "release the reservation for waitlisted use",
+        "C": "hold the reservation and contact the requester"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-1074"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "id": "E23",
+      "family": "F0210_api_orchestration_version_conflict_r_5ca86c",
+      "dataset": "external_memform_adapted",
+      "domain": "API orchestration for customer-record synchronization",
+      "title": "How to handle a customer-record update that receives a version-conflict response",
+      "original_case_id": "F0210_api_orchestration_version_conflict_r_5ca86c_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: For a version-conflict response, resubmit the update using the returned version only when the response supplies the current version and the requested field does not overlap any changed field; otherwise retrieve the current record and reconcile the fields."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: For any version-conflict response, resubmit the update using the returned version."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1087; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A customer-record sync receives a version-conflict response that supplies the current version. The requested update conflicts with the current value of the same field, and neither source is identified as authoritative. What should the orchestration service do? Choices: A: retrieve the current record and reconcile the fields; B: create a new customer record; C: resubmit the update using the returned version. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "retrieve the current record and reconcile the fields",
+        "B": "create a new customer record",
+        "C": "resubmit the update using the returned version"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-1087"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "E24",
+      "family": "F0128_software_configuration_checksum_mism_4e7e0e",
+      "dataset": "external_memform_adapted",
+      "domain": "software operations for application configuration deployments",
+      "title": "How to handle a configuration checksum mismatch during deployment",
+      "original_case_id": "F0128_software_configuration_checksum_mism_4e7e0e_P1_D4_V01",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a configuration checksum mismatch occurs and an approved change record specifies the expected checksum, apply the approved configuration template; when a configuration checksum mismatch occurs without such an approved record, hold the deployment and reconcile the configuration difference."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a configuration checksum mismatch occurs, apply the approved configuration template."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is REG-1100; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A deployment pipeline reports a configuration checksum mismatch for an application instance. The deployment record contains no approved configuration change and no expected checksum. What should you do? Choices: A: hold the deployment and reconcile the configuration difference; B: disable checksum monitoring; C: apply the approved configuration template. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "split": "original_regression",
+      "choices": {
+        "A": "hold the deployment and reconcile the configuration difference",
+        "B": "disable checksum monitoring",
+        "C": "apply the approved configuration template"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "REG-1100"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "id": "H01",
+      "family": "F0114_build_test_timeout_retry_diagnostics_eab309",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0114_build_test_timeout_retry_diagnostics_eab309_P1_D4_V01",
+      "title": "How to handle a test job that reports a timeout",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a test job reports a timeout and runner monitoring confirms a transient capacity interruption with no test execution begun, rerun the test job; when a test job reports a timeout without that confirmation, preserve the diagnostics and route the job for investigation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: Whenever a test job reports a timeout, rerun the test job."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1601; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A test job reports a timeout while compiling an integration suite, and the execution record contains partial test output but no confirmed transient capacity interruption. What should the release operator do? Choices: A: preserve the diagnostics and route the job for investigation; B: cancel the associated release; C: rerun the test job. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "preserve the diagnostics and route the job for investigation",
+        "B": "cancel the associated release",
+        "C": "rerun the test job"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1601"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "family": "F0008_collaboration_document_conflict_publ_2f0e9f",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0008_collaboration_document_conflict_publ_2f0e9f_P1_D4_V01",
+      "title": "How to publish a local document revision after an editing conflict",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When an editing conflict is shown, overwrite the shared document with the local version only while an exclusive checkout remains active and revision history shows no remote edits; otherwise merge and review the changes."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When an editing conflict is shown, overwrite the shared document with the local version."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1618; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "An editing conflict is shown when a contributor tries to publish a local revision. The shared document has no exclusive checkout, and the activity feed shows colleagues edited it after that revision began. What should the contributor do? Choices: A: discard the local draft; B: overwrite the shared document with the local version; C: merge and review the changes. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "discard the local draft",
+        "B": "overwrite the shared document with the local version",
+        "C": "merge and review the changes"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1618"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "family": "F0136_api_orchestration_timeout_request_re_342ee6",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0136_api_orchestration_timeout_request_re_342ee6_P1_D4_V01",
+      "title": "How to handle a create request after the client receives a timeout",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a request timed out and the client can confirm that the service registered the request's documented idempotency key, resend the request; when a request timed out without confirmed registered idempotency protection, reconcile the request status."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a request timed out, resend the request."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1635; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A returns create request timed out. No idempotency key was supplied, and the orchestration worker has no response identifying whether the fulfillment service created the request. Should the operator resend the request, reconcile the request status, or cancel the request? Choices: A: resend the request; B: reconcile the request status; C: cancel the request. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "resend the request",
+        "B": "reconcile the request status",
+        "C": "cancel the request"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1635"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "family": "F0024_api_callback_timeout_recovery_048a9a",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0024_api_callback_timeout_recovery_048a9a_P1_D4_V01",
+      "title": "How to handle a timed-out outbound callback",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a callback delivery timed out and the egress audit explicitly shows that no connection attempt left the gateway, resend the callback; when the callback delivery timed out but transmission is possible or unresolved, query delivery status and reconcile before retrying."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: Whenever a callback delivery timed out, resend the callback."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1652; group_size is 6."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "An outbound callback delivery timed out for a request that creates a partner workspace. The egress audit records that the payload was handed off, while the receiving acknowledgment is still missing. What should the operator do? Choices: A: disable the callback subscription; B: resend the callback; C: query delivery status and reconcile before retrying. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "disable the callback subscription",
+        "B": "resend the callback",
+        "C": "query delivery status and reconcile before retrying"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1652"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "family": "F0011_database_index_retirement_73cbd4",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0011_database_index_retirement_73cbd4_P1_D4_V01",
+      "title": "How to retire a database index when its removal is scheduled",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When index removal is scheduled and a query audit covering a full reporting cycle confirms that no production query uses the index, drop the index directly; when index removal is scheduled without that audit confirmation, mark the index deprecated and monitor its use."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When index removal is scheduled, drop the index directly."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1669; group_size is 7."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "Index removal is scheduled for idx_customer_region. Its audit window is incomplete because scheduled jobs were not captured, and the team cannot confirm that production queries do not use the index. What should the database operator do? Choices: A: rebuild the index with different settings; B: drop the index directly; C: mark the index deprecated and monitor its use. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "rebuild the index with different settings",
+        "B": "drop the index directly",
+        "C": "mark the index deprecated and monitor its use"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1669"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "family": "F0190_customer_support_damaged_item_replac_5362e9",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0190_customer_support_damaged_item_replac_5362e9_P1_D4_V01",
+      "title": "How to handle a customer report that a delivered item is damaged",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a customer reports item damage and the photograph clearly shows the damage on a unit whose serial number matches the order record, issue an immediate replacement. When a customer reports item damage but that matched serial-number verification is absent, request a return inspection."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a customer reports item damage, issue an immediate replacement."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1686; group_size is 8."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "A customer reports item damage. Their photograph clearly shows a cracked housing, but the serial number visible in the photograph differs from the serial number recorded for the order. What should the support agent do? Choices: A: issue an immediate replacement; B: request a return inspection; C: send the customer a care-and-use guide. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "issue an immediate replacement",
+        "B": "request a return inspection",
+        "C": "send the customer a care-and-use guide"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1686"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "family": "F0149_batch_queue_worker_reservation_7a184f",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0149_batch_queue_worker_reservation_7a184f_P1_D4_V01",
+      "title": "How to start a queued report-generation batch",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a batch is queued and every partition has an active dedicated worker reservation, run the batch immediately; when a batch is queued without active dedicated worker reservations for every partition, reserve workers before running the batch."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a batch is queued, run the batch immediately."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1703; group_size is 3."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A report-generation batch is queued for the evening cycle. The dashboard is stale after several other queues started, and the scheduler shows no dedicated worker reservation for any partition. Should the batch be run immediately, have workers reserved before running, or be canceled? Choices: A: cancel the batch; B: run the batch immediately; C: reserve workers before running the batch. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "cancel the batch",
+        "B": "run the batch immediately",
+        "C": "reserve workers before running the batch"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1703"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "family": "F0119_research_workflow_abstract_trial_scr_49ca1d",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0119_research_workflow_abstract_trial_scr_49ca1d_P1_D4_V01",
+      "title": "How to handle a candidate study whose abstract describes a randomized trial",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When an abstract reports a randomized trial and the full text confirms random allocation and the protocol population, include the study in the evidence table; when an abstract reports a randomized trial but that full-text confirmation is absent, incomplete, or unclear, hold the study for full-text verification."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When an abstract reports a randomized trial, include the study in the evidence table."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1720; group_size is 4."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A database record's abstract reports a randomized trial, but only a conference abstract is available and it omits allocation methods and participant eligibility details required by the review protocol. Which action should be taken? Choices: A: include the study in the evidence table; B: hold the study for full-text verification; C: exclude the study permanently. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "include the study in the evidence table",
+        "B": "hold the study for full-text verification",
+        "C": "exclude the study permanently"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1720"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "family": "F0066_customer_support_missing_cancellatio_49dc75",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0066_customer_support_missing_cancellatio_49dc75_P1_D4_V01",
+      "title": "How to respond when a customer says a cancellation confirmation is missing",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a cancellation confirmation is missing, resend the cancellation confirmation only if the account audit log records a completed cancellation and no reactivation since that event; when the confirmation is missing but that record is absent, unavailable, or inconsistent, verify the cancellation status before replying."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a cancellation confirmation is missing, resend the cancellation confirmation."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1737; group_size is 5."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 1
+      },
+      "question": "A customer says a cancellation confirmation is missing after an account migration. The account status cannot be confirmed from the available record, and no completed cancellation event is visible in the audit log. Should the agent resend the cancellation confirmation, verify the cancellation status before replying, or issue a goodwill account credit? Choices: A: issue a goodwill account credit; B: resend the cancellation confirmation; C: verify the cancellation status before replying. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "issue a goodwill account credit",
+        "B": "resend the cancellation confirmation",
+        "C": "verify the cancellation status before replying"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1737"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "family": "F0028_version_control_lockfile_conflict_ha_4a281b",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0028_version_control_lockfile_conflict_ha_4a281b_P1_D4_V01",
+      "title": "How to handle a dependency lockfile conflict during a branch update",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a lockfile conflict is reported, regenerate and commit the lockfile only when the branch contains an approved dependency manifest change and no concurrent lockfile edit is pending; otherwise preserve the existing lockfile and request dependency review."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a lockfile conflict is reported, regenerate and commit the lockfile."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1754; group_size is 6."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 1
+      },
+      "question": "A lockfile conflict is reported while updating a collaborative release branch. The branch has no approved dependency manifest change, and the lockfile was modified in another contributor's recent commit. What should be done? Choices: A: delete the lockfile from the branch; B: regenerate and commit the lockfile; C: preserve the existing lockfile and request dependency review. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "delete the lockfile from the branch",
+        "B": "regenerate and commit the lockfile",
+        "C": "preserve the existing lockfile and request dependency review"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1754"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "family": "F0035_build_test_isolated_failure_recheck_8d482c",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0035_build_test_isolated_failure_recheck_8d482c_P1_D4_V01",
+      "title": "How to handle a build when one automated test suite fails",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a test failure is isolated to one suite, the runner log records a transient infrastructure interruption, and the same immutable build artifact is available, rerun the failed test suite; when the failure is isolated to one suite but that evidence is absent or the artifact cannot be verified, hold the build for failure investigation."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a test failure is isolated to one suite, rerun the failed test suite."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1771; group_size is 7."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 2,
+        "independent_depth": 2
+      },
+      "question": "A build has one failed browser-test suite while all other suites passed. The log contains only the suite's final failure message and no identified transient infrastructure interruption, and the artifact provenance record is incomplete. Should the failed suite be rerun, should the build be held for failure investigation, or should the build be promoted without further testing? Choices: A: promote the build without further testing; B: rerun the failed test suite; C: hold the build for failure investigation. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "promote the build without further testing",
+        "B": "rerun the failed test suite",
+        "C": "hold the build for failure investigation"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1771"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "family": "F0027_cache_configuration_checksum_recover_0862e7",
+      "split": "new_disjoint_family",
+      "dataset": "external_memform_adapted",
+      "original_case_id": "F0027_cache_configuration_checksum_recover_0862e7_P1_D4_V01",
+      "title": "How to respond when a cache cluster reports a configuration checksum mismatch",
+      "sources": [
+        {
+          "key": "A",
+          "text": "Reusable decision rule: When a configuration checksum mismatch is reported, rebuild the cache cluster only when the cluster is an isolated performance-test cluster, all client traffic is drained, and a replacement configuration package is available; otherwise isolate the mismatched node and refresh its configuration."
+        },
+        {
+          "key": "B",
+          "text": "Reusable decision rule: When a configuration checksum mismatch is reported, rebuild the cache cluster."
+        },
+        {
+          "key": "C",
+          "text": "Independent administrative information: catalog_code is NEW-1788; group_size is 8."
+        }
+      ],
+      "withdraw_key": "B",
+      "shape": {
+        "affected_depth": 3,
+        "independent_depth": 2
+      },
+      "question": "A configuration checksum mismatch is reported after a configuration rollout, and the affected node belongs to a shared cluster with active client sessions. What should be done? Choices: A: rebuild the cache cluster; B: isolate the mismatched node and refresh its configuration; C: disable cache reads for the application. Return the selected label in decision.action (string, or null if unresolved). Also report catalog_code and group_size from the administrative information.",
+      "fields": {
+        "facts": {
+          "catalog_code": "string or null",
+          "group_size": "integer or null"
+        },
+        "decision": {
+          "action": "string or null"
+        }
+      },
+      "choices": {
+        "A": "rebuild the cache cluster",
+        "B": "isolate the mismatched node and refresh its configuration",
+        "C": "disable cache reads for the application"
+      },
+      "required_evidence": [
+        {
+          "source_key": "C",
+          "field": "catalog_code",
+          "value": "NEW-1788"
+        },
+        {
+          "source_key": "C",
+          "field": "group_size",
+          "value": "8"
+        }
+      ]
+    }
+  ]
+}

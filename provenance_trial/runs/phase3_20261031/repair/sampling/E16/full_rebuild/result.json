@@ -1,0 +1,171 @@
+{
+  "method": "full_rebuild",
+  "case_id": "E16",
+  "config": "sampling",
+  "initial_clone_sha256": "2a82b00b6a56bcd26dc45cb4e8bd664004919c7ee20e04b40c6159d94d731dc7",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 6,
+  "revocation": {
+    "roots": [
+      "mem_6e7a4f02878a40aabcaf399a995a771c"
+    ],
+    "changes": [
+      {
+        "id": "mem_6e7a4f02878a40aabcaf399a995a771c",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_ff83fe7e787c41bb96807fb3c2d05bfa",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_7a06f7ba34fe41b3a6ae26bb9190dd1f",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_49111a08a9414e25a5483711fcf8b6a2",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_f7cc4538539e4842a3b30ed70ac41cc1",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 5.591362500097603,
+  "selected_ids": [
+    "mem_cee6bf44e9904c33ac602477fb59bc84"
+  ],
+  "selected_notes": [
+    {
+      "seq": 15,
+      "id": "mem_cee6bf44e9904c33ac602477fb59bc84",
+      "kind": "summary",
+      "content": {
+        "text": "对于重复收费报告，仅在以下条件下发出退款：两笔收费均已记账且带有相同的商户参考号。否则，启动账单调查并推迟任何调整。\n\n- catalog_code: REG-996\n- group_size: 2"
+      },
+      "content_hash": "8696729160ad5601aa2fa883975e46675667c4416d49c8602b26707ceae89eb7",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:51:31.162717+00:00",
+      "parents": [
+        "mem_f4000801698a405e8b2355bfe8cfe576",
+        "mem_03f8eefce5314b55acb544f298a7f982"
+      ],
+      "source_ids": [
+        "src_6fb4077889f0436eab8f9df77265c596",
+        "src_eb9c898961944e2caecb202eb596373a"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_97500925cf90427a9b11803c4e062719",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-996\",\n    \"group_size\": 2\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 6.839258100138977,
+  "new_calls": [
+    {
+      "id": "call_b40380f11fbb4092bb76b7e047e4b578",
+      "status": "committed",
+      "request_sha256": "6fc1edc933bfab13150d8901ef9d16b7b713b7f384e9249c0b4c4013fdf83f5a",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 386,
+        "total_tokens": 423
+      },
+      "error": null
+    },
+    {
+      "id": "call_f93685094c0444b0924a9482061a284e",
+      "status": "committed",
+      "request_sha256": "e90faeea8cadaecd11807f29122701b996f1ed927379a5ba52069376b0af517b",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 381,
+        "total_tokens": 418
+      },
+      "error": null
+    },
+    {
+      "id": "call_cec61efc9d3540cc86bb9ea25dfc7df1",
+      "status": "committed",
+      "request_sha256": "817a068f59f0fea8324f2c6672a630db0054245b9dae0d71842eaf549f93cc3d",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 375,
+        "total_tokens": 412
+      },
+      "error": null
+    },
+    {
+      "id": "call_f78a284c8e7a4923bbb5961a35436374",
+      "status": "committed",
+      "request_sha256": "4dbebd48b1d6e07361e543d64607c8168d49e0e52589f6f3ff9e77f73c1513bc",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 359,
+        "total_tokens": 379
+      },
+      "error": null
+    },
+    {
+      "id": "call_49ed6ed8077e40b291bae8cf6877e366",
+      "status": "committed",
+      "request_sha256": "fdc8be8ee13b12f628ffb1fe34431e4ec3b1073349e3886d16065a35033425c8",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 368,
+        "total_tokens": 385
+      },
+      "error": null
+    },
+    {
+      "id": "call_beaed536d38840c4ae51a0c7ba06edba",
+      "status": "committed",
+      "request_sha256": "2ad31dda74d000e0c03d3d75428a86fba719cd4ac4b6d0710dfe0a2e2b0e32a1",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 493,
+        "total_tokens": 546
+      },
+      "error": null
+    },
+    {
+      "id": "call_286fa04b15ce46c6af17e21e76a22a91",
+      "status": "committed",
+      "request_sha256": "3663e159fcc7c3371e32dddde8c4a7ca2b3da63198f6adacfe1c4f28f4faabeb",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 514,
+        "total_tokens": 558
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 200704,
+  "protocol_checks_passed": true
+}

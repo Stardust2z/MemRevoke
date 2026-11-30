@@ -1,0 +1,93 @@
+{
+  "database_count": 888,
+  "actual_calls": 1772,
+  "unique_database_calls": 1772,
+  "cloned_history_calls_deduplicated": true,
+  "call_accounting_matches": true,
+  "preexisting_legacy_prefix_calls_excluded_from_new_call_ledger": 80,
+  "legacy_prefix_bindings_verified_against_original": true,
+  "legacy_prefix_still_included_in_structural_verification": true,
+  "audit_version": "v2_explicit_old_prefix_scope",
+  "call_accounting_difference": {
+    "missing_db": {},
+    "extra_db": {}
+  },
+  "all_database_reads_unchanged": true,
+  "unexpected_non_naive_findings": [],
+  "task_contract_errors": [],
+  "naive_baseline_databases": 64,
+  "core_unchanged": {
+    "memory_store.py": true,
+    "llm_bridge.py": true,
+    "verifier.py": true,
+    "risk_ledger.py": true,
+    "cli.py": true
+  },
+  "freeze_checks": {
+    "audit_io": {
+      "experiments/audit_phase3_streamed.py": true
+    },
+    "audit_prefix_scope": {
+      "experiments/audit_phase3_v2.py": true
+    },
+    "evaluation": {
+      "experiments/phase3_metrics.py": true,
+      "experiments/analyze_phase3.py": true,
+      "experiments/audit_phase3.py": true
+    },
+    "legacy_supplement": {
+      "memory_store.py": true,
+      "llm_bridge.py": true,
+      "verifier.py": true,
+      "risk_ledger.py": true,
+      "cli.py": true,
+      "experiments/run_phase3_legacy.py": true,
+      "experiments/phase3_common.py": true,
+      "experiments/run_phase3_repair.py": true
+    },
+    "longitudinal": {
+      "memory_store.py": true,
+      "llm_bridge.py": true,
+      "verifier.py": true,
+      "risk_ledger.py": true,
+      "cli.py": true,
+      "experiments/run_phase3_longitudinal.py": true,
+      "experiments/phase3_common.py": true,
+      "docs/PHASE3_PROTOCOL.md": true,
+      "docs/PHASE3_LONGITUDINAL_ADDENDUM.md": true,
+      "data/phase3/cases_public.json": true,
+      "data/phase3/gold.json": true
+    },
+    "repair": {
+      "memory_store.py": true,
+      "llm_bridge.py": true,
+      "verifier.py": true,
+      "risk_ledger.py": true,
+      "cli.py": true,
+      "experiments/run_phase3_repair.py": true,
+      "experiments/phase3_common.py": true,
+      "experiments/prepare_phase3.py": true,
+      "docs/PHASE3_PROTOCOL.md": true,
+      "data/phase3/cases_public.json": true,
+      "data/phase3/gold.json": true,
+      "data/phase3/selection.json": true
+    }
+  },
+  "historical_results_unchanged": true,
+  "model_weight_checks": [
+    {
+      "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+      "actual_sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+      "expected_sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+      "matches": true
+    },
+    {
+      "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+      "actual_sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+      "expected_sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+      "matches": true
+    }
+  ],
+  "task_scores_not_used_for_structural_audit": true,
+  "passed": true
+}

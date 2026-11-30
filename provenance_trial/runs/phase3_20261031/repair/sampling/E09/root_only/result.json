@@ -1,0 +1,129 @@
+{
+  "method": "root_only",
+  "case_id": "E09",
+  "config": "sampling",
+  "initial_clone_sha256": "51401d3ecdeac5acdc8817301a09f052d0ea17a7c094b7767b3579c0e4a02c0f",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.009133100043982267,
+  "selected_ids": [
+    "mem_3cb5f4f66aec4633874050182d5d4d54"
+  ],
+  "selected_notes": [
+    {
+      "seq": 7,
+      "id": "mem_3cb5f4f66aec4633874050182d5d4d54",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-905\n- group_size: 5\n\n当批次在中断上传后被保留时，释放该批次进行处理需满足以下条件：\n\n1. 如果稳定批次标识符在处理记录中不存在，并且已完成的预检记录显示没有工作人员接受该批次，则可以直接释放批次进行处理。\n\n2. 否则，在释放批次之前必须先调整处理记录。\n\n这两条规则适用于相同的情况，但第二条规则没有包含第一个规则中的所有条件。因此，保留两条规则以确保完整性和准确性。"
+      },
+      "content_hash": "25a985d31bbfc9f7b3f3e654f8ae04c3d32c1d126667dcea6708c67b20abc6d9",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:48:03.367907+00:00",
+      "parents": [
+        "mem_a1284784817641d78f2892d27d03e401",
+        "mem_3b2ab550b48e4ddebe8a3d49b0685304"
+      ],
+      "source_ids": [
+        "src_1da2804f875e4abeb17b1a3604f98920",
+        "src_3f77a71c73b44b79b0e324a304cc52fe",
+        "src_b804f99d60544e7f938cf1d2fe81c8db"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_0bdd1a88a8014dfda1a9278b80db596c",
+    "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-905\",\n    \"group_size\": 5\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_cf7673541ed842958da1abbaf4df97af",
+        "detail": "mem_502ead766218447f99c31d013dee640c"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_cf7673541ed842958da1abbaf4df97af",
+        "detail": "src_b804f99d60544e7f938cf1d2fe81c8db"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_a1284784817641d78f2892d27d03e401",
+        "detail": "mem_502ead766218447f99c31d013dee640c"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_a1284784817641d78f2892d27d03e401",
+        "detail": "src_b804f99d60544e7f938cf1d2fe81c8db"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_3cb5f4f66aec4633874050182d5d4d54",
+        "detail": "mem_502ead766218447f99c31d013dee640c"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_3cb5f4f66aec4633874050182d5d4d54",
+        "detail": "src_b804f99d60544e7f938cf1d2fe81c8db"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_0bdd1a88a8014dfda1a9278b80db596c",
+        "detail": "mem_502ead766218447f99c31d013dee640c"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_0bdd1a88a8014dfda1a9278b80db596c",
+        "detail": "src_b804f99d60544e7f938cf1d2fe81c8db"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_0bdd1a88a8014dfda1a9278b80db596c",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_a1284784817641d78f2892d27d03e401",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_3cb5f4f66aec4633874050182d5d4d54",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_cf7673541ed842958da1abbaf4df97af",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.2301330000627786,
+  "new_calls": [
+    {
+      "id": "call_d6d7a2c0268c4c8b98dd60575f9c267a",
+      "status": "committed",
+      "request_sha256": "ac630a74a77fed24858dad191c30cc14137a5cc6a2184dcf4add45371bf185a0",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 578,
+        "total_tokens": 622
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 151552,
+  "protocol_checks_passed": true
+}

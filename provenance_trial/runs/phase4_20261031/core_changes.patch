@@ -1,0 +1,391 @@
+--- phase3/memory_store.py
++++ current/memory_store.py
+@@ -21,6 +21,11 @@
+ 
+ def checksum(value):
+     return hashlib.sha256(encode(value).encode("utf-8")).hexdigest()
++
++
++def evidence_text(inputs):
++    """Lossless representation of the actual admitted original source contents."""
++    return "\n\n".join("SOURCE " + item["id"] + "\n" + encode(item["content"]) for item in inputs)
+ 
+ 
+ def now():
+@@ -100,6 +105,10 @@
+             created_at TEXT NOT NULL, finished_at TEXT
+         );
+         """)
++        # Nullable on historical databases; normal reads retain their old policy.
++        if "repair_target" not in {r[1] for r in self.db.execute("PRAGMA table_info(read_batches)")}:
++            self.db.execute("ALTER TABLE read_batches ADD COLUMN repair_target TEXT REFERENCES memories(id)")
++        self._repair_target = None
+         from risk_ledger import install_schema
+         install_schema(self.db)
+ 
+@@ -145,6 +154,8 @@
+ 
+     def _assert_usable(self, memory_id):
+         self._row(memory_id)
++        if self._repair_target:
++            self._assert_repair_input(memory_id, self._repair_target)
+         for row in self._ancestors(memory_id):
+             if row["status"] != "active":
+                 raise MemoryUnavailable(f"Inactive memory in lineage: {row['id']} ({row['status']})")
+@@ -156,7 +167,41 @@
+                 if source is None or source["revoked_at"]:
+                     raise MemoryUnavailable(f"Source revoked: {row['source_id']}")
+         from risk_ledger import RiskLedger
+-        RiskLedger(self).guard_locked(memory_id)
++        RiskLedger(self).guard_locked(memory_id, include_capacity=not bool(self._repair_target))
++
++    def _assert_repair_input(self, memory_id, target):
++        if self._row(target)["status"] != "quarantined":
++            raise MemoryUnavailable("Repair target must still be quarantined")
++        allowed = {r["id"] for r in self._ancestors(target)} - {target}
++        candidate, seen = memory_id, set()
++        while candidate not in allowed:
++            if candidate in seen:
++                raise MemoryUnavailable("Replacement cycle in repair inputs")
++            seen.add(candidate)
++            candidate = self._row(candidate)["replaces"]
++            if not candidate:
++                raise MemoryUnavailable("Repair input is outside the target's recorded ancestry")
++
++    @contextmanager
++    def _repairing(self, target):
++        previous = self._repair_target
++        self._repair_target = target
++        try:
++            yield
++        finally:
++            self._repair_target = previous
++
++    def raw_ancestors(self, memory_ids):
++        """Return only gate-admitted original inputs, never inactive historical text."""
++        roots = {}
++        for mid in memory_ids:
++            for row in self._ancestors(mid):
++                if row["kind"] == "source":
++                    try:
++                        roots[row["id"]] = self.get(row["id"])
++                    except MemoryUnavailable:
++                        continue
++        return list(roots.values())
+ 
+     def _decode(self, row):
+         value = dict(row)
+@@ -250,14 +295,21 @@
+             except MemoryUnavailable as exc:
+                 rejection = str(exc)
+             else:
+-                self.db.execute("INSERT INTO read_batches VALUES(?,?,?,?,?,?)",
+-                                (bid, purpose, encode(snapshot), checksum(snapshot), "pending", now()))
++                self.db.execute("INSERT INTO read_batches(id,purpose,snapshot,snapshot_hash,status,created_at,repair_target) VALUES(?,?,?,?,?,?,?)",
++                                (bid, purpose, encode(snapshot), checksum(snapshot), "pending", now(), self._repair_target))
+                 self.audit("read_started", {"batch_id": bid, "input_ids": ids,
+-                                            "snapshot_hash": checksum(snapshot), "purpose": purpose})
++                    "snapshot_hash": checksum(snapshot), "purpose": purpose, "repair_target": self._repair_target})
+                 from risk_ledger import RiskLedger
+                 RiskLedger(self).read_locked(ids, "begin_read")
+                 if self.db.execute("SELECT status FROM read_batches WHERE id=?", (bid,)).fetchone()[0] != "pending":
+                     rejection = "Risk threshold reached by this read; batch rejected before model execution"
++                else:
++                    try:
++                        for mid in ids:
++                            self._assert_usable(mid)
++                    except MemoryUnavailable as exc:
++                        rejection = str(exc)
++                        self.db.execute("UPDATE read_batches SET status='rejected' WHERE id=?", (bid,))
+         if rejection:
+             raise MemoryUnavailable(rejection)
+         return {"batch_id": bid, "inputs": copy.deepcopy(snapshot)}
+@@ -276,10 +328,16 @@
+             try:
+                 if checksum(snapshot) != batch["snapshot_hash"]:
+                     raise MemoryUnavailable("Read snapshot hash mismatch")
+-                for item in snapshot:
+-                    self._assert_usable(item["id"])
+-                    if self._row(item["id"])["content_hash"] != item["content_hash"]:
+-                        raise MemoryUnavailable("Input changed after read")
++                with self._repairing(batch["repair_target"]):
++                    for item in snapshot:
++                        self._assert_usable(item["id"])
++                        if self._row(item["id"])["content_hash"] != item["content_hash"]:
++                            raise MemoryUnavailable("Input changed after read")
++                if batch["repair_target"] and replaces != batch["repair_target"]:
++                    raise MemoryUnavailable("Repair output must replace its declared target")
++                if recipe == 'raw_evidence_v1' and (content != {'text': evidence_text(snapshot)} or
++                        any(self._row(i['id'])['kind'] != 'source' for i in snapshot)):
++                    raise MemoryUnavailable('Evidence fallback must exactly preserve admitted original sources')
+                 if replaces and self._row(replaces)["status"] != "quarantined":
+                     raise MemoryUnavailable("Only quarantined memories may be replaced")
+                 if recipe in ("llm_summary_v1", "llm_task_v1"):
+@@ -326,6 +384,11 @@
+                                 (receipt["batch_id"],))
+                 self.audit("merge_failed", {"batch_id": receipt["batch_id"]})
+             raise
++
++    def derive_evidence(self, memory_ids, kind="summary", replaces=None):
++        receipt = self.begin_read(memory_ids, purpose="raw_evidence_v1")
++        return self.commit_derivation(receipt["batch_id"], {"text": evidence_text(receipt["inputs"])},
++            kind=kind, recipe="raw_evidence_v1", replaces=replaces)
+ 
+     def revoke(self, *, memory_id=None, source_id=None, reason):
+         if bool(memory_id) == bool(source_id):
+@@ -377,33 +440,38 @@
+         for old in self.descendants(root_id):
+             if old["status"] != "quarantined":
+                 continue
+-            if old["recipe"] != "merge_facts_v1" and old["recipe"] not in builders:
++            if old["recipe"] not in ("merge_facts_v1", "raw_evidence_v1") and old["recipe"] not in builders:
+                 skipped.append({"id": old["id"], "reason": "unsupported_recipe"})
+                 continue
+-            parents, omitted = [], []
+-            for pid in old["parents"]:
+-                candidate = replacements.get(pid, pid)
++            with self._repairing(old["id"]):
++                parents, omitted = [], []
++                for pid in old["parents"]:
++                    candidate = replacements.get(pid, pid)
++                    try:
++                        self.get(candidate)
++                    except MemoryUnavailable:
++                        omitted.append(pid)
++                    else:
++                        parents.append(candidate)
++                if not parents:
++                    skipped.append({"id": old["id"], "reason": "no_usable_inputs"})
++                    continue
+                 try:
+-                    self.get(candidate)
+-                except MemoryUnavailable:
+-                    omitted.append(pid)
++                    if old["recipe"] == "merge_facts_v1":
++                        mid = self.derive_merge(parents, kind=old["kind"], replaces=old["id"])
++                    elif old["recipe"] == "raw_evidence_v1":
++                        raw = self.raw_ancestors(parents)
++                        mid = self.derive_evidence([r["id"] for r in raw], kind=old["kind"], replaces=old["id"])
++                    else:
++                        mid = builders[old["recipe"]](parents, old["kind"], old["id"])
++                except (MemoryUnavailable, ValueError, OSError, RuntimeError) as exc:
++                    skipped.append({"id": old["id"], "reason": str(exc)})
+                 else:
+-                    parents.append(candidate)
+-            if not parents:
+-                skipped.append({"id": old["id"], "reason": "no_usable_inputs"})
+-                continue
+-            try:
+-                if old["recipe"] == "merge_facts_v1":
+-                    mid = self.derive_merge(parents, kind=old["kind"], replaces=old["id"])
+-                else:
+-                    mid = builders[old["recipe"]](parents, old["kind"], old["id"])
+-            except (MemoryUnavailable, ValueError, OSError, RuntimeError) as exc:
+-                skipped.append({"id": old["id"], "reason": str(exc)})
+-            else:
+-                replacements[old["id"]] = mid
+-                with self.transaction():
+-                    self.audit("rebuilt", {"old_id": old["id"], "new_id": mid,
+-                                           "input_ids": parents, "omitted_parent_ids": omitted})
++                    replacements[old["id"]] = mid
++                    with self.transaction():
++                        self.audit("rebuilt", {"old_id": old["id"], "new_id": mid,
++                            "input_ids": self.inspect(mid)["parents"], "omitted_parent_ids": omitted,
++                            "read_policy": "recorded_ancestry_without_capacity; holds_and_revocations_enforced"})
+         result = {"replacements": replacements, "skipped": skipped}
+         with self.transaction():
+             self.audit("rebuild_finished", {"root_id": root_id, **result})
+--- phase3/llm_bridge.py
++++ current/llm_bridge.py
+@@ -1,6 +1,7 @@
+ """Recorded stateless HTTP model calls, bound to controlled memory reads/writes."""
+ import json
+ import os
++import re
+ import urllib.error
+ import urllib.parse
+ import urllib.request
+@@ -107,10 +108,16 @@
+ 
+ class TaskClient(ModelClient):
+     """Non-interactive task decisions; questions/schema are logged, gold labels are not sent."""
+-    def __init__(self, question, fields, *args, **kwargs):
++    def __init__(self, question, fields, *args, choices=None, **kwargs):
+         super().__init__(*args, **kwargs)
+         self.question, self.fields = question, fields
+         self.output_schema = task_output_schema(fields)
++        self.choices = dict(choices) if choices else None
++        if self.choices:
++            if fields['decision'] != {'action': 'string or null'} or any(
++                type(k) is not str or type(v) is not str for k, v in self.choices.items()):
++                raise ValueError('Choices require string labels/text and decision.action')
++            self.output_schema['properties']['decision']['properties']['action']['enum'] = list(self.choices) + [None]
+ 
+     def request(self, inputs):
+         result = super().request(inputs)
+@@ -126,6 +133,11 @@
+             "decision 是模拟决策，不执行任何工具。")
+         result["messages"][1]["content"] = encode({"operation": "answer_task", "task": self.question,
+                                                    "fields": self.fields, "inputs": inputs})
++        if self.choices:
++            result['messages'][0]['content'] += ' decision.action 只填公开选项标签或 null，不填选项文字或解释。'
++            user = json.loads(result['messages'][1]['content'])
++            user['choices'] = self.choices
++            result['messages'][1]['content'] = encode(user)
+         # Constrain shape/types only: no enum, default, expected value or case label.
+         result["response_format"] = {"type": "json_schema", "json_schema": {
+             "name": "memory_task", "strict": True, "schema": self.output_schema}}
+@@ -144,6 +156,8 @@
+                 value = data[group][key]
+                 if value is not None and type(value) is not types[description]:
+                     raise ValueError("Task response has incorrect type for " + group + "." + key)
++        if self.choices and data['decision']['action'] is not None and data['decision']['action'] not in self.choices:
++            raise ValueError('Action must be a public choice label or null')
+ 
+ 
+ def task_output_schema(fields):
+@@ -164,6 +178,58 @@
+     return generate_memory(store, client, memory_ids, kind="note", recipe="llm_task_v1")
+ 
+ 
+-def builders_for(store, client):
+-    return {"llm_summary_v1": lambda parents, kind, replaces:
+-            summarize_memory(store, client, parents, kind=kind, replaces=replaces)}
++class EvidenceMissing(ValueError):
++    pass
++
++
++def evidence_present(text, field, value):
++    """Literal field/value coverage only; not an entailment or negation checker."""
++    pattern = (r'(?<![\w])' + re.escape(field) + r'[\s\"\']*'
++               r'(?:[:=：]|\bis\b|为|是)[\s\"\']*' + re.escape(str(value)) + r'(?![\w])')
++    return bool(re.search(pattern, text, re.IGNORECASE))
++
++
++def builders_for(store, client, required_evidence=(), check_evidence=True):
++    """Check grounded field coverage; structured original facts are automatic.
++
++    Missing coverage keeps the failed response and falls back to separately read
++    original evidence. This does not verify arbitrary natural-language meaning.
++    """
++    def build(parents, kind, replaces):
++        if not check_evidence:
++            return summarize_memory(store, client, parents, kind=kind, replaces=replaces)
++        raw = store.raw_ancestors(parents)
++        by_id = {r['id']: r for r in raw}
++        requirements = []
++        for item in raw:
++            for field, value in item['content'].get('facts', {}).items():
++                requirements.append({'memory_id': item['id'], 'field': field, 'value': value})
++        for spec in required_evidence:
++            if spec['memory_id'] not in by_id:
++                continue
++            source = by_id[spec['memory_id']]['content']
++            if not (source.get('facts', {}).get(spec['field']) == str(spec['value']) or evidence_present(
++                    source.get('text', ''), spec['field'], spec['value'])):
++                raise ValueError('Evidence requirement is not grounded in its admitted original source')
++            requirements.append(dict(spec))
++        class CheckedClient:
++            def __getattr__(self, name):
++                return getattr(client, name)
++            def validate_text(self, text):
++                client.validate_text(text)
++                missing = [r for r in requirements if not evidence_present(text, r['field'], r['value'])]
++                store.audit('summary_evidence_checked', {'replaces': replaces,
++                    'requirements': requirements, 'missing': missing, 'check': 'literal_field_value_v1'})
++                if missing:
++                    raise EvidenceMissing('Required source-grounded field/value evidence was omitted')
++        try:
++            return summarize_memory(store, CheckedClient(), parents, kind=kind, replaces=replaces)
++        except EvidenceMissing:
++            current = store.raw_ancestors(parents)
++            if not set(by_id).issubset({r['id'] for r in current}):
++                raise StaleRead('Original evidence became unavailable before fallback')
++            mid = store.derive_evidence([r['id'] for r in current], kind=kind, replaces=replaces)
++            store.audit('summary_evidence_fallback', {'old_id': replaces, 'new_id': mid,
++                'reason': 'required_evidence_missing', 'source_ids': [r['id'] for r in current]})
++            return mid
++    return {'llm_summary_v1': build}
+--- phase3/verifier.py
++++ current/verifier.py
+@@ -127,6 +127,15 @@
+             if mid not in memories:
+                 fail("read_missing_memory", bid, mid)
+                 continue
++            target = batch.get('repair_target')
++            if target:
++                allowed = lineage.get(target, set()) - {target}
++                candidate, seen = mid, set()
++                while candidate not in allowed and candidate in memories and candidate not in seen:
++                    seen.add(candidate)
++                    candidate = memories[candidate].get('replaces')
++                if candidate not in allowed:
++                    fail('repair_read_outside_ancestry', bid, mid)
+             if sha(item.get("content")) != item.get("content_hash") or item.get("content_hash") != memories[mid]["content_hash"]:
+                 fail("read_content_binding", bid, mid)
+             if batch["status"] == "pending" and any(
+@@ -147,6 +156,8 @@
+                 if change["id"] not in memories:
+                     fail("audit_missing_memory", change["id"], "Revoked historical object is missing")
+                 first_revoked.setdefault(change["id"], event["seq"])
++        elif event['operation'] == 'read_started' and payload.get('repair_target') != batches.get(payload.get('batch_id'), {}).get('repair_target'):
++            fail('repair_read_audit_binding', payload.get('batch_id'), 'Repair target differs from the recorded read event')
+         elif event["operation"] == "derivation_committed":
+             mid, bid = payload.get("memory_id"), payload.get("batch_id")
+             commits[mid].append(payload)
+@@ -163,6 +174,15 @@
+                 fail("commit_output_hash", mid, "Audit/output mismatch")
+             if payload.get("replaces") != memories[mid]["replaces"]:
+                 fail("replacement_binding", mid, "Audit/replacement mismatch")
++            if batches[bid].get('repair_target') and memories[mid]['replaces'] != batches[bid]['repair_target']:
++                fail('repair_target_binding', mid, 'Repair output must replace its declared target')
++            if memories[mid]['recipe'] == 'raw_evidence_v1':
++                expected_text = '\n\n'.join('SOURCE ' + i['id'] + '\n' + json.dumps(
++                    i['content'], ensure_ascii=False, sort_keys=True, separators=(',', ':')) for i in snapshots.get(bid, []))
++                if json.loads(memories[mid]['content']).get('text') != expected_text:
++                    fail('raw_evidence_content_binding', mid, 'Fallback differs from admitted original source contents')
++                if any(memories[p]['kind'] != 'source' for p in expected):
++                    fail('raw_evidence_not_original', mid, 'Fallback must read original source nodes')
+             for pid in expected:
+                 for ancestor in lineage.get(pid, set()):
+                     if first_revoked.get(ancestor, event["seq"] + 1) < event["seq"]:
+--- phase3/risk_ledger.py
++++ current/risk_ledger.py
+@@ -270,13 +270,13 @@
+             self._require_run()
+             return self._assess_locked()
+ 
+-    def guard_locked(self, memory_id):
++    def guard_locked(self, memory_id, include_capacity=True):
+         assessment = self._assess_locked()
+         if assessment is None:
+             return
+         blocked_by = [p["flag_id"] for p in assessment["profiles"] if memory_id in p["held_active_ids"]]
+         reason = "lineage_hold" if blocked_by else (
+-            "outside_retrieval_capacity" if memory_id not in assessment["retrieval_pool_ids"] else None)
++            "outside_retrieval_capacity" if include_capacity and memory_id not in assessment["retrieval_pool_ids"] else None)
+         if reason:
+             self.store.audit("risk_access_denied", {"run_id": assessment["run_id"],
+                 "round_no": assessment["round_no"], "memory_id": memory_id,
+--- phase3/cli.py
++++ current/cli.py
+@@ -42,6 +42,7 @@
+     rebuild = commands.add_parser("rebuild")
+     rebuild.add_argument("--root", required=True, help="Memory ID, not source ID")
+     rebuild.add_argument("--llm", action="store_true", help="Enable recorded model-based rebuild")
++    rebuild.add_argument("--evidence", type=Path, help="JSON list of grounded memory_id/field/value requirements (with --llm)")
+     rebuild.add_argument("--endpoint", default="http://127.0.0.1:8765/v1/chat/completions")
+     rebuild.add_argument("--model", default="memrevoke-qwen2.5-7b-q4_k_m")
+     verify = commands.add_parser("verify")
+@@ -140,7 +141,10 @@
+             builders = None
+             if args.llm:
+                 from llm_bridge import ModelClient, builders_for
+-                builders = builders_for(store, ModelClient(args.endpoint, args.model))
++                required = json.loads(args.evidence.read_text(encoding='utf-8-sig')) if args.evidence else []
++                builders = builders_for(store, ModelClient(args.endpoint, args.model), required_evidence=required)
++            elif args.evidence:
++                raise ValueError('--evidence requires --llm')
+             result = store.rebuild(args.root, builders=builders)
+         elif args.command == "audit":
+             result = store.export()["audit"]

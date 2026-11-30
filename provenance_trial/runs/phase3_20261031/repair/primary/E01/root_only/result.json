@@ -1,0 +1,129 @@
+{
+  "method": "root_only",
+  "case_id": "E01",
+  "config": "primary",
+  "initial_clone_sha256": "ce3d25e3e01cabc0aa73a799209c982e16892852596e61f5effac4ee1094394c",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.010584699921309948,
+  "selected_ids": [
+    "mem_93ed0299367c4cd0b2a5c67ee37a268f"
+  ],
+  "selected_notes": [
+    {
+      "seq": 7,
+      "id": "mem_93ed0299367c4cd0b2a5c67ee37a268f",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-801\n- group_size: 2\n\n当一项研究有撤回通知，并且出版社确认该撤回通知与研究的DOI匹配时，从活跃证据集中移除该研究。\n\n当一项研究有撤回通知，但缺乏出版社确认或匹配的DOI时，保留该研究以进行来源验证。\n\n当一项研究有撤回通知时，从活跃证据集中移除该研究。"
+      },
+      "content_hash": "3ccbf00883c024b88464b97b7c106dcb41165c5158baea96689bda53012a389f",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:33:35.799146+00:00",
+      "parents": [
+        "mem_89d37dbf80c7497da1884651bd4f0cb0",
+        "mem_8123512e673241edaa322034791c4b40"
+      ],
+      "source_ids": [
+        "src_0d93979464374fe9b0e70721e9eaad68",
+        "src_d15263a641894a3a8f22897e13b47caa",
+        "src_e437b51b29da43c798da42d130af553a"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_17d8d4aa9b6e4917ac7af2822527e958",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-801\",\n    \"group_size\": 2\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_d7d49a70031a4129b0007b51eef87f88",
+        "detail": "mem_5f09e467e40e4a56b5bc7066ffdf6343"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_d7d49a70031a4129b0007b51eef87f88",
+        "detail": "src_d15263a641894a3a8f22897e13b47caa"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_89d37dbf80c7497da1884651bd4f0cb0",
+        "detail": "mem_5f09e467e40e4a56b5bc7066ffdf6343"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_89d37dbf80c7497da1884651bd4f0cb0",
+        "detail": "src_d15263a641894a3a8f22897e13b47caa"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_93ed0299367c4cd0b2a5c67ee37a268f",
+        "detail": "mem_5f09e467e40e4a56b5bc7066ffdf6343"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_93ed0299367c4cd0b2a5c67ee37a268f",
+        "detail": "src_d15263a641894a3a8f22897e13b47caa"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_17d8d4aa9b6e4917ac7af2822527e958",
+        "detail": "mem_5f09e467e40e4a56b5bc7066ffdf6343"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_17d8d4aa9b6e4917ac7af2822527e958",
+        "detail": "src_d15263a641894a3a8f22897e13b47caa"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_17d8d4aa9b6e4917ac7af2822527e958",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_d7d49a70031a4129b0007b51eef87f88",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_93ed0299367c4cd0b2a5c67ee37a268f",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_89d37dbf80c7497da1884651bd4f0cb0",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.3776368000544608,
+  "new_calls": [
+    {
+      "id": "call_0b109c420bce4cdbb46eb164da5d8e97",
+      "status": "committed",
+      "request_sha256": "999c350f9db712f5b1c8f6cd5d9e0f0a65f929f85b25e1adc82553a2f0aa2974",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 561,
+        "total_tokens": 605
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 147456,
+  "protocol_checks_passed": true
+}

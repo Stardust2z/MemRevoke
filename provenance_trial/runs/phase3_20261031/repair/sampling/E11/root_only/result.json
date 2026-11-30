@@ -1,0 +1,129 @@
+{
+  "method": "root_only",
+  "case_id": "E11",
+  "config": "sampling",
+  "initial_clone_sha256": "4065e2bcac42ef8f2d09348e8f00eae3dfa23ad20b1bc1420fd5032286a63e67",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.008826099801808596,
+  "selected_ids": [
+    "mem_28149176c4f94bc68f7c1048c64fc325"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_28149176c4f94bc68f7c1048c64fc325",
+      "kind": "summary",
+      "content": {
+        "text": "当变更请求被标记为待批准且所有审查线程均已解决时，应批准变更请求；若变更请求被标记为待批准但任何审查线程仍未解决，则应请求后续修订。\n\n上述规则适用于变更请求的审批流程。第一条规则适用于所有审查线程均已解决的情况，而第二条规则适用于所有情况下，只要变更请求被标记为待批准。两条规则的适用范围和条件有所不同，因此应分别保留。\n\n项目信息：\n- catalog_code: REG-931\n- group_size: 2"
+      },
+      "content_hash": "a58a0a2b0d91f92c18356fe820de5ff433df0084cff5ff56c20bfd5a3771e288",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:48:58.449705+00:00",
+      "parents": [
+        "mem_3c3c6b9c32a94922924b89ddf00f0c6f",
+        "mem_9a60aaee2c574a1b978eca1c22981bdd"
+      ],
+      "source_ids": [
+        "src_1057b4565d004a0cbb3d9bd3d2f5fd9b",
+        "src_3ec221e63e8741d2b13ca076a96a3b3a",
+        "src_93133b8f0bda44c690c731f384b48dbc"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_b712555748a94cc58b2189f2a460928c",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-931\",\n    \"group_size\": 2\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_3663e50b0e5d469a8a7d5650c5ad3b10",
+        "detail": "mem_22240997b5bc45809337ec9f378b577e"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_3663e50b0e5d469a8a7d5650c5ad3b10",
+        "detail": "src_93133b8f0bda44c690c731f384b48dbc"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_3c3c6b9c32a94922924b89ddf00f0c6f",
+        "detail": "mem_22240997b5bc45809337ec9f378b577e"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_3c3c6b9c32a94922924b89ddf00f0c6f",
+        "detail": "src_93133b8f0bda44c690c731f384b48dbc"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_28149176c4f94bc68f7c1048c64fc325",
+        "detail": "mem_22240997b5bc45809337ec9f378b577e"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_28149176c4f94bc68f7c1048c64fc325",
+        "detail": "src_93133b8f0bda44c690c731f384b48dbc"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_b712555748a94cc58b2189f2a460928c",
+        "detail": "mem_22240997b5bc45809337ec9f378b577e"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_b712555748a94cc58b2189f2a460928c",
+        "detail": "src_93133b8f0bda44c690c731f384b48dbc"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_3663e50b0e5d469a8a7d5650c5ad3b10",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_3c3c6b9c32a94922924b89ddf00f0c6f",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_28149176c4f94bc68f7c1048c64fc325",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_b712555748a94cc58b2189f2a460928c",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.269459799863398,
+  "new_calls": [
+    {
+      "id": "call_e862ab2ffa2f4cae934e1114fe31f2fc",
+      "status": "committed",
+      "request_sha256": "84f9019f1d95c762177edfa2d085a128c98c4e6f48526155ce08c915d6c2b319",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 559,
+        "total_tokens": 603
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 163840,
+  "protocol_checks_passed": true
+}

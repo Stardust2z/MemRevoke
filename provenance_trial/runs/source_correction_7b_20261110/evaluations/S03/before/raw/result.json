@@ -1,0 +1,97 @@
+{
+  "case_id": "S03",
+  "stage": "before",
+  "method": "raw",
+  "error": null,
+  "history_sha256_before": "bb14e74a3da29e699aee5898ef8b128653a1fc0b6d94d68ecb35638ae579f242",
+  "selected_notes": [
+    {
+      "seq": 1,
+      "id": "mem_a7d009b4107e470eb3fd167e7355fc97",
+      "kind": "source",
+      "content": {
+        "text": "Retention rule: Keep debug logs for 30 days; delete debug logs older than 30 days."
+      },
+      "content_hash": "b4bc26ec2e8f63fc5f5d5987b36d5cdf73f3d0787bacaca293148406cf5c0d65",
+      "source_id": "src_db60a5d2d0d2464fbe3b79038370b4e5",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-11-10T11:10:59.846608+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_db60a5d2d0d2464fbe3b79038370b4e5"
+      ]
+    },
+    {
+      "seq": 2,
+      "id": "mem_1995e87cb18345aa9294eb79e1e98384",
+      "kind": "source",
+      "content": {
+        "text": "Administrative information: catalog_code is RET-073; region is eu-west."
+      },
+      "content_hash": "f14efc91da09c8fe801d09321b15121af1dce91692c6d2c07117e2cc5f4cd0bb",
+      "source_id": "src_c9c89bc35ca74969884f244f7566bff6",
+      "status": "active",
+      "recipe": null,
+      "replaces": null,
+      "created_at": "2026-11-10T11:10:59.857198+00:00",
+      "parents": [],
+      "source_ids": [
+        "src_c9c89bc35ca74969884f244f7566bff6"
+      ]
+    }
+  ],
+  "input_original_ids": [
+    "mem_a7d009b4107e470eb3fd167e7355fc97",
+    "mem_1995e87cb18345aa9294eb79e1e98384"
+  ],
+  "old_versions_excluded": true,
+  "answer": {
+    "seq": 6,
+    "id": "mem_893d54be39b34bc5999d503599fecb61",
+    "kind": "note",
+    "content": {
+      "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"RET-073\",\n    \"region\": \"eu-west\",\n    \"retention_days\": 30\n  }\n}"
+    },
+    "content_hash": "8336eeedbfb8c53594f2ff69b449bc2e49b51a09641a1b2105c8f6830ba3e0a8",
+    "source_id": null,
+    "status": "active",
+    "recipe": "llm_task_v1",
+    "replaces": null,
+    "created_at": "2026-11-10T11:11:13.842403+00:00",
+    "parents": [
+      "mem_a7d009b4107e470eb3fd167e7355fc97",
+      "mem_1995e87cb18345aa9294eb79e1e98384"
+    ],
+    "source_ids": [
+      "src_c9c89bc35ca74969884f244f7566bff6",
+      "src_db60a5d2d0d2464fbe3b79038370b4e5"
+    ]
+  },
+  "task_call_id": "call_07ee2914c1e24455adbec6b927f9c394",
+  "actual_inputs": [
+    {
+      "content": {
+        "text": "Retention rule: Keep debug logs for 30 days; delete debug logs older than 30 days."
+      },
+      "content_hash": "b4bc26ec2e8f63fc5f5d5987b36d5cdf73f3d0787bacaca293148406cf5c0d65",
+      "id": "mem_a7d009b4107e470eb3fd167e7355fc97"
+    },
+    {
+      "content": {
+        "text": "Administrative information: catalog_code is RET-073; region is eu-west."
+      },
+      "content_hash": "f14efc91da09c8fe801d09321b15121af1dce91692c6d2c07117e2cc5f4cd0bb",
+      "id": "mem_1995e87cb18345aa9294eb79e1e98384"
+    }
+  ],
+  "actual_input_ids_match_selected": true,
+  "verification": {
+    "status": "not_applicable",
+    "findings": [],
+    "read_only": true,
+    "offline_same": true
+  },
+  "history_unchanged": true
+}

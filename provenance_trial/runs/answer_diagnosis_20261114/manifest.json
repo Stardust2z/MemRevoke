@@ -1,0 +1,22 @@
+{
+  "endpoint": "http://127.0.0.1:8774/v1/chat/completions",
+  "requests_sha256": "b5b9d879c05b1bc61d63ae36228693d72446e13476f3673a62c696597da41f61",
+  "gold_sha256": "baaa388131675983d9b989fcd6109180c9f19cb990bb8c271398f10decf744ff",
+  "historical_db_sha256": {
+    "S02": "ae56d3ca44fecd8c7bf5ac6f50e45a35dc7eaaae503c35356193fd76fda40712",
+    "S04": "290e5e87153d4fca888976762186b921376eaa96c56e93ff964206baf2993bde"
+  },
+  "planned_calls": 16,
+  "scope": "Exploratory paired diagnosis on two known failures; not independent efficacy evaluation",
+  "output_policy": "No memory commits. Modified inputs are experimental representations only.",
+  "variants": {
+    "baseline": "Exact historical request",
+    "raw_sources": "Two original source objects, same rule/admin words and order",
+    "plain_view": "Same one-view structure, remove inner JSON text wrapping; recompute view content hash",
+    "no_outer_metadata": "Remove view ID/hash from model inputs, retain content",
+    "no_schema": "Remove server response_format constraint, retain prompt, task, fields and choices; still validate response offline",
+    "decision_only": "Remove requested fact fields, keep empty facts object and original question; reduced output workload",
+    "explicit_choice_question": "Replace yes/no question with neutral option-selection question; same rule, scenario and choices",
+    "baseline_repeat": "Exact request repeated after variants to check deterministic repeatability"
+  }
+}

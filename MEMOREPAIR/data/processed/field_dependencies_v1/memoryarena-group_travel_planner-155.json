@@ -1,0 +1,159 @@
+{
+  "schema": "artifact-writes/1",
+  "writes": [
+    {
+      "ref": "base.1.dinner@1",
+      "key": "base.1.dinner",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/base_person/daily_plans/0/dinner",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Madly Bangalee, Milwaukee"
+    },
+    {
+      "ref": "base.1.accommodation@1",
+      "key": "base.1.accommodation",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/base_person/daily_plans/0/accommodation",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Affordable bedroom in the East Village!, Milwaukee"
+    },
+    {
+      "ref": "base.2.breakfast@1",
+      "key": "base.2.breakfast",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/base_person/daily_plans/1/breakfast",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Cake O Frost, Milwaukee"
+    },
+    {
+      "ref": "base.2.lunch@1",
+      "key": "base.2.lunch",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/base_person/daily_plans/1/lunch",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Welcome Fast Food & Parantha, Milwaukee"
+    },
+    {
+      "ref": "base.2.dinner@1",
+      "key": "base.2.dinner",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/base_person/daily_plans/1/dinner",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Shawarma King's, Milwaukee"
+    },
+    {
+      "ref": "base.2.accommodation@1",
+      "key": "base.2.accommodation",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/base_person/daily_plans/1/accommodation",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Affordable bedroom in the East Village!, Milwaukee"
+    },
+    {
+      "ref": "base.3.breakfast@1",
+      "key": "base.3.breakfast",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/base_person/daily_plans/2/breakfast",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Cool Basil, Milwaukee"
+    },
+    {
+      "ref": "turn2.line2@1",
+      "key": "turn2.line2",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/questions/2 (line 3)",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "For dinner on the first day, I'd like to join Julia."
+    },
+    {
+      "ref": "plan.Logan.1.dinner@1",
+      "key": "plan.Logan.1.dinner",
+      "revision": 1,
+      "kind": "cache",
+      "operation": "execute explicit join",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/questions/2 (line 3)",
+      "mode": "program",
+      "reads": [
+        {
+          "source": "turn2.line2@1",
+          "path": "",
+          "target": "/value",
+          "sha256": "5abbac669759387b476a46ed1939731f5914240db639cb50ad0a4f7dc279a476"
+        },
+        {
+          "source": "base.1.dinner@1",
+          "path": "",
+          "target": "/value",
+          "sha256": "78b00cc3b48d9ea08019175bb2ed19b0edf7a56476e2f8ceb55abc377352de8f"
+        }
+      ],
+      "context": [],
+      "groups": [],
+      "content": {
+        "value": "Madly Bangalee, Milwaukee"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "turn2.line2@1",
+      "path": "",
+      "target": "/value",
+      "sha256": "5abbac669759387b476a46ed1939731f5914240db639cb50ad0a4f7dc279a476",
+      "destination": "plan.Logan.1.dinner@1",
+      "evidence": "field_read",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/questions/2 (line 3)",
+      "operation": "execute explicit join"
+    },
+    {
+      "source": "base.1.dinner@1",
+      "path": "",
+      "target": "/value",
+      "sha256": "78b00cc3b48d9ea08019175bb2ed19b0edf7a56476e2f8ceb55abc377352de8f",
+      "destination": "plan.Logan.1.dinner@1",
+      "evidence": "field_read",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line155#/questions/2 (line 3)",
+      "operation": "execute explicit join"
+    }
+  ]
+}

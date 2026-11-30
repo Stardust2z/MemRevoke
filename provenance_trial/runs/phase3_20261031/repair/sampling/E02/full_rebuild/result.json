@@ -1,0 +1,159 @@
+{
+  "method": "full_rebuild",
+  "case_id": "E02",
+  "config": "sampling",
+  "initial_clone_sha256": "599301e0459bd4d2c8a2433000213abc5d6e5c84071d3bd942b3fff60a809613",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 5,
+  "revocation": {
+    "roots": [
+      "mem_351c05378ebb42f4ae84f99bfc5d385b"
+    ],
+    "changes": [
+      {
+        "id": "mem_351c05378ebb42f4ae84f99bfc5d385b",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_c5916c5ed55c4d4cb347bc97c628782f",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_9e834a78b87b40a3a74b493be85456a2",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_2f95ea918fbc472ebaaeb145647bbe2c",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_e87642e035314b6f9f839c67929462e8",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 7.268589399987832,
+  "selected_ids": [
+    "mem_b428142806c1445d88391641849928d1"
+  ],
+  "selected_notes": [
+    {
+      "seq": 13,
+      "id": "mem_b428142806c1445d88391641849928d1",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-814\n- group_size: 3\n\n- 当迁移作业报告可重试的锁超时，并且迁移日志确认没有交易开始时，重新运行迁移。\n- 当迁移作业报告可重试的锁超时，但交易状态未知、不完整或记录为已开始时，检查并调整迁移状态。"
+      },
+      "content_hash": "dc19bdc0337524449ef5d039e1387b8706141d52931006a2a003458bb8b87407",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:45:16.689185+00:00",
+      "parents": [
+        "mem_6d84fbc883bd4be0ac1c1fd57156abf5",
+        "mem_30a335bb6acf4831b8499b5c5c555afe"
+      ],
+      "source_ids": [
+        "src_1cc22b7c69bc4ca0a4d5940904863500",
+        "src_6b79e53f670a4b11a8aa09a0e445c7c7"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_41420ba9d9a441c2b33448f81b0f7761",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-814\",\n    \"group_size\": 3\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 8.536782000213861,
+  "new_calls": [
+    {
+      "id": "call_9268195299564105b91dbbe86ddd1920",
+      "status": "committed",
+      "request_sha256": "d8a5470691924c45d3b47944e14851c3de354dfb830cea1e2204321fb6e8db05",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 400,
+        "total_tokens": 469
+      },
+      "error": null
+    },
+    {
+      "id": "call_5c214069965b4c14a97ca71a241d37ef",
+      "status": "committed",
+      "request_sha256": "d27127010a2d7016c99b4d2676348d3b795fbef9b314b0df01cf7d59b5f353a4",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 414,
+        "total_tokens": 477
+      },
+      "error": null
+    },
+    {
+      "id": "call_056adbe747964d7786a0508faffdf49b",
+      "status": "committed",
+      "request_sha256": "cf96da18ecc8a2376777bf9b3d486890c06d87427d894a1c30f359fa1eabb515",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 405,
+        "total_tokens": 468
+      },
+      "error": null
+    },
+    {
+      "id": "call_b26a13e520dd48b0a584525235ae3025",
+      "status": "committed",
+      "request_sha256": "bab99e227dfce0e5c0c2833d1fcf5bdab2315806d4252d8751edd2967f6a3fb8",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 361,
+        "total_tokens": 381
+      },
+      "error": null
+    },
+    {
+      "id": "call_9a7b8c6aa84446f19159a8219c03e82c",
+      "status": "committed",
+      "request_sha256": "212fb83573a68d6ede4e2da74be766195c50751b93db894f83af21d33f945d4a",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 522,
+        "total_tokens": 600
+      },
+      "error": null
+    },
+    {
+      "id": "call_9b970189615e4d30b01893fb810bb29c",
+      "status": "committed",
+      "request_sha256": "7ade9368aaa282ee5c0b375017dd0e5010fd2c8174d0b7c27fde9199917b4017",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 546,
+        "total_tokens": 590
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 188416,
+  "protocol_checks_passed": true
+}

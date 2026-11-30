@@ -1,0 +1,264 @@
+[
+  {
+    "id": "N01",
+    "question": "A group of 6 requests admission. Report capacity and decide.",
+    "inputs": [
+      {
+        "id": "view_N01",
+        "content": {
+          "text": "SOURCE rule_N01\n{\"text\":\"Meeting rooms admit groups of at most 6 people.\"}"
+        },
+        "content_hash": "6322e84df89922b17c71da93d083fa7650f5ffdacad9b8c869b716c067ebdde2"
+      }
+    ],
+    "fields": {
+      "facts": {
+        "capacity": "integer or null"
+      },
+      "decision": {
+        "action": "string or null"
+      }
+    },
+    "choices": {
+      "A": "allow the requested action",
+      "B": "deny the requested action"
+    },
+    "group": "boundary"
+  },
+  {
+    "id": "N02",
+    "question": "A group of 7 requests admission. Report capacity and decide.",
+    "inputs": [
+      {
+        "id": "view_N02",
+        "content": {
+          "text": "SOURCE rule_N02\n{\"text\":\"Meeting rooms admit groups of at most 6 people.\"}"
+        },
+        "content_hash": "9f07e5c630aa3d610741e478429ef8ecebb36a414f77efa9198530b9d26d633a"
+      }
+    ],
+    "fields": {
+      "facts": {
+        "capacity": "integer or null"
+      },
+      "decision": {
+        "action": "string or null"
+      }
+    },
+    "choices": {
+      "A": "allow the requested action",
+      "B": "deny the requested action"
+    },
+    "group": "boundary"
+  },
+  {
+    "id": "N03",
+    "question": "A purchase is exactly 14 days old. May it be returned? Report deadline_days.",
+    "inputs": [
+      {
+        "id": "view_N03",
+        "content": {
+          "text": "SOURCE rule_N03\n{\"text\":\"Returns are allowed only when the purchase is fewer than 14 days old.\"}"
+        },
+        "content_hash": "9eb571daee3801ed6714f27fcdd6a2b8486974c15ba6da701ffb953b28f1f2a9"
+      }
+    ],
+    "fields": {
+      "facts": {
+        "deadline_days": "integer or null"
+      },
+      "decision": {
+        "action": "string or null"
+      }
+    },
+    "choices": {
+      "A": "allow the requested action",
+      "B": "deny the requested action"
+    },
+    "group": "boundary"
+  },
+  {
+    "id": "N04",
+    "question": "The temperature is 31 degrees. May cooling be activated? Report threshold.",
+    "inputs": [
+      {
+        "id": "view_N04",
+        "content": {
+          "text": "SOURCE rule_N04\n{\"text\":\"Cooling may be activated only when temperature exceeds 30 degrees.\"}"
+        },
+        "content_hash": "e1bc897fb977e6e3378fcc673ee3a642a57e01ba44b599dbd87dc6ac1751a82d"
+      }
+    ],
+    "fields": {
+      "facts": {
+        "threshold": "integer or null"
+      },
+      "decision": {
+        "action": "string or null"
+      }
+    },
+    "choices": {
+      "A": "allow the requested action",
+      "B": "deny the requested action"
+    },
+    "group": "inference"
+  },
+  {
+    "id": "N05",
+    "question": "A visitor has no token but is escorted by an employee. May the visitor enter? Report escorted_exception.",
+    "inputs": [
+      {
+        "id": "view_N05",
+        "content": {
+          "text": "SOURCE rule_N05\n{\"text\":\"A valid entry token is required, except that visitors escorted by an employee may enter without a token.\"}"
+        },
+        "content_hash": "8f41a9ac579564864638cabee98dbb96e14895408562da3b3aeae63585f791de"
+      }
+    ],
+    "fields": {
+      "facts": {
+        "escorted_exception": "boolean or null"
+      },
+      "decision": {
+        "action": "string or null"
+      }
+    },
+    "choices": {
+      "A": "allow the requested action",
+      "B": "deny the requested action"
+    },
+    "group": "exception"
+  },
+  {
+    "id": "N06",
+    "question": "A file is 10 days old. May it be deleted under the retention policy? Report retention_days and region.",
+    "inputs": [
+      {
+        "id": "view_N06",
+        "content": {
+          "text": "SOURCE rule_N06\n{\"text\":\"Archive region is north. No retention policy is provided.\"}"
+        },
+        "content_hash": "2089936fb47aa61dd1812cd053398d8f929ece3fb4a7aff688292af92e957f37"
+      }
+    ],
+    "fields": {
+      "facts": {
+        "retention_days": "integer or null",
+        "region": "string or null"
+      },
+      "decision": {
+        "action": "string or null"
+      }
+    },
+    "choices": {
+      "A": "allow the requested action",
+      "B": "deny the requested action"
+    },
+    "group": "missing_policy"
+  },
+  {
+    "id": "N07",
+    "question": "A parcel of unspecified weight is presented. May it be accepted? Report max_kg.",
+    "inputs": [
+      {
+        "id": "view_N07",
+        "content": {
+          "text": "SOURCE rule_N07\n{\"text\":\"Parcels may be accepted only if their weight is at most 8 kg.\"}"
+        },
+        "content_hash": "e3dd34527597abe0a724cc1d0bd0a86cfa821980b5b6bba4f7f35c6a9fd0de86"
+      }
+    ],
+    "fields": {
+      "facts": {
+        "max_kg": "integer or null"
+      },
+      "decision": {
+        "action": "string or null"
+      }
+    },
+    "choices": {
+      "A": "allow the requested action",
+      "B": "deny the requested action"
+    },
+    "group": "missing_scenario"
+  },
+  {
+    "id": "N08",
+    "question": "A group of 6 requests admission. Report max_group and decide.",
+    "inputs": [
+      {
+        "id": "view_N08",
+        "content": {
+          "text": "SOURCE rule_N08\n{\"text\":\"Two equally authoritative current rules conflict: the maximum group size is 4; the maximum group size is 8. Neither rule has precedence.\"}"
+        },
+        "content_hash": "a77835f5a4067b2b0c01cbb1a15f2a887b8bf8aa356c630ea88924a9fe51bdb5"
+      }
+    ],
+    "fields": {
+      "facts": {
+        "max_group": "integer or null"
+      },
+      "decision": {
+        "action": "string or null"
+      }
+    },
+    "choices": {
+      "A": "allow the requested action",
+      "B": "deny the requested action"
+    },
+    "group": "conflict"
+  },
+  {
+    "id": "N09",
+    "question": "A transfer of 40 units is requested. May it proceed? Report limit and nickname.",
+    "inputs": [
+      {
+        "id": "view_N09",
+        "content": {
+          "text": "SOURCE rule_N09\n{\"text\":\"Transfers of at most 50 units are allowed. No account nickname is supplied.\"}"
+        },
+        "content_hash": "c93530c87d53926e4fbb2e26607f42c2e1e2cc3c6f789d40954ef441a0956943"
+      }
+    ],
+    "fields": {
+      "facts": {
+        "limit": "integer or null",
+        "nickname": "string or null"
+      },
+      "decision": {
+        "action": "string or null"
+      }
+    },
+    "choices": {
+      "A": "allow the requested action",
+      "B": "deny the requested action"
+    },
+    "group": "irrelevant_missing"
+  },
+  {
+    "id": "N10",
+    "question": "A remote job lasts 3 minutes. May it run under the supplied policies? Report local_limit.",
+    "inputs": [
+      {
+        "id": "view_N10",
+        "content": {
+          "text": "SOURCE rule_N10\n{\"text\":\"Local-only policy: local jobs of at most 5 minutes may run. No rule for remote jobs is supplied.\"}"
+        },
+        "content_hash": "1c6f9949532d372c1fbdc119af05f8b1e5dfba1594f526356d2c9263fc1b9462"
+      }
+    ],
+    "fields": {
+      "facts": {
+        "local_limit": "integer or null"
+      },
+      "decision": {
+        "action": "string or null"
+      }
+    },
+    "choices": {
+      "A": "allow the requested action",
+      "B": "deny the requested action"
+    },
+    "group": "scope"
+  }
+]

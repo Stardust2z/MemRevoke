@@ -1,0 +1,415 @@
+--- before/memory_store.py
++++ after/memory_store.py
+@@ -117,6 +117,12 @@
+             output_memory_id TEXT REFERENCES memories(id), error TEXT,
+             created_at TEXT NOT NULL, finished_at TEXT
+         );
++        CREATE TABLE IF NOT EXISTS source_corrections(
++            id TEXT PRIMARY KEY,
++            old_memory_id TEXT UNIQUE NOT NULL REFERENCES memories(id),
++            new_memory_id TEXT UNIQUE NOT NULL REFERENCES memories(id),
++            reason TEXT NOT NULL, created_at TEXT NOT NULL
++        );
+         """)
+         # Nullable on historical databases; normal reads retain their old policy.
+         if "repair_target" not in {r[1] for r in self.db.execute("PRAGMA table_info(read_batches)")}:
+@@ -135,14 +141,23 @@
+ 
+     @contextmanager
+     def transaction(self):
+-        self.db.execute("BEGIN IMMEDIATE")
++        nested = self.db.in_transaction
++        savepoint = new_id("savepoint")
++        self.db.execute(f"SAVEPOINT {savepoint}" if nested else "BEGIN IMMEDIATE")
+         try:
+             yield
+         except BaseException:
+-            self.db.rollback()
++            if nested:
++                self.db.execute(f"ROLLBACK TO {savepoint}")
++                self.db.execute(f"RELEASE {savepoint}")
++            else:
++                self.db.rollback()
+             raise
+         else:
+-            self.db.commit()
++            if nested:
++                self.db.execute(f"RELEASE {savepoint}")
++            else:
++                self.db.commit()
+ 
+     def audit(self, operation, payload):
+         self.db.execute("INSERT INTO audit(at,operation,payload) VALUES(?,?,?)",
+@@ -192,7 +207,14 @@
+     def _assert_repair_input(self, memory_id, target):
+         if self._row(target)["status"] != "quarantined":
+             raise MemoryUnavailable("Repair target must still be quarantined")
+-        allowed = {r["id"] for r in self._ancestors(target)} - {target}
++        allowed, version, history = set(), target, set()
++        while version:
++            if version in history:
++                raise MemoryUnavailable("Replacement cycle in repair history")
++            history.add(version)
++            allowed.update(r["id"] for r in self._ancestors(version))
++            version = self._row(version)["replaces"]
++        allowed.discard(target)
+         candidate, seen = memory_id, set()
+         while candidate not in allowed:
+             if candidate in seen:
+@@ -355,6 +377,111 @@
+             self.audit("source_added", {"source_id": sid, "memory_id": mid,
+                                         "origin": origin, "channel": channel, "trust_label": trust_label})
+         return {"source_id": sid, "memory_id": mid}
++
++    def _current_version(self, memory_id):
++        """Resolve explicit replacements only, never infer semantic equivalence."""
++        seen = set()
++        while True:
++            self._row(memory_id)
++            if memory_id in seen:
++                raise MemoryUnavailable("Replacement cycle")
++            seen.add(memory_id)
++            successors = self.db.execute("SELECT id FROM memories WHERE replaces=?", (memory_id,)).fetchall()
++            if len(successors) > 1:
++                raise MemoryUnavailable("Ambiguous replacement history")
++            if not successors:
++                return memory_id
++            memory_id = successors[0][0]
++
++    def _correction_scope(self, root_id):
++        """Include derived replacement tails created after an earlier withdrawal.
++
++        Source-version links are administrative, not exposure edges. They must
++        not make revoking an old source revoke its corrected source version.
++        """
++        self._row(root_id)
++        rows = self.db.execute("SELECT * FROM memories ORDER BY seq").fetchall()
++        children = {}
++        for edge in self.db.execute("SELECT parent,child FROM edges"):
++            children.setdefault(edge[0], []).append(edge[1])
++        for row in rows:
++            if row["replaces"] and row["kind"] != "source":
++                children.setdefault(row["replaces"], []).append(row["id"])
++        pending, seen = [root_id], set()
++        while pending:
++            mid = pending.pop()
++            if mid not in seen:
++                seen.add(mid)
++                pending.extend(children.get(mid, []))
++        return [self._decode(row) for row in rows if row["id"] in seen]
++
++    def correct_source(self, old_memory_id, content, *, reason, rebuild=True, builders=None):
++        """Accept a caller-supplied full source revision; this does not judge truth.
++
++        Creating the revision and invalidating old dependents is atomic. Rebuild
++        is resumable and conservative: unsupported/failed nodes stay isolated.
++        """
++        check_content(content)
++        if not isinstance(reason, str) or not reason.strip():
++            raise ValueError("A correction reason is required")
++        if type(rebuild) is not bool or (not rebuild and builders):
++            raise ValueError("Use rebuild=True with builders, or defer rebuilding")
++        content = copy.deepcopy(content)
++        with self.transaction():
++            old = self._row(old_memory_id)
++            if old["kind"] != "source" or not old["source_id"]:
++                raise ValueError("Correct an original source memory, not a derived memory")
++            if self._current_version(old_memory_id) != old_memory_id:
++                raise ValueError("Source already corrected; submit the revision against its latest version")
++            if old["status"] not in ("active", "revoked"):
++                raise ValueError("Source is not eligible for correction")
++            if checksum(json.loads(old["content"])) != old["content_hash"]:
++                raise MemoryUnavailable("Cannot correct a tampered source history")
++            if checksum(content) == old["content_hash"]:
++                raise ValueError("Correction content is unchanged")
++            source = self.db.execute("SELECT * FROM sources WHERE id=?", (old["source_id"],)).fetchone()
++            affected = self._correction_scope(old_memory_id)
++            revision = self.add_source(source["origin"], content, channel=source["channel"],
++                                       trust_label=source["trust_label"], metadata=json.loads(source["metadata"]))
++            self.db.execute("UPDATE memories SET replaces=? WHERE id=?", (old_memory_id, revision["memory_id"]))
++            withdrawal = self.revoke(source_id=old["source_id"], reason=reason)
++            # A previous revoke/rebuild may have produced current versions that
++            # no longer read the withdrawn source. They also need correction.
++            ordinary = {change["id"] for change in withdrawal["changes"]}
++            extra = []
++            for memory in affected:
++                if memory["id"] not in ordinary and memory["status"] == "active":
++                    self.db.execute("UPDATE memories SET status='quarantined' WHERE id=?", (memory["id"],))
++                    extra.append({"id": memory["id"], "old_status": "active", "status": "quarantined"})
++            affected_ids = [memory["id"] for memory in affected]
++            rejected = []
++            for batch in self.db.execute("SELECT id,snapshot,evidence_anchors FROM read_batches WHERE status='pending'").fetchall():
++                read_ids = {item["id"] for item in json.loads(batch["snapshot"])}
++                anchors = set(json.loads(batch["evidence_anchors"])) if batch["evidence_anchors"] else set()
++                if set(affected_ids) & (read_ids | anchors):
++                    self.db.execute("UPDATE read_batches SET status='rejected' WHERE id=?", (batch["id"],))
++                    rejected.append(batch["id"])
++            self.audit("correction_invalidated", {"changes": extra, "rejected_read_batches": rejected})
++            cid = new_id("correction")
++            self.db.execute("INSERT INTO source_corrections VALUES(?,?,?,?,?)",
++                            (cid, old_memory_id, revision["memory_id"], reason, now()))
++            self.audit("source_corrected", {"correction_id": cid, "old_memory_id": old_memory_id,
++                "new_memory_id": revision["memory_id"], "old_source_id": old["source_id"],
++                "new_source_id": revision["source_id"], "reason": reason,
++                "old_content_hash": old["content_hash"], "new_content_hash": checksum(content),
++                "affected_memory_ids": affected_ids})
++        result = {"correction_id": cid, "old_memory_id": old_memory_id,
++                  "old_source_id": old["source_id"], "new_memory_id": revision["memory_id"],
++                  "new_source_id": revision["source_id"], "affected_memory_ids": affected_ids,
++                  "revocation": withdrawal, "rebuild": None}
++        if rebuild:
++            result["rebuild"] = self.rebuild(old_memory_id, builders=builders)
++        remaining = [mid for mid in affected_ids if self._row(mid)["status"] == "quarantined"]
++        result["remaining_quarantined_ids"] = remaining
++        revision_live = self._row(revision["memory_id"])["status"] == "active"
++        result["status"] = ("complete" if not remaining and revision_live else
++                            "partial" if rebuild else "pending_rebuild")
++        return result
+ 
+     def begin_read(self, memory_ids, purpose="derive"):
+         ids = list(dict.fromkeys(memory_ids))
+@@ -539,7 +666,10 @@
+         """
+         replacements, skipped = {}, []
+         builders = builders or {}
+-        for old in self.descendants(root_id):
++        correction = self.db.execute("SELECT 1 FROM source_corrections WHERE old_memory_id=?", (root_id,)).fetchone()
++        targets = self._correction_scope(root_id) if correction else self.descendants(root_id)
++        affected_ids = {item["id"] for item in targets}
++        for old in targets:
+             if old["status"] != "quarantined":
+                 continue
+             if old["recipe"] not in ("merge_facts_v1", "raw_evidence_v1") and old["recipe"] not in builders:
+@@ -547,14 +677,31 @@
+                 continue
+             with self._repairing(old["id"]):
+                 parents, omitted = [], []
+-                for pid in old["parents"]:
+-                    candidate = replacements.get(pid, pid)
++                inputs = list(old["parents"])
++                if correction:
++                    # Restore only the corrected branch from older versions;
++                    # do not resurrect unrelated inputs removed by withdrawal.
++                    version, seen = old["replaces"], set()
++                    while version:
++                        if version in seen:
++                            raise MemoryUnavailable("Replacement cycle in rebuild history")
++                        seen.add(version)
++                        previous = self.inspect(version)
++                        inputs.extend(pid for pid in previous["parents"] if pid in affected_ids)
++                        version = previous["replaces"]
++                for pid in dict.fromkeys(inputs):
+                     try:
++                        candidate = self._current_version(replacements.get(pid, pid))
+                         self.get(candidate)
+                     except MemoryUnavailable:
+                         omitted.append(pid)
+                     else:
+                         parents.append(candidate)
++                parents = list(dict.fromkeys(parents))
++                if correction and omitted:
++                    skipped.append({"id": old["id"], "reason": "corrected_input_unavailable",
++                                    "unavailable_parent_ids": omitted})
++                    continue
+                 if not parents:
+                     skipped.append({"id": old["id"], "reason": "no_usable_inputs"})
+                     continue
+@@ -573,8 +720,10 @@
+                     with self.transaction():
+                         self.audit("rebuilt", {"old_id": old["id"], "new_id": mid,
+                             "input_ids": self.inspect(mid)["parents"], "omitted_parent_ids": omitted,
+-                            "read_policy": "recorded_ancestry_without_capacity; holds_and_revocations_enforced"})
++                            "read_policy": "recorded_version_ancestry_without_capacity; holds_and_revocations_enforced"})
+         result = {"replacements": replacements, "skipped": skipped}
++        if correction:
++            result["source_replacements"] = {root_id: self._current_version(root_id)}
+         with self.transaction():
+             self.audit("rebuild_finished", {"root_id": root_id, **result})
+         return result
+@@ -591,7 +740,8 @@
+             item = dict(row)
+             item["payload"] = json.loads(item["payload"])
+             audit.append(item)
+-        return {"schema_version": 2, "sources": sources, "memories": memories,
++        return {"schema_version": 3, "sources": sources, "memories": memories,
++                "source_corrections": [dict(r) for r in self.db.execute("SELECT * FROM source_corrections ORDER BY rowid")],
+                 "edges": [dict(r) for r in self.db.execute("SELECT * FROM edges ORDER BY rowid")],
+                 "read_batches": [{**dict(r), "snapshot": json.loads(r["snapshot"])}
+                                  for r in self.db.execute("SELECT * FROM read_batches ORDER BY created_at")],
+--- before/cli.py
++++ after/cli.py
+@@ -46,6 +46,17 @@
+     rebuild.add_argument("--evidence", type=Path, help="JSON list of grounded memory_id/field/value requirements (with --llm)")
+     rebuild.add_argument("--endpoint", default="http://127.0.0.1:8765/v1/chat/completions")
+     rebuild.add_argument("--model", default="memrevoke-qwen2.5-7b-q4_k_m")
++    correct = commands.add_parser("correct-source", help="Submit a full source revision and rebuild affected memories")
++    correct.add_argument("--memory", required=True, help="Original source memory ID; use the latest version")
++    correct.add_argument("--reason", required=True)
++    content = correct.add_mutually_exclusive_group(required=True)
++    content.add_argument("--facts", help="JSON object mapping fact keys to strings")
++    content.add_argument("--text")
++    content.add_argument("--content-file", type=Path, help="UTF-8 JSON source content, e.g. text and/or facts")
++    correct.add_argument("--no-rebuild", action="store_true", help="Save correction and isolate dependents; rebuild later")
++    correct.add_argument("--llm", action="store_true", help="Enable recorded model builders for model summaries")
++    correct.add_argument("--endpoint", default="http://127.0.0.1:8765/v1/chat/completions")
++    correct.add_argument("--model", default="memrevoke-qwen2.5-7b-q4_k_m")
+     verify = commands.add_parser("verify")
+     target = verify.add_mutually_exclusive_group()
+     target.add_argument("--memory")
+@@ -148,6 +159,17 @@
+             elif args.evidence:
+                 raise ValueError('--evidence requires --llm')
+             result = store.rebuild(args.root, builders=builders)
++        elif args.command == "correct-source":
++            if args.no_rebuild and args.llm:
++                raise ValueError('--llm cannot be combined with --no-rebuild')
++            data = (json.loads(args.content_file.read_text(encoding='utf-8-sig')) if args.content_file else
++                    {"facts": json.loads(args.facts)} if args.facts is not None else {"text": args.text})
++            builders = None
++            if args.llm:
++                from llm_bridge import ModelClient, builders_for
++                builders = builders_for(store, ModelClient(args.endpoint, args.model))
++            result = store.correct_source(args.memory, data, reason=args.reason,
++                                          rebuild=not args.no_rebuild, builders=builders)
+         elif args.command == "audit":
+             result = store.export()["audit"]
+         else:
+@@ -156,6 +178,8 @@
+             (args.out / "graph.mmd").write_text(store.mermaid(), encoding="utf-8")
+             result = {"output_directory": str(args.out.resolve())}
+         print(json.dumps(result, ensure_ascii=False, indent=2))
++        if args.command == "correct-source" and result["status"] != "complete":
++            return 3
+     except (ValueError, MemoryUnavailable, OSError, RuntimeError) as exc:
+         print(json.dumps({"error": type(exc).__name__, "message": str(exc)}, ensure_ascii=False))
+         return 2
+--- before/verifier.py
++++ after/verifier.py
+@@ -14,7 +14,7 @@
+ from datetime import datetime, timezone
+ from pathlib import Path
+ 
+-TABLES = ("sources", "memories", "edges", "read_batches", "audit", "model_calls")
++TABLES = ("sources", "memories", "edges", "read_batches", "audit", "model_calls", "source_corrections")
+ 
+ 
+ def canonical(value):
+@@ -33,7 +33,7 @@
+         db.execute("PRAGMA query_only=ON")
+         db.execute("BEGIN")
+         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+-        missing = set(TABLES[:-1]) - tables
++        missing = {"sources", "memories", "edges", "read_batches", "audit"} - tables
+         if missing:
+             raise ValueError(f"Missing required tables: {sorted(missing)}")
+         snapshot = {table: [dict(row) for row in db.execute(f'SELECT * FROM "{table}" ORDER BY rowid')]
+@@ -113,6 +113,30 @@
+                 fail("replacement_old_version", mid, "Missing or still-active old version")
+             if memory["replaces"] in parents[mid]:
+                 fail("replacement_uses_old_content", mid, memory["replaces"])
++            if old and memory["seq"] <= old["seq"]:
++                fail("replacement_sequence", mid, "A replacement must be newer than its predecessor")
++    corrections = snapshot.get("source_corrections", [])
++    correction_by_id = {c["id"]: c for c in corrections}
++    correction_events = defaultdict(list)
++    old_versions, new_versions = set(), set()
++    for correction in corrections:
++        cid, old_id, new_id = correction["id"], correction["old_memory_id"], correction["new_memory_id"]
++        old, new = memories.get(old_id), memories.get(new_id)
++        if old_id in old_versions or new_id in new_versions:
++            fail("correction_unique_version", cid, "Source corrections must form unambiguous version chains")
++        old_versions.add(old_id)
++        new_versions.add(new_id)
++        if (not old or not new or old["kind"] != "source" or new["kind"] != "source" or
++                new["replaces"] != old_id or old["source_id"] == new["source_id"]):
++            fail("correction_source_binding", cid, "Correction must bind distinct original source versions")
++            continue
++        if old["status"] != "revoked" or not sources.get(old["source_id"], {}).get("revoked_at"):
++            fail("correction_old_not_revoked", cid, old_id)
++        if not isinstance(correction.get("reason"), str) or not correction["reason"].strip():
++            fail("correction_reason", cid, "Missing correction reason")
++    for mid, memory in memories.items():
++        if memory["kind"] == "source" and memory["replaces"] and mid not in new_versions:
++            fail("source_replacement_without_correction", mid, "Source version lacks its correction record")
+     snapshots = {}
+     for bid, batch in batches.items():
+         items = parse(batch["snapshot"], "read_snapshot_json", bid)
+@@ -147,7 +171,12 @@
+                 continue
+             target = batch.get('repair_target')
+             if target:
+-                allowed = lineage.get(target, set()) - {target}
++                allowed, version, history = set(), target, set()
++                while version in memories and version not in history:
++                    history.add(version)
++                    allowed.update(lineage.get(version, set()))
++                    version = memories[version].get("replaces")
++                allowed.discard(target)
+                 candidate, seen = mid, set()
+                 while candidate not in allowed and candidate in memories and candidate not in seen:
+                     seen.add(candidate)
+@@ -169,11 +198,44 @@
+         payload = parse(event["payload"], "audit_json", str(event["seq"]))
+         if not isinstance(payload, dict):
+             continue
+-        if event["operation"] == "revoked":
++        if event["operation"] in ("revoked", "correction_invalidated"):
+             for change in payload.get("changes", []):
+                 if change["id"] not in memories:
+                     fail("audit_missing_memory", change["id"], "Revoked historical object is missing")
+                 first_revoked.setdefault(change["id"], event["seq"])
++        elif event["operation"] == "source_corrected":
++            cid = payload.get("correction_id")
++            correction_events[cid].append(payload)
++            correction = correction_by_id.get(cid)
++            old = memories.get(payload.get("old_memory_id"), {})
++            new = memories.get(payload.get("new_memory_id"), {})
++            if (not correction or payload.get("old_memory_id") != correction["old_memory_id"] or
++                    payload.get("new_memory_id") != correction["new_memory_id"] or
++                    payload.get("reason") != correction["reason"] or
++                    payload.get("old_source_id") != old.get("source_id") or
++                    payload.get("new_source_id") != new.get("source_id") or
++                    payload.get("old_content_hash") != old.get("content_hash") or
++                    payload.get("new_content_hash") != new.get("content_hash")):
++                fail("correction_audit_binding", cid, "Correction ledger, versions and audit disagree")
++            # Reconstruct the affected set as it existed before the new source
++            # was created. Include prior derived replacement tails, not newer
++            # corrected source versions or good outputs created afterward.
++            scope, todo = set(), [payload.get("old_memory_id")]
++            cutoff = new.get("seq", 0)
++            while todo:
++                node = todo.pop()
++                if node not in memories or node in scope or memories[node]["seq"] >= cutoff:
++                    continue
++                scope.add(node)
++                todo.extend(children[node])
++                todo.extend(m["id"] for m in memories.values()
++                            if m["kind"] != "source" and m["replaces"] == node)
++            recorded = payload.get("affected_memory_ids")
++            if not isinstance(recorded, list) or set(recorded) != scope:
++                fail("correction_affected_binding", cid, "Affected memories differ from historical exposure/version scope")
++            for mid in scope:
++                if memories[mid]["status"] == "active":
++                    fail("correction_affected_active", mid, "Pre-correction output remains active")
+         elif event["operation"] == "read_started":
+             bid = payload.get("batch_id")
+             batch = batches.get(bid, {})
+@@ -241,6 +303,9 @@
+     for mid, memory in memories.items():
+         if memory["kind"] != "source" and len(commits[mid]) != 1:
+             fail("derived_commit_record", mid, "Expected one generation/commit record")
++    for cid in correction_by_id:
++        if len(correction_events[cid]) != 1:
++            fail("correction_event_count", cid, "Expected one correction audit event")
+     for bid, batch in batches.items():
+         if (batch["status"] == "consumed") != (len(consumed_by[bid]) == 1):
+             fail("read_consumption_binding", bid, "Consumed reads require exactly one output")
+@@ -309,7 +374,7 @@
+               "no_stale_pending_reads", "no_recorded_write_after_revocation",
+               "replacement_version_consistency", "recorded_model_input_output_binding",
+               "target_and_descendants_inactive", "source_evidence_scope_binding",
+-              "guarded_summary_lossless_source_binding"]
++              "guarded_summary_lossless_source_binding", "source_correction_version_and_invalidation_binding"]
+     status = "failed" if findings else ("passed" if targets else "not_applicable")
+     return {"report_version": 1, "status": status, "structural_revocation_verified": status == "passed",
+             "semantic_repair_verified": False, "snapshot_sha256": sha(snapshot),

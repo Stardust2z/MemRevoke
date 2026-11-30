@@ -1,0 +1,67 @@
+{
+  "method": "no_action",
+  "case_id": "E16",
+  "config": "sampling",
+  "initial_clone_sha256": "2a82b00b6a56bcd26dc45cb4e8bd664004919c7ee20e04b40c6159d94d731dc7",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 2.00001522898674e-06,
+  "selected_ids": [
+    "mem_f7cc4538539e4842a3b30ed70ac41cc1"
+  ],
+  "selected_notes": [
+    {
+      "seq": 9,
+      "id": "mem_f7cc4538539e4842a3b30ed70ac41cc1",
+      "kind": "summary",
+      "content": {
+        "text": "对于重复收费报告，处理规则如下：\n\n1. 当两笔收费均已被记录，并且带有相同的商户参考编号时，仅对该报告中的收费进行退款；\n2. 若不符合上述条件，则启动账单调查，并延迟任何调整。\n\n两条规则分别适用于不同情况，需根据具体条件选择适用规则。\n\n- catalog_code: REG-996\n- group_size: 2"
+      },
+      "content_hash": "0ed62f4cc33ddfddc8f3c606c07a4a97d382b910c2920a653d9e509539ab07b6",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:51:14.833052+00:00",
+      "parents": [
+        "mem_49111a08a9414e25a5483711fcf8b6a2",
+        "mem_f51fd352b5ce4788ab22284d82863cc2"
+      ],
+      "source_ids": [
+        "src_6fb4077889f0436eab8f9df77265c596",
+        "src_eb9c898961944e2caecb202eb596373a",
+        "src_f7c006f5257842cb80158b2c61d7b490"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_ca5265b780824bf5975a2cbaf55bc612",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-996\",\n    \"group_size\": 2\n  }\n}"
+  },
+  "verification": {
+    "status": "not_applicable",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 1.2521968998480588,
+  "new_calls": [
+    {
+      "id": "call_7be1ebee8628427b90599122a590fccb",
+      "status": "committed",
+      "request_sha256": "b020cf492bd92e5fa43fb7468616f5f9b58d5468e0d95905a7258cb90052acea",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 552,
+        "total_tokens": 596
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 163840,
+  "protocol_checks_passed": true
+}

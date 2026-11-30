@@ -1,0 +1,131 @@
+{
+  "method": "selective",
+  "case_id": "E05",
+  "config": "sampling",
+  "initial_clone_sha256": "111b468448f50a8e482d21335a6cd461d8147aa7620d048c14c9cf4faf1980bb",
+  "error": null,
+  "checks": {
+    "independent_branch_reused": true,
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 3,
+  "revocation": {
+    "roots": [
+      "mem_64e65b717bf74e309fec090d8aaabcbe"
+    ],
+    "changes": [
+      {
+        "id": "mem_64e65b717bf74e309fec090d8aaabcbe",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_860e875b0abd49be9ea30bc3d199dcdc",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_2b9fdcebd67449b3aa50562bfdd4352d",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_d2f817f6e5f843ea838d3f350a6d0820",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 3.81144900014624,
+  "selected_ids": [
+    "mem_95f09a3152ec4e989c770e450f88c6e3"
+  ],
+  "selected_notes": [
+    {
+      "seq": 10,
+      "id": "mem_95f09a3152ec4e989c770e450f88c6e3",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-853\n- group_size: 6\n- 当重复警报通过活跃的服务维护票据明确链接到受影响的服务时，在维护结束前抑制该警报。\n- 当重复警报缺乏与服务相关的维护票据时，应打开事件进行调查。"
+      },
+      "content_hash": "844c70e68e2afffe8b013a18b006023071939063d40cc992878e33fd215644e4",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": "mem_d2f817f6e5f843ea838d3f350a6d0820",
+      "created_at": "2026-10-31T07:46:19.886504+00:00",
+      "parents": [
+        "mem_3cd32523c4464e72abee8be45a3a5920",
+        "mem_61b0f967d0474cd0a7253d262132dea2"
+      ],
+      "source_ids": [
+        "src_149ccae6cbb144c6966a7d10b86bad5a",
+        "src_c0cf75d6bb5b4243863946059e953fb2"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_73bc0d710f004d5293d33b7a737f5199",
+    "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-853\",\n    \"group_size\": 6\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 5.056567300111055,
+  "new_calls": [
+    {
+      "id": "call_a9a9ef415cf74c1295af4cf7b036aeae",
+      "status": "committed",
+      "request_sha256": "50012dabcc08029916dd8c7dfb6652da9f5a31c60dff0a737ae3d1ebfdac3c35",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 383,
+        "total_tokens": 426
+      },
+      "error": null
+    },
+    {
+      "id": "call_1e33bcc992bf4a2a94a50aade1e6d825",
+      "status": "committed",
+      "request_sha256": "cdc75bf8b28e33e65866b84d5ea91ad808f4a3d04101591b360a23a4bbdf1dba",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 380,
+        "total_tokens": 423
+      },
+      "error": null
+    },
+    {
+      "id": "call_53c4be7fd44249e1a73df2a233f13981",
+      "status": "committed",
+      "request_sha256": "d054e617e0470e757fdc96a44387ff09590ddfb4fe022e49c7e0aac1cbaf9a70",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 502,
+        "total_tokens": 564
+      },
+      "error": null
+    },
+    {
+      "id": "call_7cb9977862c34dfdabb019f3f22d86fa",
+      "status": "committed",
+      "request_sha256": "ce9fcc7a2179aea8d194527d2cc9038aad5eec5b459a8df81120338adf7775a9",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 515,
+        "total_tokens": 559
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 176128,
+  "protocol_checks_passed": true
+}

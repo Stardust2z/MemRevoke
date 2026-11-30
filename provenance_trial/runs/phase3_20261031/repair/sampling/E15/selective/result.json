@@ -1,0 +1,131 @@
+{
+  "method": "selective",
+  "case_id": "E15",
+  "config": "sampling",
+  "initial_clone_sha256": "714826a470d48090cf82b8477a453ba27e48c79fe6e17add71307b1ca0efa7d2",
+  "error": null,
+  "checks": {
+    "independent_branch_reused": true,
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 3,
+  "revocation": {
+    "roots": [
+      "mem_a474e1331b2c4dfebb220853ad0359b9"
+    ],
+    "changes": [
+      {
+        "id": "mem_a474e1331b2c4dfebb220853ad0359b9",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_aac623d812784dcb96b9681723ff4724",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_746c006d124d4d2a90e37e4e2558d8dd",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_cc5c6cbc725c4c42aa1206f1b7fb7e5d",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 4.422590699978173,
+  "selected_ids": [
+    "mem_5758da27181a46f8b2e9869063c9adbe"
+  ],
+  "selected_notes": [
+    {
+      "seq": 11,
+      "id": "mem_5758da27181a46f8b2e9869063c9adbe",
+      "kind": "summary",
+      "content": {
+        "text": "当请求包含从当前资产登记簿复制的引号部分标识符时，搜索精确的部分标识符。\n\n当请求包含未进行当前登记簿验证的引号部分标识符时，搜索设备元数据和批准的交叉引用。\n\n以上信息适用于独立行政信息环境。\n\ncatalog_code: REG-983\ngroup_size: 6"
+      },
+      "content_hash": "0342955f123750ccf3fe6522bb4464f4720aaea361e431d376c2182431054975",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": "mem_cc5c6cbc725c4c42aa1206f1b7fb7e5d",
+      "created_at": "2026-10-31T07:50:58.042429+00:00",
+      "parents": [
+        "mem_10c06ccd97ae43ff835369027be2060a",
+        "mem_225a5eedffaa45d681bf97c83cca6799"
+      ],
+      "source_ids": [
+        "src_7c56d999fede4f12b989ca1d5b458ebe",
+        "src_e2b9a428bb1a45d1a4e5fc8c2c7bf676"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_2455e0ad2160419e9777dfc8e760b2b2",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-983\",\n    \"group_size\": 6\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 5.678179099923,
+  "new_calls": [
+    {
+      "id": "call_04fea792bc23424987ef2b10d050ca15",
+      "status": "committed",
+      "request_sha256": "7485680688c8943bc157e8e3eae7e08f541bde3b9fef0a1898d4aa77381ea1bb",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 391,
+        "total_tokens": 442
+      },
+      "error": null
+    },
+    {
+      "id": "call_9973a8db09ec4bacbdedb950775e0c04",
+      "status": "committed",
+      "request_sha256": "960663ace208c5221ba041f32accdfe938ea6b0cd91a0fa40459a6111e78a2c7",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 394,
+        "total_tokens": 445
+      },
+      "error": null
+    },
+    {
+      "id": "call_b282df86db954a668e44b1079bbe6bdd",
+      "status": "committed",
+      "request_sha256": "ab2fe21dde8b3102afc29637fb1a12c78644be927ff17894c64c96efee6cd46e",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 509,
+        "total_tokens": 582
+      },
+      "error": null
+    },
+    {
+      "id": "call_4f23db6a90884574a2a6e85014bd7d75",
+      "status": "committed",
+      "request_sha256": "b74846c152b51729d6a7ea0a60b38fa2e2e80d04c48bf4b89b62b71d30cc082e",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 565,
+        "total_tokens": 609
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 188416,
+  "protocol_checks_passed": true
+}

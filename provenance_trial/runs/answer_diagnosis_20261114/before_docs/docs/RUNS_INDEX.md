@@ -1,0 +1,43 @@
+<!-- TASK_REPLAY_REAL_CURRENT -->
+2026-11-14：旧任务答案自动重建真实 7B 小规模验证完成。首轮发现多字段 schema 顺序比较缺陷并修复，失败记录保留；159/159 功能回归通过。修复后 3 案例、4 次纠正流程全部通过，事实 4/4、完整任务 2/4；7 次实际调用与记录绑定一致。模型回答错误仍保留，摘要和候选池问题暂不展开。详见[报告](../runs/task_rebuild_7b_20261114_repaired/report.md)。
+<!-- /TASK_REPLAY_REAL_CURRENT -->
+
+<!-- TASK_REBUILD_CURRENT -->
+2026-11-11：已补上旧任务答案自动重建器。启用 `--llm` 或传入 `builders_for` 后，恢复已记录的问题、字段、选项、提示词和生成参数，使用当前有效材料重新回答并建立新旧版本关系。新增 16 项针对性测试，完整 158/158 项回归通过；本轮使用受控模型响应验证机制，未新增真实 7B 效果实验。历史记录缺失、损坏、服务失败或输出不合格时仍保持隔离。旧模型回答错误、摘要回退和候选池限制不属于本轮已解决项。 详见[修复报告](../runs/task_rebuild_20261111/report.md)。
+<!-- /TASK_REBUILD_CURRENT -->
+
+> 最新：[`source_correction_7b_20261110`](../runs/source_correction_7b_20261110/report.md) — 4 个流程、5 次纠正、28 次真实调用；机制通过，纠正后任务 3/5（raw 4/5），原始失败保留。
+
+> 最新：[`source_correction_20261110`](../runs/source_correction_20261110/report.md) — 整条来源纠正与下游重建；15 项新测试、142 项完整回归和持久化示例通过。本轮无真实模型调用。
+
+> 最新：[`validation_20261110`](../runs/validation_20261110/report.md) — 三项缺陷验证与检索修复；127 项测试、96 个任务分支、278 次调用。成功、失败、成本和边界均保留。
+
+<!-- PHASE4_CURRENT -->
+[2026-10-31 修复与验证](../runs/phase4_20261031/report.md)：原24＋新12个外部 family，两解码配置、四方案、容量回归；所有失败、原始响应、冻结输入及审计保留。
+<!-- /PHASE4_CURRENT -->
+
+# 运行与验证记录索引
+
+2026-10-31 更新。当前程序从项目根目录运行。
+
+| 目录 | 内容 |
+|---|---|
+| [phase3_20261031](../runs/phase3_20261031/report.md) | 外部案例双配置、六方案、风险/误报与容量实验，含成本与只读审计 |
+| [layout_classified_20261030](../runs/layout_classified_20261030/report.md) | 分类后的入口、功能测试、文档链接、路径及权限遗留记录 |
+| [baseline_20261030_165726_304814](../runs/baseline_20261030_165726_304814/report.md) | 分类后的冻结副本：57/57 项测试、两项固定演示及 24/24 一致性检查 |
+| [layout_20261030](../runs/layout_20261030/report.md) | 本次合并、哈希核对、根目录测试与清理 |
+| [frozen_validation_20261027](../runs/frozen_validation_20261027/run_01/report.md) | 16 个新合成案例初步方法对照；原实验在 C 盘执行 |
+| [phase2_repair_review_20261027](../runs/phase2_repair_review_20261027/report.md) | 第二阶段修复前后对照与残余失败 |
+| [phase2_20261027_run03](../runs/phase2_20261027_run03/report.md) | 修复后原 12 例，完整任务 11/12 |
+| [phase2_repair_guards_20261027](../runs/phase2_repair_guards_20261027/summary.json) | 8 个补充开发回归 |
+| [phase2_20261027_run02](../runs/phase2_20261027_run02/report.md) | 修复前原 12 例，完整任务 5/12 |
+| [baseline_20261027_153522_893836](../runs/baseline_20261027_153522_893836/report.md) | 阶段一冻结版本与 43 项测试 |
+| [risk_functional_verified](../runs/risk_functional_verified/report.md) | 风险规则和门控的功能演示 |
+| [llm7b_verified](../runs/llm7b_verified/report.md) | 早期单案例 5 次真实模型调用 |
+| [trial_verified](../runs/trial_verified/report.md) | 基础固定案例 |
+
+`runs/phase2_20261027_run01/` 是环境失败记录，不计效果样本。
+`runs/layout_20261028/` 是此前未完成的整理尝试，不能当作合并成功记录。
+
+历史实验输出、评分和快照保留原样。旧交付说明中的 C 盘或嵌套目录指当时状态；本次整理不改变既有实验结论。
+目录备份在 `archive/layout_20261030/`；更早的代码及测试归档继续保留。

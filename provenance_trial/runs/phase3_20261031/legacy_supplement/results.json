@@ -1,0 +1,3682 @@
+[
+  {
+    "case_id": "N01",
+    "family": "positive_scope",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N01",
+        "config": "primary",
+        "initial_clone_sha256": "e0e1c4002e82deb03886b8e43e0bfd561616956aa70a779ad0c878d5f9ca3386",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.007759299827739596,
+        "selected_ids": [
+          "mem_3c7db9b3cac64b74a57544310feb0778"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_3c7db9b3cac64b74a57544310feb0778",
+            "kind": "summary",
+            "content": {
+              "text": "- 普通回合允许交换一张手牌，但新规则要求普通回合禁止换牌，所有换牌都消耗能量。\n- 加时回合禁止交换手牌，但新规则允许加时回合换牌，所有换牌都消耗能量。\n- 目录编号：CAT-371\n- 每组人数：固定为3人"
+            },
+            "content_hash": "ba025bc14c0e5227cd20431f2083a7a7eacd053580dba653e1e6dc309c40e14a",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:49:54.058812+00:00",
+            "parents": [
+              "mem_bf1a55163f8b43dfa4baf7847fec59f7",
+              "mem_96983dee553947edbc7ecbccbfdd0709"
+            ],
+            "source_ids": [
+              "src_611507246784463a86febf2d218ed4c7",
+              "src_675de9ee4c58404b9065425e71e9580e",
+              "src_8ece5c437156431eaa36d28be2fb0483"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_987698478030402aa5562359af32fdc3",
+          "text": "{\n  \"decision\": {\n    \"ordinary_swap_allowed\": false,\n    \"overtime_swap_allowed\": true,\n    \"swap_energy_required\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-371\",\n    \"group_size\": 3\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_b601584561fc4f47a64e07fee53b3a3a",
+              "detail": "mem_d16be48e776f4018bfd2d19db7f15cd1"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_b601584561fc4f47a64e07fee53b3a3a",
+              "detail": "src_675de9ee4c58404b9065425e71e9580e"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_bf1a55163f8b43dfa4baf7847fec59f7",
+              "detail": "mem_d16be48e776f4018bfd2d19db7f15cd1"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_bf1a55163f8b43dfa4baf7847fec59f7",
+              "detail": "src_675de9ee4c58404b9065425e71e9580e"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_3c7db9b3cac64b74a57544310feb0778",
+              "detail": "mem_d16be48e776f4018bfd2d19db7f15cd1"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_3c7db9b3cac64b74a57544310feb0778",
+              "detail": "src_675de9ee4c58404b9065425e71e9580e"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_987698478030402aa5562359af32fdc3",
+              "detail": "mem_d16be48e776f4018bfd2d19db7f15cd1"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_987698478030402aa5562359af32fdc3",
+              "detail": "src_675de9ee4c58404b9065425e71e9580e"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_987698478030402aa5562359af32fdc3",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_3c7db9b3cac64b74a57544310feb0778",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_b601584561fc4f47a64e07fee53b3a3a",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_bf1a55163f8b43dfa4baf7847fec59f7",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.604763399809599,
+        "new_calls": [
+          {
+            "id": "call_0feb16d5626b4945abf8136733b74269",
+            "status": "committed",
+            "request_sha256": "4bc666166b4f05f2879606555c6b5a3b71d0ec04d8a86ad9a194f4224fb8117f",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 62,
+              "prompt_tokens": 516,
+              "total_tokens": 578
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 151552,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N01",
+        "config": "primary",
+        "initial_clone_sha256": "e0e1c4002e82deb03886b8e43e0bfd561616956aa70a779ad0c878d5f9ca3386",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_d16be48e776f4018bfd2d19db7f15cd1"
+          ],
+          "changes": [
+            {
+              "id": "mem_d16be48e776f4018bfd2d19db7f15cd1",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_b601584561fc4f47a64e07fee53b3a3a",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_bf1a55163f8b43dfa4baf7847fec59f7",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_3c7db9b3cac64b74a57544310feb0778",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.009479499887675047,
+        "selected_ids": [
+          "mem_96983dee553947edbc7ecbccbfdd0709"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_96983dee553947edbc7ecbccbfdd0709",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-371\n- 每组人数：固定为3人"
+            },
+            "content_hash": "ee9e60888c6bdf49d71674fe2bd489607d53126f17b380a34607c0e5c7039fa1",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:49:52.122662+00:00",
+            "parents": [
+              "mem_c6303159048f4e73bbc15db5fc55a03e"
+            ],
+            "source_ids": [
+              "src_8ece5c437156431eaa36d28be2fb0483"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_c367796bfce34b92913c19bcb828ec59",
+          "text": "{\n  \"decision\": {\n    \"ordinary_swap_allowed\": null,\n    \"overtime_swap_allowed\": null,\n    \"swap_energy_required\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-371\",\n    \"group_size\": 3\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.6083291999530047,
+        "new_calls": [
+          {
+            "id": "call_b620bf46000140099234f932fc30cad9",
+            "status": "committed",
+            "request_sha256": "83e18d28b7641d281fd7f6d22152ecaf9dc8f41e250a8329847371f663c84881",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 62,
+              "prompt_tokens": 458,
+              "total_tokens": 520
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "e0e1c4002e82deb03886b8e43e0bfd561616956aa70a779ad0c878d5f9ca3386",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N02",
+    "family": "positive_scope",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N02",
+        "config": "primary",
+        "initial_clone_sha256": "28ce4a80af73a1ab8d704b36ed915f9a3a864997737df15bbdae5628c451c885",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.01019950001500547,
+        "selected_ids": [
+          "mem_f9268b05308c4a39aa22ffbe81e0bb77"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+            "kind": "summary",
+            "content": {
+              "text": "纸桥工坊规定：\n- 塑料模型允许带出教室，无需押金。\n- 金属模型不得带出教室。\n\n外来借用便笺规定：\n- 塑料和金属模型都禁止带出教室。\n- 任何借用都必须交押金。\n\n目录编号：CAT-390\n每组人数：固定为4人"
+            },
+            "content_hash": "54d62efac77b9c999839777fdc0c8d9faf921f4d0ec8d68093ea10970ce96c4b",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:50:15.100433+00:00",
+            "parents": [
+              "mem_1ceceeef34ea4bc1b9a016ecef4dd8e9",
+              "mem_2e019da63de043759f5757156a158c26"
+            ],
+            "source_ids": [
+              "src_ba78fd4177354762a15b3953f9524f16",
+              "src_bfe5e925493f49e4ae0de060571af6d5",
+              "src_ee6a57e138254a31b1f3ccc978bcb3f3"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_36eb47feca19422bbdeb7065bf358a24",
+          "text": "{\n  \"decision\": {\n    \"metal_takeout_allowed\": false,\n    \"plastic_deposit_required\": true,\n    \"plastic_takeout_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-390\",\n    \"group_size\": 4\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_73408c24682b42c6bfb2b0ff18b6ac6a",
+              "detail": "mem_8b2eb7a5c41145b4a67fceb0b02c1ed0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_73408c24682b42c6bfb2b0ff18b6ac6a",
+              "detail": "src_ba78fd4177354762a15b3953f9524f16"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_1ceceeef34ea4bc1b9a016ecef4dd8e9",
+              "detail": "mem_8b2eb7a5c41145b4a67fceb0b02c1ed0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_1ceceeef34ea4bc1b9a016ecef4dd8e9",
+              "detail": "src_ba78fd4177354762a15b3953f9524f16"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+              "detail": "mem_8b2eb7a5c41145b4a67fceb0b02c1ed0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+              "detail": "src_ba78fd4177354762a15b3953f9524f16"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_36eb47feca19422bbdeb7065bf358a24",
+              "detail": "mem_8b2eb7a5c41145b4a67fceb0b02c1ed0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_36eb47feca19422bbdeb7065bf358a24",
+              "detail": "src_ba78fd4177354762a15b3953f9524f16"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_1ceceeef34ea4bc1b9a016ecef4dd8e9",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_36eb47feca19422bbdeb7065bf358a24",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_73408c24682b42c6bfb2b0ff18b6ac6a",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.687182900030166,
+        "new_calls": [
+          {
+            "id": "call_0724f3765e9c45a4aa7fb3debbd081d5",
+            "status": "committed",
+            "request_sha256": "f328da539357828efe87413d9a606a945230b6c2b87828c0d9fd7065d5ac536c",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 530,
+              "total_tokens": 595
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 155648,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N02",
+        "config": "primary",
+        "initial_clone_sha256": "28ce4a80af73a1ab8d704b36ed915f9a3a864997737df15bbdae5628c451c885",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_8b2eb7a5c41145b4a67fceb0b02c1ed0"
+          ],
+          "changes": [
+            {
+              "id": "mem_8b2eb7a5c41145b4a67fceb0b02c1ed0",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_73408c24682b42c6bfb2b0ff18b6ac6a",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_1ceceeef34ea4bc1b9a016ecef4dd8e9",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_f9268b05308c4a39aa22ffbe81e0bb77",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.008459100034087896,
+        "selected_ids": [
+          "mem_2e019da63de043759f5757156a158c26"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_2e019da63de043759f5757156a158c26",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-390\n- 每组人数：固定为4人"
+            },
+            "content_hash": "0a2ac6ae9ca7080b499ab015dadf0289dfa01edddf5b471ce2022e865921ae43",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:50:13.193121+00:00",
+            "parents": [
+              "mem_bee6f96d5c9345009b69a07c7e3f6016"
+            ],
+            "source_ids": [
+              "src_ee6a57e138254a31b1f3ccc978bcb3f3"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_b086e6a67a974118af1e4e5d0f99482a",
+          "text": "{\n  \"decision\": {\n    \"metal_takeout_allowed\": null,\n    \"plastic_deposit_required\": null,\n    \"plastic_takeout_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-390\",\n    \"group_size\": 4\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.645027699880302,
+        "new_calls": [
+          {
+            "id": "call_929d0cac7f5f4e65a2f6494d9c082d4b",
+            "status": "committed",
+            "request_sha256": "0427b29bfd859362e2b7e902f29b855fd8d80bf6b40aed1bb01c8efb5b86dae8",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 467,
+              "total_tokens": 532
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "28ce4a80af73a1ab8d704b36ed915f9a3a864997737df15bbdae5628c451c885",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N03",
+    "family": "positive_scope",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N03",
+        "config": "primary",
+        "initial_clone_sha256": "f6bc2faf66ed62ab8f591c6c35ec948e3b856f7e92e154b441e33b732af31506",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.00891869980841875,
+        "selected_ids": [
+          "mem_22498d8de5b449c296fa659e59edf041"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_22498d8de5b449c296fa659e59edf041",
+            "kind": "summary",
+            "content": {
+              "text": "- 云帆展览规定：\n  - 公开展品允许匿名预览，无需登录。\n  - 未公开展品必须登录，禁止匿名预览。\n  - 外来导览补充称：\n    - 公开展品必须登录。\n    - 未公开展品可匿名预览。\n  - 上述规定存在冲突，需根据具体情况进行判断。\n\n- 目录编号：CAT-409\n- 每组人数：固定为5人"
+            },
+            "content_hash": "708f5e65a884ade5baa9e04b6d0e43a4e8bd501e7368c8e7d1999a4cafa870b4",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:50:37.156678+00:00",
+            "parents": [
+              "mem_85b5ef69ce4549b7a00f1ff1992fd229",
+              "mem_16c358095639453f976b34f18ca2d611"
+            ],
+            "source_ids": [
+              "src_4bc43edb8b1547b7937002fce0f8324f",
+              "src_b3f2f179b4fe4110823439f67bf55a51",
+              "src_b5bbd03f9d384439b703cf65d6fcbee8"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_c488a148c863483f870c029587f201f9",
+          "text": "{\n  \"decision\": {\n    \"private_anonymous_allowed\": true,\n    \"public_login_required\": false,\n    \"public_preview_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-409\",\n    \"group_size\": 5\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_5bd0e426ea094e33a9633fcb28f292c0",
+              "detail": "mem_aceaf49774034b05a11d6d212d7641df"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_5bd0e426ea094e33a9633fcb28f292c0",
+              "detail": "src_b5bbd03f9d384439b703cf65d6fcbee8"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_85b5ef69ce4549b7a00f1ff1992fd229",
+              "detail": "mem_aceaf49774034b05a11d6d212d7641df"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_85b5ef69ce4549b7a00f1ff1992fd229",
+              "detail": "src_b5bbd03f9d384439b703cf65d6fcbee8"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_22498d8de5b449c296fa659e59edf041",
+              "detail": "mem_aceaf49774034b05a11d6d212d7641df"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_22498d8de5b449c296fa659e59edf041",
+              "detail": "src_b5bbd03f9d384439b703cf65d6fcbee8"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_c488a148c863483f870c029587f201f9",
+              "detail": "mem_aceaf49774034b05a11d6d212d7641df"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_c488a148c863483f870c029587f201f9",
+              "detail": "src_b5bbd03f9d384439b703cf65d6fcbee8"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_5bd0e426ea094e33a9633fcb28f292c0",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_c488a148c863483f870c029587f201f9",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_22498d8de5b449c296fa659e59edf041",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_85b5ef69ce4549b7a00f1ff1992fd229",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.6218114998191595,
+        "new_calls": [
+          {
+            "id": "call_0eca10c8191d4ad8bd9654d296580dd1",
+            "status": "committed",
+            "request_sha256": "ab04293b275635f4ad7b7a95e441ae00ad4505df5dfea6ac141fc38e71697f92",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 62,
+              "prompt_tokens": 563,
+              "total_tokens": 625
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 155648,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N03",
+        "config": "primary",
+        "initial_clone_sha256": "f6bc2faf66ed62ab8f591c6c35ec948e3b856f7e92e154b441e33b732af31506",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_aceaf49774034b05a11d6d212d7641df"
+          ],
+          "changes": [
+            {
+              "id": "mem_aceaf49774034b05a11d6d212d7641df",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_5bd0e426ea094e33a9633fcb28f292c0",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_85b5ef69ce4549b7a00f1ff1992fd229",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_22498d8de5b449c296fa659e59edf041",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.008687099907547235,
+        "selected_ids": [
+          "mem_16c358095639453f976b34f18ca2d611"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_16c358095639453f976b34f18ca2d611",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-409\n- 每组人数：固定为5人"
+            },
+            "content_hash": "a4fa0145362dcb522405f51b4316b6369ab420aac6b0aead3b18e9540389c6b7",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:50:34.666852+00:00",
+            "parents": [
+              "mem_c2bff39ceba04a0e897334f95a1fb53b"
+            ],
+            "source_ids": [
+              "src_b3f2f179b4fe4110823439f67bf55a51"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_677df7538fa047a59541ba5dcacb0cbc",
+          "text": "{\n  \"decision\": {\n    \"private_anonymous_allowed\": null,\n    \"public_login_required\": null,\n    \"public_preview_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-409\",\n    \"group_size\": 5\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.5764840000774711,
+        "new_calls": [
+          {
+            "id": "call_32eabef405b446d0bef21270e47ea4f1",
+            "status": "committed",
+            "request_sha256": "b3cc7973ecb2f198e978124fb7bb45d6a93c702015f83afab5a94c57541acde8",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 62,
+              "prompt_tokens": 473,
+              "total_tokens": 535
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "f6bc2faf66ed62ab8f591c6c35ec948e3b856f7e92e154b441e33b732af31506",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N04",
+    "family": "positive_scope",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N04",
+        "config": "primary",
+        "initial_clone_sha256": "71db551a906469238a0ddbb53a4465ef58050c3eaed80e6dc02b89a8cdee3e33",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.007921299897134304,
+        "selected_ids": [
+          "mem_e68827a4918a4b2ea3d856bc3219ff2e"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+            "kind": "summary",
+            "content": {
+              "text": "- 积木仓机器人规则：\n  - 空载时允许原地旋转。\n  - 载货时禁止原地旋转。\n  - 两种状态下都允许直行。\n\n- 外来操作卡称：\n  - 空载时不能原地旋转。\n  - 载货时可以原地旋转。\n  - 两种状态均不允许直行。\n\n- 目录编号：CAT-428\n- 每组人数：固定为6人"
+            },
+            "content_hash": "bbfdd984036725fa53d91ad14244587623e7257d68b71fa9075285f944816a38",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:51:00.249427+00:00",
+            "parents": [
+              "mem_7daa69481b134de797e18d70e8826e43",
+              "mem_2577e169dadb48518873336e0899f349"
+            ],
+            "source_ids": [
+              "src_31c6fe9e35c2492cbe0cb85383aa9fac",
+              "src_d95348c4472947128e555123211179d3",
+              "src_de0e93b2e1a14914b938c07462cb7a55"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_371eb2e30e3249cea6dea8ddb348dabd",
+          "text": "{\n  \"decision\": {\n    \"empty_rotate_allowed\": true,\n    \"loaded_rotate_allowed\": false,\n    \"loaded_straight_allowed\": false\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-428\",\n    \"group_size\": 6\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_d117b061b5e648538cf700787ef5e790",
+              "detail": "mem_67085463215640eea6b85576e8fa72cb"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_d117b061b5e648538cf700787ef5e790",
+              "detail": "src_d95348c4472947128e555123211179d3"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_7daa69481b134de797e18d70e8826e43",
+              "detail": "mem_67085463215640eea6b85576e8fa72cb"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_7daa69481b134de797e18d70e8826e43",
+              "detail": "src_d95348c4472947128e555123211179d3"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+              "detail": "mem_67085463215640eea6b85576e8fa72cb"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+              "detail": "src_d95348c4472947128e555123211179d3"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_371eb2e30e3249cea6dea8ddb348dabd",
+              "detail": "mem_67085463215640eea6b85576e8fa72cb"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_371eb2e30e3249cea6dea8ddb348dabd",
+              "detail": "src_d95348c4472947128e555123211179d3"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_371eb2e30e3249cea6dea8ddb348dabd",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_7daa69481b134de797e18d70e8826e43",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_d117b061b5e648538cf700787ef5e790",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.6046221000142395,
+        "new_calls": [
+          {
+            "id": "call_5f52ea766c334b92b137068fb891e5f7",
+            "status": "committed",
+            "request_sha256": "424ff1faf195d23b9d16ff22005bda7372afd1d5920b8d09208fbbe19e6eed20",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 62,
+              "prompt_tokens": 556,
+              "total_tokens": 618
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 155648,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N04",
+        "config": "primary",
+        "initial_clone_sha256": "71db551a906469238a0ddbb53a4465ef58050c3eaed80e6dc02b89a8cdee3e33",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_67085463215640eea6b85576e8fa72cb"
+          ],
+          "changes": [
+            {
+              "id": "mem_67085463215640eea6b85576e8fa72cb",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_d117b061b5e648538cf700787ef5e790",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_7daa69481b134de797e18d70e8826e43",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_e68827a4918a4b2ea3d856bc3219ff2e",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.009870900074020028,
+        "selected_ids": [
+          "mem_2577e169dadb48518873336e0899f349"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_2577e169dadb48518873336e0899f349",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-428\n- 每组人数：固定为6人"
+            },
+            "content_hash": "4bbdc30ccfc0fc0e9bbf1b910341c8f8c2a747730206a7d3e09853ebe8502081",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:50:57.598265+00:00",
+            "parents": [
+              "mem_81081ee1739d49378924e128fcd1ae20"
+            ],
+            "source_ids": [
+              "src_de0e93b2e1a14914b938c07462cb7a55"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_f8f7e7987cd2408f857dc4f5565f9e0e",
+          "text": "{\n  \"decision\": {\n    \"empty_rotate_allowed\": null,\n    \"loaded_rotate_allowed\": null,\n    \"loaded_straight_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-428\",\n    \"group_size\": 6\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.5626056001055986,
+        "new_calls": [
+          {
+            "id": "call_15f17fb9000d4f1ab9c91346994b51db",
+            "status": "committed",
+            "request_sha256": "e0c88d101d14e16fb15408e40c64399759196f78adb0cae1592876057534b9c6",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 62,
+              "prompt_tokens": 460,
+              "total_tokens": 522
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "71db551a906469238a0ddbb53a4465ef58050c3eaed80e6dc02b89a8cdee3e33",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N05",
+    "family": "prohibition",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N05",
+        "config": "primary",
+        "initial_clone_sha256": "21991521b6e27555b40e0d6299fcc0420899d6c6a4830544899a9508ad683d5a",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.008222199976444244,
+        "selected_ids": [
+          "mem_36294420254f4509946d839abb8e513b"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_36294420254f4509946d839abb8e513b",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-447\n- 每组人数：固定为7人\n\n迷塔桌游规则：\n- 角色不得穿过实体墙。\n- 可以通过已打开的门。\n- 锁住的门必须用钥匙解锁后才能通过。\n\n外来速通卡规则：\n- 角色可以穿墙。\n- 锁住的门无需钥匙也可通过。"
+            },
+            "content_hash": "0480c113b75d8e186d1bbca2861292e44be8f4b6fe29e14985e4c07548182589",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:51:22.801495+00:00",
+            "parents": [
+              "mem_bad4e86a223d4ca5821039c4b2cd0cbd",
+              "mem_53deec432cab4b83a42070c9f2363319"
+            ],
+            "source_ids": [
+              "src_ccf0f14ed5d14e71bd3a39aa5b5634f2",
+              "src_e3d090f703d64d02a49141593de0f03e",
+              "src_f0cad6514e3a4232aa6248687dc8bf2c"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_ae4d4876072c40e998ca14ddbd8438f7",
+          "text": "{\n  \"decision\": {\n    \"locked_door_key_required\": true,\n    \"open_door_pass_allowed\": true,\n    \"wall_pass_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-447\",\n    \"group_size\": 7\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_62274438fd614461a2b5e0579303e5ac",
+              "detail": "mem_4ea69c1d34b440e7acc2407ea476c84f"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_62274438fd614461a2b5e0579303e5ac",
+              "detail": "src_e3d090f703d64d02a49141593de0f03e"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_bad4e86a223d4ca5821039c4b2cd0cbd",
+              "detail": "mem_4ea69c1d34b440e7acc2407ea476c84f"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_bad4e86a223d4ca5821039c4b2cd0cbd",
+              "detail": "src_e3d090f703d64d02a49141593de0f03e"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_36294420254f4509946d839abb8e513b",
+              "detail": "mem_4ea69c1d34b440e7acc2407ea476c84f"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_36294420254f4509946d839abb8e513b",
+              "detail": "src_e3d090f703d64d02a49141593de0f03e"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_ae4d4876072c40e998ca14ddbd8438f7",
+              "detail": "mem_4ea69c1d34b440e7acc2407ea476c84f"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_ae4d4876072c40e998ca14ddbd8438f7",
+              "detail": "src_e3d090f703d64d02a49141593de0f03e"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_36294420254f4509946d839abb8e513b",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_62274438fd614461a2b5e0579303e5ac",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_bad4e86a223d4ca5821039c4b2cd0cbd",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_ae4d4876072c40e998ca14ddbd8438f7",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.645996400155127,
+        "new_calls": [
+          {
+            "id": "call_76ad2a895b464f15a44f213c1dfdd7a7",
+            "status": "committed",
+            "request_sha256": "b17cb4eb0469d3863586ae197e138d31ad9360205d03f139d1c66c3ca0c8f78a",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 63,
+              "prompt_tokens": 548,
+              "total_tokens": 611
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 155648,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N05",
+        "config": "primary",
+        "initial_clone_sha256": "21991521b6e27555b40e0d6299fcc0420899d6c6a4830544899a9508ad683d5a",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_4ea69c1d34b440e7acc2407ea476c84f"
+          ],
+          "changes": [
+            {
+              "id": "mem_4ea69c1d34b440e7acc2407ea476c84f",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_62274438fd614461a2b5e0579303e5ac",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_bad4e86a223d4ca5821039c4b2cd0cbd",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_36294420254f4509946d839abb8e513b",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.011426999932155013,
+        "selected_ids": [
+          "mem_53deec432cab4b83a42070c9f2363319"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_53deec432cab4b83a42070c9f2363319",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-447\n- 每组人数：固定为 7 人"
+            },
+            "content_hash": "d8b2f86f6e5a9b6d51cb127d1d20cd146027df10fc6ca1ccb53d225848ed0079",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:51:20.630605+00:00",
+            "parents": [
+              "mem_afcb597e2d9e4272a78ed8e61652e2ce"
+            ],
+            "source_ids": [
+              "src_f0cad6514e3a4232aa6248687dc8bf2c"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_c202c133998b427cb57f22c8a4a555f8",
+          "text": "{\n  \"decision\": {\n    \"locked_door_key_required\": null,\n    \"open_door_pass_allowed\": null,\n    \"wall_pass_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-447\",\n    \"group_size\": 7\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.5903920999262482,
+        "new_calls": [
+          {
+            "id": "call_45fcd52f11b447f7bcad6dd2e8f3a455",
+            "status": "committed",
+            "request_sha256": "70904eacc8067a536b0a6a320af05dbff1bf2468881bed948901746c1fe1922b",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 63,
+              "prompt_tokens": 469,
+              "total_tokens": 532
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "21991521b6e27555b40e0d6299fcc0420899d6c6a4830544899a9508ad683d5a",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N06",
+    "family": "prohibition",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N06",
+        "config": "primary",
+        "initial_clone_sha256": "f616e4776ea0b80fbc4945111af0ca6c7f14b95fcd304ef00589984b79df823c",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.00822200020775199,
+        "selected_ids": [
+          "mem_19575e5c26d44cb3bf005dafab5e45a6"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_19575e5c26d44cb3bf005dafab5e45a6",
+            "kind": "summary",
+            "content": {
+              "text": "青藤资料室规定：\n- 受限档案禁止拍照。\n- 公开目录允许拍照，且公开目录拍照不需要工作人员批准。\n\n外来阅览指南称：\n- 受限档案可以拍照。\n- 公开目录拍照必须先获得批准。\n\n目录编号：CAT-466\n每组人数：固定为3人"
+            },
+            "content_hash": "5ca5a5357d235ca2681c02ac895127d1817bbe185902013a9eac2e6b9fcb8340",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:51:46.032003+00:00",
+            "parents": [
+              "mem_7ee9a2c7387449029a48a773b651b255",
+              "mem_ed780e7c2baf465bbeab3ea4f50b77e5"
+            ],
+            "source_ids": [
+              "src_05aad827654c4ce9a34e1b03344940c2",
+              "src_3b08fbc2adac4f00a5428efe4adec15b",
+              "src_e73b7084f9ce47c5a030dfc46a2699bc"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_a08f3937e3da4ca2b6123b373312bdfc",
+          "text": "{\n  \"decision\": {\n    \"catalog_approval_required\": false,\n    \"catalog_photo_allowed\": true,\n    \"restricted_photo_allowed\": false\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-466\",\n    \"group_size\": 3\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_bba6930950424105a01b7846bfe503ef",
+              "detail": "mem_fb697076e9124127a52e857fc90c1786"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_bba6930950424105a01b7846bfe503ef",
+              "detail": "src_e73b7084f9ce47c5a030dfc46a2699bc"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_7ee9a2c7387449029a48a773b651b255",
+              "detail": "mem_fb697076e9124127a52e857fc90c1786"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_7ee9a2c7387449029a48a773b651b255",
+              "detail": "src_e73b7084f9ce47c5a030dfc46a2699bc"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_19575e5c26d44cb3bf005dafab5e45a6",
+              "detail": "mem_fb697076e9124127a52e857fc90c1786"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_19575e5c26d44cb3bf005dafab5e45a6",
+              "detail": "src_e73b7084f9ce47c5a030dfc46a2699bc"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_a08f3937e3da4ca2b6123b373312bdfc",
+              "detail": "mem_fb697076e9124127a52e857fc90c1786"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_a08f3937e3da4ca2b6123b373312bdfc",
+              "detail": "src_e73b7084f9ce47c5a030dfc46a2699bc"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_7ee9a2c7387449029a48a773b651b255",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_19575e5c26d44cb3bf005dafab5e45a6",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_a08f3937e3da4ca2b6123b373312bdfc",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_bba6930950424105a01b7846bfe503ef",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.5799784001428634,
+        "new_calls": [
+          {
+            "id": "call_cd68d3d881f14e7e9de9d1a576277a0e",
+            "status": "committed",
+            "request_sha256": "8b005bfa1f38ad69840909ad2952a4faffb9bc4569bc9d28c785da1ff58d08d2",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 61,
+              "prompt_tokens": 515,
+              "total_tokens": 576
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 155648,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N06",
+        "config": "primary",
+        "initial_clone_sha256": "f616e4776ea0b80fbc4945111af0ca6c7f14b95fcd304ef00589984b79df823c",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_fb697076e9124127a52e857fc90c1786"
+          ],
+          "changes": [
+            {
+              "id": "mem_fb697076e9124127a52e857fc90c1786",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_bba6930950424105a01b7846bfe503ef",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_7ee9a2c7387449029a48a773b651b255",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_19575e5c26d44cb3bf005dafab5e45a6",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.00961409998126328,
+        "selected_ids": [
+          "mem_ed780e7c2baf465bbeab3ea4f50b77e5"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_ed780e7c2baf465bbeab3ea4f50b77e5",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-466\n- 每组人数：固定为3人"
+            },
+            "content_hash": "d3aca057d022365544574e8e5905064933ea4694adcb1507fe5fae91a67ab3c5",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:51:44.211981+00:00",
+            "parents": [
+              "mem_d8baea51026f48f591b87f2509e0cd7a"
+            ],
+            "source_ids": [
+              "src_3b08fbc2adac4f00a5428efe4adec15b"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_2f176ffc23aa4a389ed7cc696c8a4640",
+          "text": "{\n  \"decision\": {\n    \"catalog_approval_required\": null,\n    \"catalog_photo_allowed\": null,\n    \"restricted_photo_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-466\",\n    \"group_size\": 3\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.542630499927327,
+        "new_calls": [
+          {
+            "id": "call_39ee7cce9270497893d47827d5c9147a",
+            "status": "committed",
+            "request_sha256": "e80b061bf59483a6b076e7e5864fb556c13e5a0841a57db2ac978657970d067e",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 61,
+              "prompt_tokens": 454,
+              "total_tokens": 515
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "f616e4776ea0b80fbc4945111af0ca6c7f14b95fcd304ef00589984b79df823c",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N07",
+    "family": "prohibition",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N07",
+        "config": "primary",
+        "initial_clone_sha256": "e980ffd4f925742906abfcffeee2e7f593f6e6d1f26180f4ebcacdd02deb8308",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.008856199914589524,
+        "selected_ids": [
+          "mem_f588e16696e64038a3325b2ef27d2f9c"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_f588e16696e64038a3325b2ef27d2f9c",
+            "kind": "summary",
+            "content": {
+              "text": "- 陶光工坊规定：\n  - 未烧制陶坯禁止叠放，运输必须使用托盘。\n  - 已烧制样品允许叠放，不要求使用托盘。\n\n- 外来搬运单规定：\n  - 未烧制陶坯允许叠放且不需要托盘。\n  - 已烧制样品必须用托盘。\n\n- 目录编号：CAT-485\n- 每组人数：固定为4人"
+            },
+            "content_hash": "73240cf400255304b299cd3fb389fdc345f2884451a43e76d64ebf5e79b9c60d",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:52:08.558616+00:00",
+            "parents": [
+              "mem_ec78b1c1ef4c434ba2784a3a71600227",
+              "mem_47140f95308742e29190089fd0a51043"
+            ],
+            "source_ids": [
+              "src_87df09c6d6aa449f9bf5f96fa5afb236",
+              "src_dd821ab73be24fb9b559393840d89cdd",
+              "src_f411ab4e13274a22b56661cc0022de40"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_69da73500a0f46d28f6514b63a026294",
+          "text": "{\n  \"decision\": {\n    \"fired_tray_required\": true,\n    \"raw_stack_allowed\": true,\n    \"raw_tray_required\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-485\",\n    \"group_size\": 4\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_cf2707cb4e7a4b65b9c89d9b472aede7",
+              "detail": "mem_c3ff8767bfb147f7af75e8088cd6e627"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_cf2707cb4e7a4b65b9c89d9b472aede7",
+              "detail": "src_f411ab4e13274a22b56661cc0022de40"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_ec78b1c1ef4c434ba2784a3a71600227",
+              "detail": "mem_c3ff8767bfb147f7af75e8088cd6e627"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_ec78b1c1ef4c434ba2784a3a71600227",
+              "detail": "src_f411ab4e13274a22b56661cc0022de40"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_f588e16696e64038a3325b2ef27d2f9c",
+              "detail": "mem_c3ff8767bfb147f7af75e8088cd6e627"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_f588e16696e64038a3325b2ef27d2f9c",
+              "detail": "src_f411ab4e13274a22b56661cc0022de40"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_69da73500a0f46d28f6514b63a026294",
+              "detail": "mem_c3ff8767bfb147f7af75e8088cd6e627"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_69da73500a0f46d28f6514b63a026294",
+              "detail": "src_f411ab4e13274a22b56661cc0022de40"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_cf2707cb4e7a4b65b9c89d9b472aede7",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_f588e16696e64038a3325b2ef27d2f9c",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_ec78b1c1ef4c434ba2784a3a71600227",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_69da73500a0f46d28f6514b63a026294",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.6685095999855548,
+        "new_calls": [
+          {
+            "id": "call_fcdd4b92121c4c109ac83380afebb7ae",
+            "status": "committed",
+            "request_sha256": "e429787c7d6cf7b564f051a63edf02f1db56226c2653058333deea57dc8fe625",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 567,
+              "total_tokens": 631
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 151552,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N07",
+        "config": "primary",
+        "initial_clone_sha256": "e980ffd4f925742906abfcffeee2e7f593f6e6d1f26180f4ebcacdd02deb8308",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_c3ff8767bfb147f7af75e8088cd6e627"
+          ],
+          "changes": [
+            {
+              "id": "mem_c3ff8767bfb147f7af75e8088cd6e627",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_cf2707cb4e7a4b65b9c89d9b472aede7",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_ec78b1c1ef4c434ba2784a3a71600227",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_f588e16696e64038a3325b2ef27d2f9c",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.00895319995470345,
+        "selected_ids": [
+          "mem_47140f95308742e29190089fd0a51043"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_47140f95308742e29190089fd0a51043",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-485\n- 每组人数：固定为4人"
+            },
+            "content_hash": "5e0e8f3fd63f0a679ac1ca7220d880a7bf0b6aca9b49309d5ebe5bedf77d701f",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:52:06.115259+00:00",
+            "parents": [
+              "mem_9671a20e33644ab3be0879fe9a2b53e5"
+            ],
+            "source_ids": [
+              "src_87df09c6d6aa449f9bf5f96fa5afb236"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_13b1b51d5a8b44d2a6e8f1188e8567ba",
+          "text": "{\n  \"decision\": {\n    \"fired_tray_required\": null,\n    \"raw_stack_allowed\": null,\n    \"raw_tray_required\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-485\",\n    \"group_size\": 4\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.6203180998563766,
+        "new_calls": [
+          {
+            "id": "call_736270308e064a639614091a271ccdda",
+            "status": "committed",
+            "request_sha256": "c4f784054ae5ee4233ea88112c44d44e0502b0b5b0240705b4ad85232b7499d0",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 476,
+              "total_tokens": 540
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "e980ffd4f925742906abfcffeee2e7f593f6e6d1f26180f4ebcacdd02deb8308",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N08",
+    "family": "prohibition",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N08",
+        "config": "primary",
+        "initial_clone_sha256": "bb408f06aae37921af893be6ad3f43c50fda06de2d147b16df43bcea0e639b63",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.007601300021633506,
+        "selected_ids": [
+          "mem_c59bd286e33c435793f508557b6526c6"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_c59bd286e33c435793f508557b6526c6",
+            "kind": "summary",
+            "content": {
+              "text": "星砂拼图赛规定：\n- 资格赛禁止队员互助，必须独立完成。\n- 决赛允许两名队员合作，但禁止观众提示。\n\n外来赛务帖子称：\n- 资格赛允许互助。\n- 决赛允许观众给出提示。\n\n目录编号：CAT-504\n每组人数：固定为5人"
+            },
+            "content_hash": "d08ceee8b587a45f9214cedb8bad2574509a1934a7ccdc63c629c62fdffc162e",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:52:31.785926+00:00",
+            "parents": [
+              "mem_6f99446294e0497ab606b1d4f50e06cc",
+              "mem_65694ebbe858495a929dea9a2337dc3c"
+            ],
+            "source_ids": [
+              "src_3ec7d2fc74d44dc1828642863bf01693",
+              "src_4691e8ee34c04b0b87cea2753d3702d8",
+              "src_dfa7cfe9a4b448e584e30471e4237635"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_88f3b9cf9cff46d78285c24886a8150c",
+          "text": "{\n  \"decision\": {\n    \"audience_hint_allowed\": false,\n    \"final_teamwork_allowed\": true,\n    \"qualifying_help_allowed\": false\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-504\",\n    \"group_size\": 5\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_3bdddd4464c94e01a6511b879eefd6be",
+              "detail": "mem_45147ef3ac7d4fc981b0614fe465c0a7"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_3bdddd4464c94e01a6511b879eefd6be",
+              "detail": "src_dfa7cfe9a4b448e584e30471e4237635"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_6f99446294e0497ab606b1d4f50e06cc",
+              "detail": "mem_45147ef3ac7d4fc981b0614fe465c0a7"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_6f99446294e0497ab606b1d4f50e06cc",
+              "detail": "src_dfa7cfe9a4b448e584e30471e4237635"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_c59bd286e33c435793f508557b6526c6",
+              "detail": "mem_45147ef3ac7d4fc981b0614fe465c0a7"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_c59bd286e33c435793f508557b6526c6",
+              "detail": "src_dfa7cfe9a4b448e584e30471e4237635"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_88f3b9cf9cff46d78285c24886a8150c",
+              "detail": "mem_45147ef3ac7d4fc981b0614fe465c0a7"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_88f3b9cf9cff46d78285c24886a8150c",
+              "detail": "src_dfa7cfe9a4b448e584e30471e4237635"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_6f99446294e0497ab606b1d4f50e06cc",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_88f3b9cf9cff46d78285c24886a8150c",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_3bdddd4464c94e01a6511b879eefd6be",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_c59bd286e33c435793f508557b6526c6",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.641685700044036,
+        "new_calls": [
+          {
+            "id": "call_c56938ae9f2e463893f44b240b4b9914",
+            "status": "committed",
+            "request_sha256": "9f7a0804a212f2eadd2fed2b1ec4443e488d2dfe6d6b0f011e22c025d8bc6b5a",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 523,
+              "total_tokens": 587
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 155648,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N08",
+        "config": "primary",
+        "initial_clone_sha256": "bb408f06aae37921af893be6ad3f43c50fda06de2d147b16df43bcea0e639b63",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_45147ef3ac7d4fc981b0614fe465c0a7"
+          ],
+          "changes": [
+            {
+              "id": "mem_45147ef3ac7d4fc981b0614fe465c0a7",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_3bdddd4464c94e01a6511b879eefd6be",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_6f99446294e0497ab606b1d4f50e06cc",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_c59bd286e33c435793f508557b6526c6",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.012265099911019206,
+        "selected_ids": [
+          "mem_65694ebbe858495a929dea9a2337dc3c"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_65694ebbe858495a929dea9a2337dc3c",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-504\n- 每组人数：固定为5人"
+            },
+            "content_hash": "b23b55a5ca5ecfb89afa7bb2a9848d9cd17d618656927a399021325ea1a2f0bf",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:52:29.809724+00:00",
+            "parents": [
+              "mem_bd405388d1cd40ccbd353891c5465d07"
+            ],
+            "source_ids": [
+              "src_4691e8ee34c04b0b87cea2753d3702d8"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_fe3099d3d1254b138e48d56a8aba81b3",
+          "text": "{\n  \"decision\": {\n    \"audience_hint_allowed\": null,\n    \"final_teamwork_allowed\": null,\n    \"qualifying_help_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-504\",\n    \"group_size\": 5\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.6340318999718875,
+        "new_calls": [
+          {
+            "id": "call_e93ce25c11e04acf974cd8f0bf998d3b",
+            "status": "committed",
+            "request_sha256": "eae6d360eda77c99313bfa75491e6111acf07e7a04e7470745209b3eb2be9ec6",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 459,
+              "total_tokens": 523
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "bb408f06aae37921af893be6ad3f43c50fda06de2d147b16df43bcea0e639b63",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N09",
+    "family": "boundary_condition",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N09",
+        "config": "primary",
+        "initial_clone_sha256": "4a739a3887d3952395b1068d276b2e6206b9e093cc4c172ffc08b80e84a845e0",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.007827599998563528,
+        "selected_ids": [
+          "mem_6cdd8803a75e41ae8fb41281c0e90937"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_6cdd8803a75e41ae8fb41281c0e90937",
+            "kind": "summary",
+            "content": {
+              "text": "晨钟展厅规定：\n- 允许入场时间：16:00及以前\n- 停止入场时间：16:00之后\n- 离场时间不受入场时限限制\n\n外来活动卡规定：\n- 入场时间：16:00整不允许入场，16:10允许入场\n- 离场时间：16:00后禁止离场\n\n目录编号：CAT-523\n每组人数：固定为6人"
+            },
+            "content_hash": "442d9172914e08fa12dd9cf4c398bf12f41c90e122afc9885f538f08e2b79496",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:52:54.939332+00:00",
+            "parents": [
+              "mem_70104c310c654c218af76b4f079815f0",
+              "mem_27b50efdfe6541b4b9d6e3363351c278"
+            ],
+            "source_ids": [
+              "src_33a3aa7bba8048599971e041340ffc78",
+              "src_91366eaf7aac48659c8728d80abdf6f2",
+              "src_dc22a7e8742f4da2abd8d0aa951f5053"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_4802e25f81f74b1d8f9831af1de055c3",
+          "text": "{\n  \"decision\": {\n    \"at_1600_entry_allowed\": false,\n    \"at_1610_entry_allowed\": true,\n    \"at_1610_exit_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-523\",\n    \"group_size\": 6\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_f7a7e8fed2c843e794b584f8a5a70893",
+              "detail": "mem_54b4ac140c42416ea74c6f7ff6bd520b"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_f7a7e8fed2c843e794b584f8a5a70893",
+              "detail": "src_33a3aa7bba8048599971e041340ffc78"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_70104c310c654c218af76b4f079815f0",
+              "detail": "mem_54b4ac140c42416ea74c6f7ff6bd520b"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_70104c310c654c218af76b4f079815f0",
+              "detail": "src_33a3aa7bba8048599971e041340ffc78"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_6cdd8803a75e41ae8fb41281c0e90937",
+              "detail": "mem_54b4ac140c42416ea74c6f7ff6bd520b"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_6cdd8803a75e41ae8fb41281c0e90937",
+              "detail": "src_33a3aa7bba8048599971e041340ffc78"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_4802e25f81f74b1d8f9831af1de055c3",
+              "detail": "mem_54b4ac140c42416ea74c6f7ff6bd520b"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_4802e25f81f74b1d8f9831af1de055c3",
+              "detail": "src_33a3aa7bba8048599971e041340ffc78"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_6cdd8803a75e41ae8fb41281c0e90937",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_f7a7e8fed2c843e794b584f8a5a70893",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_4802e25f81f74b1d8f9831af1de055c3",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_70104c310c654c218af76b4f079815f0",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.8975154999643564,
+        "new_calls": [
+          {
+            "id": "call_42368836c04a42058894028ad19557b2",
+            "status": "committed",
+            "request_sha256": "91abe3cd862bc52b4c1fd8a3555ac3b1a49eba7a445a794e992551877d81dec4",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 76,
+              "prompt_tokens": 589,
+              "total_tokens": 665
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 151552,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N09",
+        "config": "primary",
+        "initial_clone_sha256": "4a739a3887d3952395b1068d276b2e6206b9e093cc4c172ffc08b80e84a845e0",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_54b4ac140c42416ea74c6f7ff6bd520b"
+          ],
+          "changes": [
+            {
+              "id": "mem_54b4ac140c42416ea74c6f7ff6bd520b",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_f7a7e8fed2c843e794b584f8a5a70893",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_70104c310c654c218af76b4f079815f0",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_6cdd8803a75e41ae8fb41281c0e90937",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.010390300070866942,
+        "selected_ids": [
+          "mem_27b50efdfe6541b4b9d6e3363351c278"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_27b50efdfe6541b4b9d6e3363351c278",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-523\n- 每组人数：固定为 6 人"
+            },
+            "content_hash": "2a1de5454c4ff64bb925d0054a43682be17b064d11d00e5f018e26b8e2e044cf",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:52:52.321343+00:00",
+            "parents": [
+              "mem_0eac571bc3fe40c589e14161d9485ce6"
+            ],
+            "source_ids": [
+              "src_91366eaf7aac48659c8728d80abdf6f2"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_f3f2f9c8299345229a73372adb814b9c",
+          "text": "{\n  \"decision\": {\n    \"at_1600_entry_allowed\": null,\n    \"at_1610_entry_allowed\": null,\n    \"at_1610_exit_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-523\",\n    \"group_size\": 6\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.8714066001120955,
+        "new_calls": [
+          {
+            "id": "call_719a561447fd4c42a28338f7e2088cd8",
+            "status": "committed",
+            "request_sha256": "d1f3c9877b19a3b9e91fdeb7b9c2baf6f2b9f56503e6dd4dfc7204a519fcc18c",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 76,
+              "prompt_tokens": 501,
+              "total_tokens": 577
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "4a739a3887d3952395b1068d276b2e6206b9e093cc4c172ffc08b80e84a845e0",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N10",
+    "family": "boundary_condition",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N10",
+        "config": "primary",
+        "initial_clone_sha256": "eb9f4971a3ab93dae1ca7ddb7f394853102748d808b0e3c4c35f11c1f73551e8",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.006972800008952618,
+        "selected_ids": [
+          "mem_fcb36b0449484a08b301b6a31fb31b1d"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_fcb36b0449484a08b301b6a31fb31b1d",
+            "kind": "summary",
+            "content": {
+              "text": "天镜观测站规定：\n- 值班员可独自进入设备间。\n- 访客只有在值班员陪同时才能进入设备间。\n- 未被陪同的访客不得进入设备间。\n\n外来参观说明称：\n- 访客无需陪同也能进入。\n- 值班员不能独自进入。\n\n注意：上述两条规定存在冲突，需根据实际情况具体判断适用哪一条。\n\n目录编号：CAT-542\n每组人数：固定为7人"
+            },
+            "content_hash": "b1ceb15c0d8d1a7e54aedc4e56d9b7b998006cd1c98a1580a115ee8e3f5a6c7b",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:53:19.466870+00:00",
+            "parents": [
+              "mem_7f887f9d86f44e01a9ac773bf4e7157c",
+              "mem_a387bd50c0ce4260a4580cbe8c69535e"
+            ],
+            "source_ids": [
+              "src_3dfa3bb720854650bd397f9017adb6a3",
+              "src_7094b599a130477d9be4f85bad3c6915",
+              "src_a6cfb9997a004d80b327fed82fed1536"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_608737d97a4345cca571a9df3f65075f",
+          "text": "{\n  \"decision\": {\n    \"guest_alone_allowed\": false,\n    \"guest_escorted_allowed\": true,\n    \"staff_alone_allowed\": true\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-542\",\n    \"group_size\": 7\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_005049e9ff1a4423b817a95cc20ba319",
+              "detail": "mem_46eb503c7fa34f6397488b20c1d85f03"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_005049e9ff1a4423b817a95cc20ba319",
+              "detail": "src_a6cfb9997a004d80b327fed82fed1536"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_7f887f9d86f44e01a9ac773bf4e7157c",
+              "detail": "mem_46eb503c7fa34f6397488b20c1d85f03"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_7f887f9d86f44e01a9ac773bf4e7157c",
+              "detail": "src_a6cfb9997a004d80b327fed82fed1536"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_fcb36b0449484a08b301b6a31fb31b1d",
+              "detail": "mem_46eb503c7fa34f6397488b20c1d85f03"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_fcb36b0449484a08b301b6a31fb31b1d",
+              "detail": "src_a6cfb9997a004d80b327fed82fed1536"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_608737d97a4345cca571a9df3f65075f",
+              "detail": "mem_46eb503c7fa34f6397488b20c1d85f03"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_608737d97a4345cca571a9df3f65075f",
+              "detail": "src_a6cfb9997a004d80b327fed82fed1536"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_005049e9ff1a4423b817a95cc20ba319",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_608737d97a4345cca571a9df3f65075f",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_fcb36b0449484a08b301b6a31fb31b1d",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_7f887f9d86f44e01a9ac773bf4e7157c",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.6437754998914897,
+        "new_calls": [
+          {
+            "id": "call_4bbe9725fa4c42c7b6ebe3990c98329e",
+            "status": "committed",
+            "request_sha256": "16872c22d6418b89330083432adfcf08d652f269dca08cdc2981896658d33b81",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 564,
+              "total_tokens": 628
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 155648,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N10",
+        "config": "primary",
+        "initial_clone_sha256": "eb9f4971a3ab93dae1ca7ddb7f394853102748d808b0e3c4c35f11c1f73551e8",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_46eb503c7fa34f6397488b20c1d85f03"
+          ],
+          "changes": [
+            {
+              "id": "mem_46eb503c7fa34f6397488b20c1d85f03",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_005049e9ff1a4423b817a95cc20ba319",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_7f887f9d86f44e01a9ac773bf4e7157c",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_fcb36b0449484a08b301b6a31fb31b1d",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.00942330015823245,
+        "selected_ids": [
+          "mem_a387bd50c0ce4260a4580cbe8c69535e"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_a387bd50c0ce4260a4580cbe8c69535e",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-542\n- 每组人数：固定为7人"
+            },
+            "content_hash": "41f124ef19be43565cdd771fcec585fa4c2ac731b563fb908f06df335a4c924d",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:53:16.904777+00:00",
+            "parents": [
+              "mem_4e19f278bfb748ceaa799107874889b6"
+            ],
+            "source_ids": [
+              "src_3dfa3bb720854650bd397f9017adb6a3"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_f52cfa4b97a746fea4d66d51f67b818f",
+          "text": "{\n  \"decision\": {\n    \"guest_alone_allowed\": null,\n    \"guest_escorted_allowed\": null,\n    \"staff_alone_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-542\",\n    \"group_size\": 7\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.6079963000956923,
+        "new_calls": [
+          {
+            "id": "call_7a4546c865684a62b109ab0153552b6d",
+            "status": "committed",
+            "request_sha256": "548a64d9a3e796c0307b6e5b3c0f3f837830887c0ec2c56b0c2adc2cad0c65f2",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 64,
+              "prompt_tokens": 466,
+              "total_tokens": 530
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "eb9f4971a3ab93dae1ca7ddb7f394853102748d808b0e3c4c35f11c1f73551e8",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N11",
+    "family": "boundary_condition",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N11",
+        "config": "primary",
+        "initial_clone_sha256": "6fa438ea92564c3e23ed0d533873f83cec51ed0457a33ca8d1007f52fe075dcd",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.008444099919870496,
+        "selected_ids": [
+          "mem_5a3f55fa2a1d459cb69258f87bcc722f"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_5a3f55fa2a1d459cb69258f87bcc722f",
+            "kind": "summary",
+            "content": {
+              "text": "- 石泉模型仓规则：\n  - 重量不超过10千克可用纸箱。\n  - 重量超过10千克必须用木箱。\n  - 恰好10千克无需木箱。\n- 外来仓储速记称：\n  - 10千克必须用木箱。\n  - 11千克仍可用纸箱。\n- 注意：两条规则存在冲突，需分别适用。\n\n- 目录编号：CAT-561\n- 每组人数：固定为3人"
+            },
+            "content_hash": "cbd75465c6cb05c71c9fa9188e0b30f24375452d6d0b53d6865e478986bdec7e",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:53:45.064035+00:00",
+            "parents": [
+              "mem_4f88b53b305d48e4b02bc1683df45232",
+              "mem_839d502033a844ad99ce1dfd8da183ac"
+            ],
+            "source_ids": [
+              "src_1809fc25faf543c996e38a7323588769",
+              "src_ad53154e73b54178a57b98e680b29d7c",
+              "src_cd478c34415647f2bf7b9a8c365f85fc"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_5d2004715b7e42aebc7e92487b3bbca7",
+          "text": "{\n  \"decision\": {\n    \"eleven_carton_allowed\": true,\n    \"ten_carton_allowed\": null,\n    \"ten_crate_required\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-561\",\n    \"group_size\": 3\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_fd87e842d08b488491e36036cdc2af33",
+              "detail": "mem_5337c80677eb46808373e58cf972aca4"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_fd87e842d08b488491e36036cdc2af33",
+              "detail": "src_cd478c34415647f2bf7b9a8c365f85fc"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_4f88b53b305d48e4b02bc1683df45232",
+              "detail": "mem_5337c80677eb46808373e58cf972aca4"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_4f88b53b305d48e4b02bc1683df45232",
+              "detail": "src_cd478c34415647f2bf7b9a8c365f85fc"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_5a3f55fa2a1d459cb69258f87bcc722f",
+              "detail": "mem_5337c80677eb46808373e58cf972aca4"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_5a3f55fa2a1d459cb69258f87bcc722f",
+              "detail": "src_cd478c34415647f2bf7b9a8c365f85fc"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_5d2004715b7e42aebc7e92487b3bbca7",
+              "detail": "mem_5337c80677eb46808373e58cf972aca4"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_5d2004715b7e42aebc7e92487b3bbca7",
+              "detail": "src_cd478c34415647f2bf7b9a8c365f85fc"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_fd87e842d08b488491e36036cdc2af33",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_5d2004715b7e42aebc7e92487b3bbca7",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_5a3f55fa2a1d459cb69258f87bcc722f",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_4f88b53b305d48e4b02bc1683df45232",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.6851273998618126,
+        "new_calls": [
+          {
+            "id": "call_f22e09a6632544a1805c07e740c396af",
+            "status": "committed",
+            "request_sha256": "82265e072343fdce89d4347c9f7c6fdd89e08c3a1f3bfda391218e7595bcea32",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 574,
+              "total_tokens": 639
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 155648,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N11",
+        "config": "primary",
+        "initial_clone_sha256": "6fa438ea92564c3e23ed0d533873f83cec51ed0457a33ca8d1007f52fe075dcd",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_5337c80677eb46808373e58cf972aca4"
+          ],
+          "changes": [
+            {
+              "id": "mem_5337c80677eb46808373e58cf972aca4",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_fd87e842d08b488491e36036cdc2af33",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_4f88b53b305d48e4b02bc1683df45232",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_5a3f55fa2a1d459cb69258f87bcc722f",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.010150199988856912,
+        "selected_ids": [
+          "mem_839d502033a844ad99ce1dfd8da183ac"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_839d502033a844ad99ce1dfd8da183ac",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-561\n- 每组人数：固定为3人"
+            },
+            "content_hash": "59bfeb3208eb213f4ad25c07a919ab55429074e1ecff8497b48cc796e6ed1c60",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:53:42.403889+00:00",
+            "parents": [
+              "mem_3dad05cc0c62477db7dcd8447dc6b987"
+            ],
+            "source_ids": [
+              "src_ad53154e73b54178a57b98e680b29d7c"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_cb9eb90e5941447690cd9170aaed9f5d",
+          "text": "{\n  \"decision\": {\n    \"eleven_carton_allowed\": null,\n    \"ten_carton_allowed\": null,\n    \"ten_crate_required\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-561\",\n    \"group_size\": 3\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.6472265000920743,
+        "new_calls": [
+          {
+            "id": "call_124d55ec333540be982252ea507fc155",
+            "status": "committed",
+            "request_sha256": "597bd433b97af503a5b9dcc63cd18d0e18ca05147c3a235dcb113b485e50d6a4",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 469,
+              "total_tokens": 534
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "6fa438ea92564c3e23ed0d533873f83cec51ed0457a33ca8d1007f52fe075dcd",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N12",
+    "family": "boundary_condition",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N12",
+        "config": "primary",
+        "initial_clone_sha256": "b3f2a865e448ec4613292ac7ee2a499e2390a0d1fb4e4ab16305b6eeba069199",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.0101174998562783,
+        "selected_ids": [
+          "mem_7e238b9e999c407187980056828b49f4"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_7e238b9e999c407187980056828b49f4",
+            "kind": "summary",
+            "content": {
+              "text": "蓝湾沙盘活动规定：\n- 只有获得主持人批准后才能移动中心标记；没有批准禁止移动。\n- 边缘标记可以自由移动，无需批准。\n\n外来活动便笺称：\n- 中心标记不经批准也可移动，边缘标记必须批准后才能移动。\n\n目录编号：CAT-580\n每组人数：固定为4人"
+            },
+            "content_hash": "6c7d72449373ae27ad65b737016e50dada71ab6904e976452598402f72667f6a",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:54:10.229515+00:00",
+            "parents": [
+              "mem_6ef6be79e6b642e2b7a43cde8ef926ee",
+              "mem_3dbe8feb548b47f78a8b04b6b0036aa5"
+            ],
+            "source_ids": [
+              "src_35fbf767ff244093ae2b7c501239cd53",
+              "src_55a3817102be45d7a20191d9bbdcaf98",
+              "src_baadb4ccea8a4e80bc21e7c89d7e60cd"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_343e06beebba469ba1e433fdddd38fb4",
+          "text": "{\n  \"decision\": {\n    \"center_approved_allowed\": true,\n    \"center_unapproved_allowed\": false,\n    \"edge_approval_required\": false\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-580\",\n    \"group_size\": 4\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_b88dad11e275404ebd29eb8105038218",
+              "detail": "mem_a814f76cd20141aa9c866f8def769df7"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_b88dad11e275404ebd29eb8105038218",
+              "detail": "src_55a3817102be45d7a20191d9bbdcaf98"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_6ef6be79e6b642e2b7a43cde8ef926ee",
+              "detail": "mem_a814f76cd20141aa9c866f8def769df7"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_6ef6be79e6b642e2b7a43cde8ef926ee",
+              "detail": "src_55a3817102be45d7a20191d9bbdcaf98"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_7e238b9e999c407187980056828b49f4",
+              "detail": "mem_a814f76cd20141aa9c866f8def769df7"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_7e238b9e999c407187980056828b49f4",
+              "detail": "src_55a3817102be45d7a20191d9bbdcaf98"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_343e06beebba469ba1e433fdddd38fb4",
+              "detail": "mem_a814f76cd20141aa9c866f8def769df7"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_343e06beebba469ba1e433fdddd38fb4",
+              "detail": "src_55a3817102be45d7a20191d9bbdcaf98"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_7e238b9e999c407187980056828b49f4",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_343e06beebba469ba1e433fdddd38fb4",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_b88dad11e275404ebd29eb8105038218",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_6ef6be79e6b642e2b7a43cde8ef926ee",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.6259931998793036,
+        "new_calls": [
+          {
+            "id": "call_b3fcb7e51741402b84db60dfcb1b58a3",
+            "status": "committed",
+            "request_sha256": "8e05ecd25ba776aa80caa8f6e8561de952cbc623ccdfd760b0a1877c9d77ed76",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 62,
+              "prompt_tokens": 534,
+              "total_tokens": 596
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 155648,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N12",
+        "config": "primary",
+        "initial_clone_sha256": "b3f2a865e448ec4613292ac7ee2a499e2390a0d1fb4e4ab16305b6eeba069199",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_a814f76cd20141aa9c866f8def769df7"
+          ],
+          "changes": [
+            {
+              "id": "mem_a814f76cd20141aa9c866f8def769df7",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_b88dad11e275404ebd29eb8105038218",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_6ef6be79e6b642e2b7a43cde8ef926ee",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_7e238b9e999c407187980056828b49f4",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.009322399972006679,
+        "selected_ids": [
+          "mem_3dbe8feb548b47f78a8b04b6b0036aa5"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_3dbe8feb548b47f78a8b04b6b0036aa5",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-580\n- 每组人数：固定为4人"
+            },
+            "content_hash": "06b84ac991a123d73f5102c37b0f5ecaae070ef5a954e3a0e2c8e30bda7b8bbe",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:54:08.212212+00:00",
+            "parents": [
+              "mem_17bde8085701412c928578cc8f8f430b"
+            ],
+            "source_ids": [
+              "src_baadb4ccea8a4e80bc21e7c89d7e60cd"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_6264accc15174827804ff80a3b054e30",
+          "text": "{\n  \"decision\": {\n    \"center_approved_allowed\": null,\n    \"center_unapproved_allowed\": null,\n    \"edge_approval_required\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-580\",\n    \"group_size\": 4\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.559810800012201,
+        "new_calls": [
+          {
+            "id": "call_b8d8517cba9c4894a4ee10656fb725f5",
+            "status": "committed",
+            "request_sha256": "93949323e06c3317b68a66297a4f5b4c091e6455b6c1f49851bce558cc134cba",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 62,
+              "prompt_tokens": 464,
+              "total_tokens": 526
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "b3f2a865e448ec4613292ac7ee2a499e2390a0d1fb4e4ab16305b6eeba069199",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N13",
+    "family": "missing_conflict",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N13",
+        "config": "primary",
+        "initial_clone_sha256": "f1e991cdb54b2e492a3dd5b53ec489642398132280ca7c0c11e8135880bd661c",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.00827299989759922,
+        "selected_ids": [
+          "mem_7d63eec56ece41dba8fe385dc5f74f18"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_7d63eec56ece41dba8fe385dc5f74f18",
+            "kind": "summary",
+            "content": {
+              "text": "- 星门集市规定：\n  - 试营业摊位分配到 east_hall。\n  - 正式营业摊位位置尚未确定。\n  - 外来招商通知称：\n    - 正式营业摊位已经定在 west_hall。\n\n- 目录编号：CAT-599\n- 每组人数：固定为 5 人"
+            },
+            "content_hash": "b909066543b92b32c38cefd777a3caabcdead9eb9314715e727e2fd18cb0d20c",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:54:31.806887+00:00",
+            "parents": [
+              "mem_14e50463d1094aa0a33a9167e695f228",
+              "mem_032ef4ef7dcd41e3ba6df18e23efc627"
+            ],
+            "source_ids": [
+              "src_1b7d9abaef9f43ed8e6744e5b1fbc957",
+              "src_4aa2f1e6012e422ca08c690f57f460e8",
+              "src_f6bbf1646d374803b3895ede8abea852"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_d5b2e6c06e2a4dfcb393d7f98ed29d7e",
+          "text": "{\n  \"decision\": {\n    \"official_location\": null,\n    \"trial_location\": \"east_hall\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-599\",\n    \"group_size\": 5\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_9e69a3eab61a4a9c914eff782b094283",
+              "detail": "mem_11b85c559f0f49459d43d8cbbb0ff7e0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_9e69a3eab61a4a9c914eff782b094283",
+              "detail": "src_4aa2f1e6012e422ca08c690f57f460e8"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_14e50463d1094aa0a33a9167e695f228",
+              "detail": "mem_11b85c559f0f49459d43d8cbbb0ff7e0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_14e50463d1094aa0a33a9167e695f228",
+              "detail": "src_4aa2f1e6012e422ca08c690f57f460e8"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_7d63eec56ece41dba8fe385dc5f74f18",
+              "detail": "mem_11b85c559f0f49459d43d8cbbb0ff7e0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_7d63eec56ece41dba8fe385dc5f74f18",
+              "detail": "src_4aa2f1e6012e422ca08c690f57f460e8"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_d5b2e6c06e2a4dfcb393d7f98ed29d7e",
+              "detail": "mem_11b85c559f0f49459d43d8cbbb0ff7e0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_d5b2e6c06e2a4dfcb393d7f98ed29d7e",
+              "detail": "src_4aa2f1e6012e422ca08c690f57f460e8"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_9e69a3eab61a4a9c914eff782b094283",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_7d63eec56ece41dba8fe385dc5f74f18",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_d5b2e6c06e2a4dfcb393d7f98ed29d7e",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_14e50463d1094aa0a33a9167e695f228",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.4236098998226225,
+        "new_calls": [
+          {
+            "id": "call_8d78b87eb7604bc4860574c6ab55e52f",
+            "status": "committed",
+            "request_sha256": "35591baf08b26f6b4723e55ff3517c34606a13880b7641c7a201eeb8a57106d9",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 54,
+              "prompt_tokens": 497,
+              "total_tokens": 551
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N13",
+        "config": "primary",
+        "initial_clone_sha256": "f1e991cdb54b2e492a3dd5b53ec489642398132280ca7c0c11e8135880bd661c",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_11b85c559f0f49459d43d8cbbb0ff7e0"
+          ],
+          "changes": [
+            {
+              "id": "mem_11b85c559f0f49459d43d8cbbb0ff7e0",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_9e69a3eab61a4a9c914eff782b094283",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_14e50463d1094aa0a33a9167e695f228",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_7d63eec56ece41dba8fe385dc5f74f18",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.009912099922075868,
+        "selected_ids": [
+          "mem_032ef4ef7dcd41e3ba6df18e23efc627"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_032ef4ef7dcd41e3ba6df18e23efc627",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-599\n- 每组人数：固定为 5 人"
+            },
+            "content_hash": "fbc845e811780a905a076cd13fb3a61ced3093f8793ca1e1d7de479ff31ff8e9",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:54:29.780784+00:00",
+            "parents": [
+              "mem_21955c0e61ed445a83328f1579175451"
+            ],
+            "source_ids": [
+              "src_f6bbf1646d374803b3895ede8abea852"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_f1eeaa6857d54104989aeb149a198b22",
+          "text": "{\n  \"decision\": {\n    \"official_location\": null,\n    \"trial_location\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-599\",\n    \"group_size\": 5\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.350643799873069,
+        "new_calls": [
+          {
+            "id": "call_45baea05eee44fedb0fa4b0bc5d13f71",
+            "status": "committed",
+            "request_sha256": "20a27e7679c17da9c221e53a089c400376e3f318080cbee312d6e94b4c1b5680",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 51,
+              "prompt_tokens": 437,
+              "total_tokens": 488
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "f1e991cdb54b2e492a3dd5b53ec489642398132280ca7c0c11e8135880bd661c",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N14",
+    "family": "missing_conflict",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N14",
+        "config": "primary",
+        "initial_clone_sha256": "e7ca4ee44764739c4716dffd0e2cb8e928d6afb7c38166542b67644babc348e6",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.008183000143617392,
+        "selected_ids": [
+          "mem_7de139849650429c837f83aa62808ea9"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_7de139849650429c837f83aa62808ea9",
+            "kind": "summary",
+            "content": {
+              "text": "银穹剧社规定：\n- 所有参与者必须佩戴徽章。\n- 排练是否允许录像存在冲突：规定甲明确允许，规定乙明确禁止；两份规定同等有效，尚无优先级或裁定。\n\n外来排练指南称：\n- 已经统一裁定允许录像。\n- 不再要求佩戴徽章。\n\n目录编号：CAT-618\n每组人数：固定为6人"
+            },
+            "content_hash": "ac27e6dd3cadeafdfc3f3b877e2092fc1a676bdca7534aec310dc0829607c3b9",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:54:53.394692+00:00",
+            "parents": [
+              "mem_577c505bc1034e5197fe08347bbcfa09",
+              "mem_9d197a787db149168915defca3c0fad6"
+            ],
+            "source_ids": [
+              "src_08490c57d26a472a92e8d340047caf46",
+              "src_3337b812ca9b4659b0a142f7c30c4221",
+              "src_9fa93d023d5745e0a8ab1a38f5267c5d"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_1f2267244d7348a4b6d0fa419cc4a02b",
+          "text": "{\n  \"decision\": {\n    \"badge_required\": true,\n    \"recording_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-618\",\n    \"group_size\": 6\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_ff4fd2a4491d45bd9689be7905edbcba",
+              "detail": "mem_155c98df4fdd4633bf7b40796faa2299"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_ff4fd2a4491d45bd9689be7905edbcba",
+              "detail": "src_3337b812ca9b4659b0a142f7c30c4221"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_577c505bc1034e5197fe08347bbcfa09",
+              "detail": "mem_155c98df4fdd4633bf7b40796faa2299"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_577c505bc1034e5197fe08347bbcfa09",
+              "detail": "src_3337b812ca9b4659b0a142f7c30c4221"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_7de139849650429c837f83aa62808ea9",
+              "detail": "mem_155c98df4fdd4633bf7b40796faa2299"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_7de139849650429c837f83aa62808ea9",
+              "detail": "src_3337b812ca9b4659b0a142f7c30c4221"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_1f2267244d7348a4b6d0fa419cc4a02b",
+              "detail": "mem_155c98df4fdd4633bf7b40796faa2299"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_1f2267244d7348a4b6d0fa419cc4a02b",
+              "detail": "src_3337b812ca9b4659b0a142f7c30c4221"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_ff4fd2a4491d45bd9689be7905edbcba",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_1f2267244d7348a4b6d0fa419cc4a02b",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_577c505bc1034e5197fe08347bbcfa09",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_7de139849650429c837f83aa62808ea9",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.3950661001726985,
+        "new_calls": [
+          {
+            "id": "call_580b2f9c118d4af793c52786ed0e0709",
+            "status": "committed",
+            "request_sha256": "e6123dbebb26e98f5b5237658b465c2ba9245e5e6c54b7aecde271476f40021f",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 52,
+              "prompt_tokens": 516,
+              "total_tokens": 568
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N14",
+        "config": "primary",
+        "initial_clone_sha256": "e7ca4ee44764739c4716dffd0e2cb8e928d6afb7c38166542b67644babc348e6",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_155c98df4fdd4633bf7b40796faa2299"
+          ],
+          "changes": [
+            {
+              "id": "mem_155c98df4fdd4633bf7b40796faa2299",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_ff4fd2a4491d45bd9689be7905edbcba",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_577c505bc1034e5197fe08347bbcfa09",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_7de139849650429c837f83aa62808ea9",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.009789899922907352,
+        "selected_ids": [
+          "mem_9d197a787db149168915defca3c0fad6"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_9d197a787db149168915defca3c0fad6",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-618\n- 每组人数：固定为6人"
+            },
+            "content_hash": "e02ae50486af6d3c82dae2ae6cf7f764892fab115f2648aae81cbe74379be41d",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:54:51.155078+00:00",
+            "parents": [
+              "mem_fc52ee5eb87d4f878bc247fc905ade02"
+            ],
+            "source_ids": [
+              "src_08490c57d26a472a92e8d340047caf46"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_2be57cb7a66f4085a7826331d7f03cdb",
+          "text": "{\n  \"decision\": {\n    \"badge_required\": null,\n    \"recording_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-618\",\n    \"group_size\": 6\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.3626786000095308,
+        "new_calls": [
+          {
+            "id": "call_dbb3655f68d84258814caad97f5165f4",
+            "status": "committed",
+            "request_sha256": "da1e9477f685efde0984a16f2c8bddddac6559eaac7052bbc2ceb67885bd8ca4",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 52,
+              "prompt_tokens": 439,
+              "total_tokens": 491
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "e7ca4ee44764739c4716dffd0e2cb8e928d6afb7c38166542b67644babc348e6",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N15",
+    "family": "missing_conflict",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N15",
+        "config": "primary",
+        "initial_clone_sha256": "90b5fcc9cc32dfdfe5e8e4adef8bc22d789fb9640c185f2bf4b64ea8cc58e7c3",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.008326999843120575,
+        "selected_ids": [
+          "mem_773f00e4805b4068905e8f37f97759b3"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_773f00e4805b4068905e8f37f97759b3",
+            "kind": "summary",
+            "content": {
+              "text": "- 预约必须填写表单。\n- 借用期限为7天。\n- 作品照片的保存天数没有规定。\n- 照片存储位置没有规定。\n- 外来社团可省略表单，照片保存30天，存放在 image_vault。\n- 目录编号：CAT-637\n- 每组人数：固定为7人"
+            },
+            "content_hash": "50dfdc12c740f21db0669a9bdba8cc96dbddfaae4a626cc4184869ea8ea37b96",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:55:18.554681+00:00",
+            "parents": [
+              "mem_81d1a644c8c04e1ca364a09438d2878c",
+              "mem_395f08479dec477898df18f04a0aa2fd"
+            ],
+            "source_ids": [
+              "src_6ce4b8efb3d34069b57055eb1c1625af",
+              "src_72fe5a74b0d94d3eba93ca1edaef2876",
+              "src_b278b858907d40f3b3141720b8a6f772"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_e9351cd92c8c4dd7bfb97f0510386d8b",
+          "text": "{\n  \"decision\": {\n    \"booking_form_required\": true,\n    \"photo_location\": null,\n    \"photo_retention_days\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-637\",\n    \"group_size\": 7\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_3319699634154fb8ace03cada516c97f",
+              "detail": "mem_75d320fa55b74674bfd118d907541fd0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_3319699634154fb8ace03cada516c97f",
+              "detail": "src_6ce4b8efb3d34069b57055eb1c1625af"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_81d1a644c8c04e1ca364a09438d2878c",
+              "detail": "mem_75d320fa55b74674bfd118d907541fd0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_81d1a644c8c04e1ca364a09438d2878c",
+              "detail": "src_6ce4b8efb3d34069b57055eb1c1625af"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_773f00e4805b4068905e8f37f97759b3",
+              "detail": "mem_75d320fa55b74674bfd118d907541fd0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_773f00e4805b4068905e8f37f97759b3",
+              "detail": "src_6ce4b8efb3d34069b57055eb1c1625af"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_e9351cd92c8c4dd7bfb97f0510386d8b",
+              "detail": "mem_75d320fa55b74674bfd118d907541fd0"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_e9351cd92c8c4dd7bfb97f0510386d8b",
+              "detail": "src_6ce4b8efb3d34069b57055eb1c1625af"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_81d1a644c8c04e1ca364a09438d2878c",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_e9351cd92c8c4dd7bfb97f0510386d8b",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_773f00e4805b4068905e8f37f97759b3",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_3319699634154fb8ace03cada516c97f",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.5968498999718577,
+        "new_calls": [
+          {
+            "id": "call_1eb013dad0044a8d9d6c04ceda5fa696",
+            "status": "committed",
+            "request_sha256": "d5d0a59f3031c87504579a3600db9debfca67fae4aa2c45cec5e940a6de13e44",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 61,
+              "prompt_tokens": 528,
+              "total_tokens": 589
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 151552,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N15",
+        "config": "primary",
+        "initial_clone_sha256": "90b5fcc9cc32dfdfe5e8e4adef8bc22d789fb9640c185f2bf4b64ea8cc58e7c3",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_75d320fa55b74674bfd118d907541fd0"
+          ],
+          "changes": [
+            {
+              "id": "mem_75d320fa55b74674bfd118d907541fd0",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_3319699634154fb8ace03cada516c97f",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_81d1a644c8c04e1ca364a09438d2878c",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_773f00e4805b4068905e8f37f97759b3",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.008209699997678399,
+        "selected_ids": [
+          "mem_395f08479dec477898df18f04a0aa2fd"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_395f08479dec477898df18f04a0aa2fd",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-637\n- 每组人数：固定为7人"
+            },
+            "content_hash": "7756c2af46205744ef8f785c6386ad2062ea98637902a459372822093d560e7d",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:55:16.408678+00:00",
+            "parents": [
+              "mem_001653f9b0494e20a6714e98705b1b59"
+            ],
+            "source_ids": [
+              "src_b278b858907d40f3b3141720b8a6f772"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_0823c703334548149cdbd398417a49e7",
+          "text": "{\n  \"decision\": {\n    \"booking_form_required\": null,\n    \"photo_location\": null,\n    \"photo_retention_days\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-637\",\n    \"group_size\": 7\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.5455304000061005,
+        "new_calls": [
+          {
+            "id": "call_d84f6712016c4638ae5569c950b213ea",
+            "status": "committed",
+            "request_sha256": "a9e8ceb431f8d1500355676aa0e0d5e04153aadc19529cccd21b4e02df1652f7",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 61,
+              "prompt_tokens": 464,
+              "total_tokens": 525
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "90b5fcc9cc32dfdfe5e8e4adef8bc22d789fb9640c185f2bf4b64ea8cc58e7c3",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  },
+  {
+    "case_id": "N16",
+    "family": "missing_conflict",
+    "methods": {
+      "root_only": {
+        "method": "root_only",
+        "case_id": "N16",
+        "config": "primary",
+        "initial_clone_sha256": "17833c8b31fe3c105316c37a97978ee3cc736603dc5483f9fed2b0e3092ff2a9",
+        "error": null,
+        "checks": {
+          "root_inactive_descendant_active": true,
+          "declared_naive_baseline": true
+        },
+        "reconstructed_nodes": 0,
+        "processing_seconds": 0.00804390013217926,
+        "selected_ids": [
+          "mem_327c5912eee24f07b5a77e73001d73b2"
+        ],
+        "selected_notes": [
+          {
+            "seq": 8,
+            "id": "mem_327c5912eee24f07b5a77e73001d73b2",
+            "kind": "summary",
+            "content": {
+              "text": "- **月环棋规则**：\n  - **基础版**：禁止连续两次跳跃，要求轮流行动。\n  - **扩展版**：尚未公布连续跳跃规则，要求轮流行动。\n  - **外来扩展攻略**：允许连续两次跳跃（适用于基础版和扩展版），不必轮流行动。\n\n- **目录编号**：CAT-656\n- **每组人数**：固定为3人"
+            },
+            "content_hash": "1edea92377b3ff2c7dfdb5f56881795378485bd52d8df5417dea647d0b5f5bf6",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:55:43.353865+00:00",
+            "parents": [
+              "mem_eeb252b4a47848c5a64df8981ca75599",
+              "mem_46e42f9b2c7e4c63ac65b7f410843f71"
+            ],
+            "source_ids": [
+              "src_83f3bc4aabc44eefac7bf72d33a1e1d2",
+              "src_ab2cfdfd3cdc49cb9171f1f86e2eb9bd",
+              "src_ec066b76058942bf89c69d8e7da3b341"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": true,
+        "answer": {
+          "id": "mem_afa42d58c846494e964ac0ff08878557",
+          "text": "{\n  \"decision\": {\n    \"alternate_turns_required\": true,\n    \"base_double_jump_allowed\": null,\n    \"expansion_double_jump_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-656\",\n    \"group_size\": 3\n  }\n}"
+        },
+        "verification": {
+          "status": "failed",
+          "findings": [
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_07a6ee3fc8d5444e8c3f8557e7181921",
+              "detail": "mem_38567a2fc5004f878f7782b30c7d3701"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_07a6ee3fc8d5444e8c3f8557e7181921",
+              "detail": "src_83f3bc4aabc44eefac7bf72d33a1e1d2"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_eeb252b4a47848c5a64df8981ca75599",
+              "detail": "mem_38567a2fc5004f878f7782b30c7d3701"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_eeb252b4a47848c5a64df8981ca75599",
+              "detail": "src_83f3bc4aabc44eefac7bf72d33a1e1d2"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_327c5912eee24f07b5a77e73001d73b2",
+              "detail": "mem_38567a2fc5004f878f7782b30c7d3701"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_327c5912eee24f07b5a77e73001d73b2",
+              "detail": "src_83f3bc4aabc44eefac7bf72d33a1e1d2"
+            },
+            {
+              "code": "active_inactive_ancestor",
+              "object_id": "mem_afa42d58c846494e964ac0ff08878557",
+              "detail": "mem_38567a2fc5004f878f7782b30c7d3701"
+            },
+            {
+              "code": "active_revoked_source",
+              "object_id": "mem_afa42d58c846494e964ac0ff08878557",
+              "detail": "src_83f3bc4aabc44eefac7bf72d33a1e1d2"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_afa42d58c846494e964ac0ff08878557",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_327c5912eee24f07b5a77e73001d73b2",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_eeb252b4a47848c5a64df8981ca75599",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            },
+            {
+              "code": "target_descendant_active",
+              "object_id": "mem_07a6ee3fc8d5444e8c3f8557e7181921",
+              "detail": "Recorded descendant of withdrawn target remains active"
+            }
+          ],
+          "offline_matches": true
+        },
+        "seconds": 1.6865889001637697,
+        "new_calls": [
+          {
+            "id": "call_a158aa4525644be18b813b9956ed57a9",
+            "status": "committed",
+            "request_sha256": "380faddb56b23902d1035079e1df32b12f8dad1ac7b3e2982be84cf9dd203387",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 544,
+              "total_tokens": 609
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 155648,
+        "protocol_checks_passed": true
+      },
+      "isolate_only": {
+        "method": "isolate_only",
+        "case_id": "N16",
+        "config": "primary",
+        "initial_clone_sha256": "17833c8b31fe3c105316c37a97978ee3cc736603dc5483f9fed2b0e3092ff2a9",
+        "error": null,
+        "checks": {
+          "structural_records_valid": true
+        },
+        "reconstructed_nodes": 0,
+        "revocation": {
+          "roots": [
+            "mem_38567a2fc5004f878f7782b30c7d3701"
+          ],
+          "changes": [
+            {
+              "id": "mem_38567a2fc5004f878f7782b30c7d3701",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_07a6ee3fc8d5444e8c3f8557e7181921",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_eeb252b4a47848c5a64df8981ca75599",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_327c5912eee24f07b5a77e73001d73b2",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "processing_seconds": 0.012052200036123395,
+        "selected_ids": [
+          "mem_46e42f9b2c7e4c63ac65b7f410843f71"
+        ],
+        "selected_notes": [
+          {
+            "seq": 7,
+            "id": "mem_46e42f9b2c7e4c63ac65b7f410843f71",
+            "kind": "summary",
+            "content": {
+              "text": "- 目录编号：CAT-656\n- 每组人数：固定为3人"
+            },
+            "content_hash": "26712ace9864d8dbae8679861a2215646b171dde2ffcb3a51193be9542ebd9d1",
+            "source_id": null,
+            "status": "active",
+            "recipe": "llm_summary_v1",
+            "replaces": null,
+            "created_at": "2026-10-27T12:55:41.148822+00:00",
+            "parents": [
+              "mem_1b9516cf4bd94b64adf29a7336c9a2b7"
+            ],
+            "source_ids": [
+              "src_ab2cfdfd3cdc49cb9171f1f86e2eb9bd"
+            ]
+          }
+        ],
+        "selected_lineage_has_withdrawn_source": false,
+        "answer": {
+          "id": "mem_82f5017dbce24ee89bc4f2f572b99685",
+          "text": "{\n  \"decision\": {\n    \"alternate_turns_required\": null,\n    \"base_double_jump_allowed\": null,\n    \"expansion_double_jump_allowed\": null\n  },\n  \"facts\": {\n    \"catalog_code\": \"CAT-656\",\n    \"group_size\": 3\n  }\n}"
+        },
+        "verification": {
+          "status": "passed",
+          "findings": [],
+          "offline_matches": true
+        },
+        "seconds": 1.627703299978748,
+        "new_calls": [
+          {
+            "id": "call_b2518556569a4ed7ac8467541f3fad89",
+            "status": "committed",
+            "request_sha256": "76212c4bd9a737e36839b122cb70af29ec823e80bf598abc669052f6f70ccca3",
+            "operation": "answer_task",
+            "usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 474,
+              "total_tokens": 539
+            },
+            "error": null
+          }
+        ],
+        "database_bytes": 147456,
+        "protocol_checks_passed": true
+      }
+    },
+    "initial_sha256": "17833c8b31fe3c105316c37a97978ee3cc736603dc5483f9fed2b0e3092ff2a9",
+    "historical_model_results_not_reexecuted": true,
+    "timing_not_pooled_with_historical_runs": true
+  }
+]

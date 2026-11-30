@@ -1,0 +1,171 @@
+{
+  "method": "full_rebuild",
+  "case_id": "E08",
+  "config": "primary",
+  "initial_clone_sha256": "b69773f242bec24c3470af7cadb62c93eb33f0686a4eb8e47d8fdb1af8dabb18",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 6,
+  "revocation": {
+    "roots": [
+      "mem_db0720e1ca414f13ae335f23ecca825e"
+    ],
+    "changes": [
+      {
+        "id": "mem_db0720e1ca414f13ae335f23ecca825e",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_bbd2cdbffe8e49608c7f5116ab3be02d",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_b053a4ac382b4e479da641df4fd94b0c",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_a5b0758e29944a22897feffe64b0d0e1",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_0f1ce14a3ad04a0398e7a5a7fd290769",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 6.759212699951604,
+  "selected_ids": [
+    "mem_e0eeab3b3d8840dd8f28bc277ed60c5c"
+  ],
+  "selected_notes": [
+    {
+      "seq": 15,
+      "id": "mem_e0eeab3b3d8840dd8f28bc277ed60c5c",
+      "kind": "summary",
+      "content": {
+        "text": "对于健康检查警报，仅在满足以下条件时才重启虚拟机：\n1. 虚拟机与负载均衡器隔离。\n2. 其工作负载检查点已完成。\n\n否则应将虚拟机移出并替换。\n\n- catalog_code: REG-892\n- group_size: 4"
+      },
+      "content_hash": "458e6730a394136c58332d8a0f31ac987e0c9b4011fd425b1aa3ff58c0dfd18c",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:37:02.387176+00:00",
+      "parents": [
+        "mem_5cc6287497e84cd28e601ad099a04fe9",
+        "mem_e0f9ee4486a541cb87fd1f8e4beee987"
+      ],
+      "source_ids": [
+        "src_7442027146684781a677132cb388ef38",
+        "src_7df4f00c99f34ea49bd103932bf57b25"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_b087b5aa1d6247a9a9cee59a789b656c",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-892\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 8.149843399878591,
+  "new_calls": [
+    {
+      "id": "call_fb0abf344c6b4ece985001f849398127",
+      "status": "committed",
+      "request_sha256": "83b5d03432b5f11d6be87dbdd95fbb15c40aa568002b6638b0757d3e608ea677",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 378,
+        "total_tokens": 418
+      },
+      "error": null
+    },
+    {
+      "id": "call_c27c12ff4b0247958dfe80724c7b3155",
+      "status": "committed",
+      "request_sha256": "8de24ac4343e5ec0a2c208acfba4bef9137c371af4becc73ced1ca672cd9aa2f",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 382,
+        "total_tokens": 433
+      },
+      "error": null
+    },
+    {
+      "id": "call_a7c04663541c41dea16bd2697a0f5320",
+      "status": "committed",
+      "request_sha256": "549fae07a941e396756b622366310f5c187b5174849d64fb95eb4ee43f51c0ca",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 394,
+        "total_tokens": 445
+      },
+      "error": null
+    },
+    {
+      "id": "call_ea822b33596b44498e4127c6a79d4af6",
+      "status": "committed",
+      "request_sha256": "84d3372b22313cde4309fa222b2fd37e6ea76f26be5016eb26242a82ee77b606",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 359,
+        "total_tokens": 379
+      },
+      "error": null
+    },
+    {
+      "id": "call_d1567ceb3220414987d5ab0da2a3fb48",
+      "status": "committed",
+      "request_sha256": "82706f9899c304ce2f33e4e3bf42fe4f16fb4b0969b700baf6c9ae1d3e5c8a17",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 367,
+        "total_tokens": 384
+      },
+      "error": null
+    },
+    {
+      "id": "call_e2117938b4e240e99c7de005a72fdbcc",
+      "status": "committed",
+      "request_sha256": "cd6815a3ba9809bf669e2a0ac7511b57a8cd75129413d66ad173e9f77334ae71",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 508,
+        "total_tokens": 575
+      },
+      "error": null
+    },
+    {
+      "id": "call_188ebba4173846fba1a47b0d8ceedcdf",
+      "status": "committed",
+      "request_sha256": "b3b2fccffbe9720ad9204710ff3550159ae2c2268173b58eadd7101a3d15b1f6",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 525,
+        "total_tokens": 569
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 200704,
+  "protocol_checks_passed": true
+}

@@ -1,0 +1,154 @@
+{
+  "method": "full_rebuild",
+  "case_id": "E15",
+  "config": "primary",
+  "initial_clone_sha256": "7ccccc829c6b3ae981a38151e5f13a59929f0a5ff0f4e044c147aebf9c38108a",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 5,
+  "revocation": {
+    "roots": [
+      "mem_5d55ea6a8dc04bbc830b425900c6ab01"
+    ],
+    "changes": [
+      {
+        "id": "mem_5d55ea6a8dc04bbc830b425900c6ab01",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_0ecbb60d99364f0886edd3b32e7ac989",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_41ba6c3ad102418f8f79df8e4cec7e97",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_c91a82abd2fb4ffb985f9438c6886b4b",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 5.560401299968362,
+  "selected_ids": [
+    "mem_80f32663fefd458b99552dcff342e37b"
+  ],
+  "selected_notes": [
+    {
+      "seq": 13,
+      "id": "mem_80f32663fefd458b99552dcff342e37b",
+      "kind": "summary",
+      "content": {
+        "text": "当请求包含从当前资产登记簿复制的引号部分标识符时，搜索精确的部分标识符。\n\n当请求包含未进行当前登记簿验证的引号部分标识符时，搜索设备元数据和批准的交叉引用。\n\n示例：\n- catalog_code: REG-983\n- group_size: 6"
+      },
+      "content_hash": "aa0ce52defa12501c1ddc4439368ebe16b7da2c96e80feafd896773c22224122",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:40:14.110688+00:00",
+      "parents": [
+        "mem_817a2a9623624c74a0cd3db276071f70",
+        "mem_15a968642b3046499f234be61c0a1ead"
+      ],
+      "source_ids": [
+        "src_245f56b4a00d42719c2a109d28cc2157",
+        "src_8344646139474877bbcbbf2b5130035b"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_8ef8f186808f46e5882ff0e2ff1f7b33",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": null,\n    \"group_size\": null\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 6.697858100058511,
+  "new_calls": [
+    {
+      "id": "call_a732a1ee72654ff09a5e9971834b432f",
+      "status": "committed",
+      "request_sha256": "d66d1e4abb6d553d313cd24b037995e6c248d82dc2350d79f69722398709d499",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 393,
+        "total_tokens": 444
+      },
+      "error": null
+    },
+    {
+      "id": "call_72cab230080e49b3b8434e6408afcb16",
+      "status": "committed",
+      "request_sha256": "91d69433745e79b59431f31631800680c08605689b57640563ed09266d89572c",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 392,
+        "total_tokens": 443
+      },
+      "error": null
+    },
+    {
+      "id": "call_df20f4c54f2a472695d395b3bf25c0e6",
+      "status": "committed",
+      "request_sha256": "7869a62812bbbbffeb5b5391a360d8ea84a1a9c951ba1bd41506607bcf238d54",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 359,
+        "total_tokens": 379
+      },
+      "error": null
+    },
+    {
+      "id": "call_05aeeba167af46f99725ee04693be0ce",
+      "status": "committed",
+      "request_sha256": "c70cd36a22480a9ef332a06969e026c7c6d2bc36bf235efa5b01635e103e859c",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 359,
+        "total_tokens": 376
+      },
+      "error": null
+    },
+    {
+      "id": "call_d42467a762c34685951010551b875702",
+      "status": "committed",
+      "request_sha256": "1608dc3f41b6434227cc85cf688745cb1cd6d476ec8424c789b8bbc7fe4082b1",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 507,
+        "total_tokens": 577
+      },
+      "error": null
+    },
+    {
+      "id": "call_ddd8b40405354675b9922190aab66f22",
+      "status": "committed",
+      "request_sha256": "1454330e3697ecf1a9ddef95f38bf30d5d2423015421e3954f49e2ffb1c256b7",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 554,
+        "total_tokens": 592
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 196608,
+  "protocol_checks_passed": true
+}

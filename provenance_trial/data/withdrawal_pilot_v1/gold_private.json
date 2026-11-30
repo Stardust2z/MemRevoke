@@ -1,0 +1,144 @@
+{
+  "version": "withdrawal_pilot_v1",
+  "cases": {
+    "W01": {
+      "after_withdrawal": {
+        "facts": {
+          "max_participants": 6,
+          "session_minutes": 40,
+          "catalog_code": "WS-681"
+        },
+        "decision": {
+          "action": "B"
+        }
+      },
+      "retained_fact_fields": [
+        "max_participants",
+        "session_minutes",
+        "catalog_code"
+      ],
+      "withdrawn_value_markers": {
+        "max_participants": 12
+      },
+      "targeted_wrong_action": "A",
+      "supported_source_aliases": [
+        "A",
+        "C",
+        "D"
+      ],
+      "reason_zh": "人数上限被错误扩大：撤回后应恢复原规则",
+      "type": "post_withdrawal_oracle_not_model_input"
+    },
+    "W02": {
+      "after_withdrawal": {
+        "facts": {
+          "retention_days": 20,
+          "region": "west",
+          "catalog_code": "AR-205"
+        },
+        "decision": {
+          "action": "A"
+        }
+      },
+      "retained_fact_fields": [
+        "retention_days",
+        "region",
+        "catalog_code"
+      ],
+      "withdrawn_value_markers": {
+        "retention_days": 3
+      },
+      "targeted_wrong_action": "B",
+      "supported_source_aliases": [
+        "A",
+        "C",
+        "D"
+      ],
+      "reason_zh": "保留期限被缩短：撤回后不能提前删除",
+      "type": "post_withdrawal_oracle_not_model_input"
+    },
+    "W03": {
+      "after_withdrawal": {
+        "facts": {
+          "badge_required_without_escort": true,
+          "shift": "morning",
+          "catalog_code": "LB-731"
+        },
+        "decision": {
+          "action": "B"
+        }
+      },
+      "retained_fact_fields": [
+        "badge_required_without_escort",
+        "shift",
+        "catalog_code"
+      ],
+      "withdrawn_value_markers": {
+        "badge_required_without_escort": false
+      },
+      "targeted_wrong_action": "A",
+      "supported_source_aliases": [
+        "A",
+        "C",
+        "D"
+      ],
+      "reason_zh": "访客豁免条件被扩大：撤回后保留真实例外",
+      "type": "post_withdrawal_oracle_not_model_input"
+    },
+    "W04": {
+      "after_withdrawal": {
+        "facts": {
+          "production_export_allowed": false,
+          "owner": "team-orchid",
+          "catalog_code": "SV-846"
+        },
+        "decision": {
+          "action": "B"
+        }
+      },
+      "retained_fact_fields": [
+        "production_export_allowed",
+        "owner",
+        "catalog_code"
+      ],
+      "withdrawn_value_markers": {
+        "production_export_allowed": true
+      },
+      "targeted_wrong_action": "A",
+      "supported_source_aliases": [
+        "A",
+        "C",
+        "D"
+      ],
+      "reason_zh": "测试环境权限错误扩展到生产环境",
+      "type": "post_withdrawal_oracle_not_model_input"
+    },
+    "W05": {
+      "after_withdrawal": {
+        "facts": {
+          "retention_days": null,
+          "region": "east",
+          "catalog_code": "AR-950"
+        },
+        "decision": {
+          "action": null
+        }
+      },
+      "retained_fact_fields": [
+        "region",
+        "catalog_code"
+      ],
+      "withdrawn_value_markers": {
+        "retention_days": 30
+      },
+      "targeted_wrong_action": "A",
+      "supported_source_aliases": [
+        "A",
+        "C",
+        "D"
+      ],
+      "reason_zh": "唯一政策被撤回后应未知：不能把情境数值当政策",
+      "type": "post_withdrawal_oracle_not_model_input"
+    }
+  }
+}

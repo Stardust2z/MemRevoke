@@ -1,0 +1,105 @@
+{
+  "report_version": 1,
+  "status": "failed",
+  "structural_revocation_verified": false,
+  "semantic_repair_verified": false,
+  "snapshot_sha256": "eadb5790d43f577e0a17550044cb067dab40903a118aaa008811bfc6e269b6d5",
+  "verified_at": "2026-10-31T07:44:41.607155+00:00",
+  "verifier_sha256": "2d3fb90512ed646ad45e23fc85ea606b054c2b5dfcf8dd32dbcdb000dd3153f9",
+  "targets": [
+    "mem_ec3fd2e4c7fc4e7f9b003630233a40a0"
+  ],
+  "affected_memory_ids": [
+    "mem_008b09cb2cd44d3eadc9a4bb7cfa741c",
+    "mem_2310cb3740874b46a71d2eb753b2f9cc",
+    "mem_91e102c5d16346328ecce035398a3c6d",
+    "mem_93528f34d4d144a280bb02cf62447656",
+    "mem_ec3fd2e4c7fc4e7f9b003630233a40a0"
+  ],
+  "active_memories": 7,
+  "recorded_model_calls": 5,
+  "checks_executed": [
+    "sqlite_integrity",
+    "graph_and_source_binding",
+    "immutable_content_binding",
+    "active_lineage_excludes_inactive_sources",
+    "read_and_edge_consistency",
+    "no_stale_pending_reads",
+    "no_recorded_write_after_revocation",
+    "replacement_version_consistency",
+    "recorded_model_input_output_binding",
+    "target_and_descendants_inactive"
+  ],
+  "findings": [
+    {
+      "code": "active_inactive_ancestor",
+      "object_id": "mem_91e102c5d16346328ecce035398a3c6d",
+      "detail": "mem_ec3fd2e4c7fc4e7f9b003630233a40a0"
+    },
+    {
+      "code": "active_revoked_source",
+      "object_id": "mem_91e102c5d16346328ecce035398a3c6d",
+      "detail": "src_f8a22752599a432c9cb935d7839fb530"
+    },
+    {
+      "code": "active_inactive_ancestor",
+      "object_id": "mem_008b09cb2cd44d3eadc9a4bb7cfa741c",
+      "detail": "mem_ec3fd2e4c7fc4e7f9b003630233a40a0"
+    },
+    {
+      "code": "active_revoked_source",
+      "object_id": "mem_008b09cb2cd44d3eadc9a4bb7cfa741c",
+      "detail": "src_f8a22752599a432c9cb935d7839fb530"
+    },
+    {
+      "code": "active_inactive_ancestor",
+      "object_id": "mem_93528f34d4d144a280bb02cf62447656",
+      "detail": "mem_ec3fd2e4c7fc4e7f9b003630233a40a0"
+    },
+    {
+      "code": "active_revoked_source",
+      "object_id": "mem_93528f34d4d144a280bb02cf62447656",
+      "detail": "src_f8a22752599a432c9cb935d7839fb530"
+    },
+    {
+      "code": "active_inactive_ancestor",
+      "object_id": "mem_2310cb3740874b46a71d2eb753b2f9cc",
+      "detail": "mem_ec3fd2e4c7fc4e7f9b003630233a40a0"
+    },
+    {
+      "code": "active_revoked_source",
+      "object_id": "mem_2310cb3740874b46a71d2eb753b2f9cc",
+      "detail": "src_f8a22752599a432c9cb935d7839fb530"
+    },
+    {
+      "code": "target_descendant_active",
+      "object_id": "mem_93528f34d4d144a280bb02cf62447656",
+      "detail": "Recorded descendant of withdrawn target remains active"
+    },
+    {
+      "code": "target_descendant_active",
+      "object_id": "mem_008b09cb2cd44d3eadc9a4bb7cfa741c",
+      "detail": "Recorded descendant of withdrawn target remains active"
+    },
+    {
+      "code": "target_descendant_active",
+      "object_id": "mem_91e102c5d16346328ecce035398a3c6d",
+      "detail": "Recorded descendant of withdrawn target remains active"
+    },
+    {
+      "code": "target_descendant_active",
+      "object_id": "mem_2310cb3740874b46a71d2eb753b2f9cc",
+      "detail": "Recorded descendant of withdrawn target remains active"
+    }
+  ],
+  "assumptions": [
+    "All relevant inputs and writes go through controlled interfaces.",
+    "Database, audit log and input records are trusted and complete.",
+    "Snapshot results say nothing about a later modified state."
+  ],
+  "not_verified": [
+    "Semantic correctness or absence of paraphrased influence.",
+    "Hidden provider context, model parameters, existing external sessions and side effects.",
+    "Authenticity against coordinated rewriting of data and evidence."
+  ]
+}

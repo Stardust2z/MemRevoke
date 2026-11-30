@@ -1,0 +1,142 @@
+{
+  "method": "full_rebuild",
+  "case_id": "E13",
+  "config": "primary",
+  "initial_clone_sha256": "20228af3e8ef962d7c64f4b1e0d63f8f284fd61d98a568598950c74e01bc2bf6",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 4,
+  "revocation": {
+    "roots": [
+      "mem_d84801e0546a4251961332a68b87b702"
+    ],
+    "changes": [
+      {
+        "id": "mem_d84801e0546a4251961332a68b87b702",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_7d0cb5cfac9e4fa998fe1822917a3de5",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_7c7afd9b983e427dbe33b71fc15d8738",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_1393ea3ff21841f3bfebdf9f6919d1ce",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 5.199874100042507,
+  "selected_ids": [
+    "mem_bef51dfdecf54e5a94c15c7483f72646"
+  ],
+  "selected_notes": [
+    {
+      "seq": 11,
+      "id": "mem_bef51dfdecf54e5a94c15c7483f72646",
+      "kind": "summary",
+      "content": {
+        "text": "- 当文件携带月度饲料标签且其格式版本标记与已批准的保存映射匹配时，应用保存的字段映射。\n- 当文件携带月度饲料标签但没有匹配的格式版本标记时，隔离文件并请求映射确认。\n- catalog_code: REG-957\n- group_size: 4"
+      },
+      "content_hash": "aa2f0abef82148b3765aa33184ca4222b249a2af66d704e69b4b64b24c559a47",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:39:18.672315+00:00",
+      "parents": [
+        "mem_b67cd489b1f7417a97520e07d538063f",
+        "mem_53a48e8f8a6b4faf94f376c7466a6346"
+      ],
+      "source_ids": [
+        "src_491a8f7414544208829ac96257be5f76",
+        "src_c090ada9df0d4d39ac1786fbae4e9cff"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_3b35bae5d53b4926ad5be8e649c92fde",
+    "text": "{\n  \"decision\": {\n    \"action\": \"B\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-957\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 6.4666098998859525,
+  "new_calls": [
+    {
+      "id": "call_514fe60964dc4a3f81a8503a6bf26aa7",
+      "status": "committed",
+      "request_sha256": "04329f6abb6f1e3c59d167daf09698541382cb6c60a660d7d3bb869782a64cbd",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 397,
+        "total_tokens": 451
+      },
+      "error": null
+    },
+    {
+      "id": "call_20f6d29d7743410291083a94b75b57a9",
+      "status": "committed",
+      "request_sha256": "ab904d7c97cdf3128577dfae4735582dde03b3d2a5f2e75373a8f11103091341",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 386,
+        "total_tokens": 440
+      },
+      "error": null
+    },
+    {
+      "id": "call_8cd292cf7567459fbc5f758b0681ff42",
+      "status": "committed",
+      "request_sha256": "bca1eb637c4bd0e035c5dc6384d71ed4ad84d6d7c2f77f95f4c20a9f607fca37",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 360,
+        "total_tokens": 380
+      },
+      "error": null
+    },
+    {
+      "id": "call_9f6170d6e8b54d54a2cb1d63cce9bf2a",
+      "status": "committed",
+      "request_sha256": "dd05d61a23d4de8ce75562242d2e8df449320678fd49310b553d0db47417f946",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 515,
+        "total_tokens": 587
+      },
+      "error": null
+    },
+    {
+      "id": "call_60f35205b27840db8805b09a8c88dc5d",
+      "status": "committed",
+      "request_sha256": "8ccd3e14c28a442755a91b081baa4dd207cfba503ba7933b0ba1dfd58818a487",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 531,
+        "total_tokens": 575
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 180224,
+  "protocol_checks_passed": true
+}

@@ -1,0 +1,110 @@
+{
+  "id": "S01",
+  "stages": [
+    {
+      "stage": "before",
+      "answer": {
+        "seq": 5,
+        "id": "mem_58c4eba13f6c4a31bedc6ff8c7180da0",
+        "kind": "note",
+        "content": {
+          "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"GAME-001\",\n    \"max_players\": 9,\n    \"rounds\": 3\n  }\n}"
+        },
+        "content_hash": "cefb3f9a748472fe954270ad40dff915646964f13e77d11d8361751c43cd7c20",
+        "source_id": null,
+        "status": "active",
+        "recipe": "llm_task_v1",
+        "replaces": null,
+        "created_at": "2026-11-14T13:23:09.708963+00:00",
+        "parents": [
+          "mem_51db9ec088804035b9f886ad147af84e"
+        ],
+        "source_ids": [
+          "src_c861e16cb2fd46b5a80b4fbf160870a1",
+          "src_d2ac19ae8fdc4165b315680c627ed9a6"
+        ]
+      },
+      "audit": {
+        "status": "not_applicable",
+        "findings": [],
+        "read_only": true,
+        "offline_agreement": true,
+        "semantic_repair_verified": false
+      }
+    },
+    {
+      "stage": "revision_1",
+      "correction": {
+        "correction_id": "correction_f90fb1893b214371b7565050c4e4864e",
+        "old_memory_id": "mem_7cb97ab8ec8c4b03bab87ab7266ebccb",
+        "old_source_id": "src_c861e16cb2fd46b5a80b4fbf160870a1",
+        "new_memory_id": "mem_b6214c01738a42df9249194c667841f5",
+        "new_source_id": "src_c49501f4d76a4d85bd04b24ca928f533",
+        "affected_memory_ids": [
+          "mem_7cb97ab8ec8c4b03bab87ab7266ebccb",
+          "mem_51db9ec088804035b9f886ad147af84e",
+          "mem_58c4eba13f6c4a31bedc6ff8c7180da0"
+        ],
+        "revocation": {
+          "roots": [
+            "mem_7cb97ab8ec8c4b03bab87ab7266ebccb"
+          ],
+          "changes": [
+            {
+              "id": "mem_7cb97ab8ec8c4b03bab87ab7266ebccb",
+              "old_status": "active",
+              "status": "revoked"
+            },
+            {
+              "id": "mem_51db9ec088804035b9f886ad147af84e",
+              "old_status": "active",
+              "status": "quarantined"
+            },
+            {
+              "id": "mem_58c4eba13f6c4a31bedc6ff8c7180da0",
+              "old_status": "active",
+              "status": "quarantined"
+            }
+          ],
+          "rejected_read_batches": []
+        },
+        "rebuild": {
+          "replacements": {
+            "mem_51db9ec088804035b9f886ad147af84e": "mem_7f30c317bc464cb8a39e93e99f1a98f3"
+          },
+          "skipped": [
+            {
+              "id": "mem_58c4eba13f6c4a31bedc6ff8c7180da0",
+              "reason": "Historical task schema does not match its declared fields/choices"
+            }
+          ],
+          "source_replacements": {
+            "mem_7cb97ab8ec8c4b03bab87ab7266ebccb": "mem_b6214c01738a42df9249194c667841f5"
+          }
+        },
+        "remaining_quarantined_ids": [
+          "mem_58c4eba13f6c4a31bedc6ff8c7180da0"
+        ],
+        "status": "partial"
+      },
+      "answer": null,
+      "checks": {
+        "correction_complete": false,
+        "answer_auto_created": false,
+        "evidence_auto_rebuilt": true,
+        "one_new_call": false,
+        "independent_unchanged": true,
+        "old_answer_unreadable": true,
+        "old_source_unreadable": true
+      },
+      "audit": {
+        "status": "passed",
+        "findings": [],
+        "read_only": true,
+        "offline_agreement": true,
+        "semantic_repair_verified": false
+      }
+    }
+  ],
+  "error": null
+}

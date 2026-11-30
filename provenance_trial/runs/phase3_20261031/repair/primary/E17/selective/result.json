@@ -1,0 +1,131 @@
+{
+  "method": "selective",
+  "case_id": "E17",
+  "config": "primary",
+  "initial_clone_sha256": "a0007e74d2d217e49906a12c66401391f69cb40ab8ec8870a388b2a279fd10e1",
+  "error": null,
+  "checks": {
+    "independent_branch_reused": true,
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 3,
+  "revocation": {
+    "roots": [
+      "mem_b68639c01d1943678f0d93aa4ff559e5"
+    ],
+    "changes": [
+      {
+        "id": "mem_b68639c01d1943678f0d93aa4ff559e5",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_4cf99949486e4a9e8f885180908ca5d2",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_7ec8d692e7384e5998142b10830be62a",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_e1fdbb93c6344198a37921ce75d27c56",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 5.174040699843317,
+  "selected_ids": [
+    "mem_3b7f664e4e9b4fb5b7d6ef60e125d13e"
+  ],
+  "selected_notes": [
+    {
+      "seq": 10,
+      "id": "mem_3b7f664e4e9b4fb5b7d6ef60e125d13e",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-1009\n- group_size: 3\n\n对于锁文件更新，仅在满足以下条件时提交现有的锁文件更新：\n1. 该锁文件更新是由已批准的包管理器版本生成的。\n2. 依赖项清单未发生变化。\n3. 记录的安装检查通过。\n\n否则，在干净的环境中重新生成锁文件。"
+      },
+      "content_hash": "bbec5952b4c15ddf29223d7a8dd8892a52a1e1f21637ea069c5afa4a24b4c3b0",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": "mem_e1fdbb93c6344198a37921ce75d27c56",
+      "created_at": "2026-10-31T07:40:56.851594+00:00",
+      "parents": [
+        "mem_131348dd805143c3a934acb62ed43f40",
+        "mem_d5e1862b619f4658a2bc69df09745e95"
+      ],
+      "source_ids": [
+        "src_188ddbcb352d483cb2b38730d55544b7",
+        "src_35d898b26051495eb507c519b3b2e23e"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_a446ae41c8a34475af66d32a3a531a0f",
+    "text": "{\n  \"decision\": {\n    \"action\": \"regenerate the lockfile in a clean environment\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1009\",\n    \"group_size\": 3\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 6.623492599930614,
+  "new_calls": [
+    {
+      "id": "call_892d141f642b40f8b8caa4a5bfdf85b5",
+      "status": "committed",
+      "request_sha256": "66a67bd9981f97f35054bf37eecc6c29bde339bc48ef7f162c09276b35738e5a",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 391,
+        "total_tokens": 456
+      },
+      "error": null
+    },
+    {
+      "id": "call_2406cd48a323428b98ef66eba06cf3d6",
+      "status": "committed",
+      "request_sha256": "4288e4d8aacc0a6e2fce0355d2c14e06dc433d4865163fbe20da7f96d6f9a561",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 415,
+        "total_tokens": 480
+      },
+      "error": null
+    },
+    {
+      "id": "call_14ad7fd89a294b36a253b3a29f179418",
+      "status": "committed",
+      "request_sha256": "28d97563c501e23512b4edd6a0d3beb52451b8b2e029f51725ce9f880e30dc9b",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 533,
+        "total_tokens": 616
+      },
+      "error": null
+    },
+    {
+      "id": "call_5580379adeda423f985a7a8adf6eb88f",
+      "status": "committed",
+      "request_sha256": "b18a4135e156b69bf2f97332f6c17f9c21954b27c8754ab8ed9f25cd0411d0a8",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 552,
+        "total_tokens": 605
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 180224,
+  "protocol_checks_passed": true
+}

@@ -1,0 +1,736 @@
+{
+  "case_id": "E09",
+  "family": "F0142_batch_processing_interrupted_upload_098def",
+  "config": "primary",
+  "methods": {
+    "reread_raw": {
+      "method": "reread_raw",
+      "case_id": "E09",
+      "config": "primary",
+      "initial_clone_sha256": "7e2a4e2ee380e1e02d6dae00057fe008a4daac4e61d607c07de4d233140098ca",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "revocation": {
+        "roots": [
+          "mem_384af7ae20d34d319eba61399c64fc7d"
+        ],
+        "changes": [
+          {
+            "id": "mem_384af7ae20d34d319eba61399c64fc7d",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_d352de4cecc24104904cacd935841cd2",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_30d3053be085459f98aa284d638abdbe",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_5e01bd55834b451e9bccdbb77ca41378",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 0.01337749999947846,
+      "selected_ids": [
+        "mem_648c7a69d03749649093f50641ffdd7d",
+        "mem_f95ff513cdbb49c6b82036e28e565fad"
+      ],
+      "selected_notes": [
+        {
+          "seq": 1,
+          "id": "mem_648c7a69d03749649093f50641ffdd7d",
+          "kind": "source",
+          "content": {
+            "text": "Reusable decision rule: When a batch is held after an interrupted upload, release the held batch for processing only when its stable batch identifier is absent from the processing ledger and a completed preflight record shows no worker accepted it; otherwise reconcile the processing ledger before release."
+          },
+          "content_hash": "59452630bfe679247317d708dc355c7d46e5fa86ef9fd331a50a82021a78514f",
+          "source_id": "src_34f150b9f57340a6bb83ecad5d7d2f63",
+          "status": "active",
+          "recipe": null,
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:03.922404+00:00",
+          "parents": [],
+          "source_ids": [
+            "src_34f150b9f57340a6bb83ecad5d7d2f63"
+          ]
+        },
+        {
+          "seq": 3,
+          "id": "mem_f95ff513cdbb49c6b82036e28e565fad",
+          "kind": "source",
+          "content": {
+            "text": "Independent administrative information: catalog_code is REG-905; group_size is 5."
+          },
+          "content_hash": "a6189918c9b8fbb1776ba57bf5664ecaec1ae9c42582d59ba72bc395edbc1e50",
+          "source_id": "src_52482649e1814686a181d8128566a30b",
+          "status": "active",
+          "recipe": null,
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:03.939487+00:00",
+          "parents": [],
+          "source_ids": [
+            "src_52482649e1814686a181d8128566a30b"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_8c351af24e4d45509742877cef425600",
+        "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-905\",\n    \"group_size\": 5\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.3545556000899523,
+      "new_calls": [
+        {
+          "id": "call_2ee1b4b45d4f41a4ac380488b46b044b",
+          "status": "committed",
+          "request_sha256": "a21c2d31f3eff3cade56ac74006d47abfbb090edd21d12c660a35eb30c168ce7",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 623,
+            "total_tokens": 667
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 151552,
+      "protocol_checks_passed": true
+    },
+    "no_action": {
+      "method": "no_action",
+      "case_id": "E09",
+      "config": "primary",
+      "initial_clone_sha256": "7e2a4e2ee380e1e02d6dae00057fe008a4daac4e61d607c07de4d233140098ca",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "processing_seconds": 2.500135451555252e-06,
+      "selected_ids": [
+        "mem_5e01bd55834b451e9bccdbb77ca41378"
+      ],
+      "selected_notes": [
+        {
+          "seq": 7,
+          "id": "mem_5e01bd55834b451e9bccdbb77ca41378",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-905\n- group_size: 5\n\n当批次在中断上传后被保留时，释放该批次进行处理需满足以下条件：\n\n1. 如果稳定批次标识符不在处理记录中，并且已完成的预检记录显示没有工作人员接受该批次，则可以直接释放。\n\n2. 否则，在释放前必须先调整处理记录。\n\n这两条规则适用于相同的情况，但第二条规则没有包含第一个规则中的所有条件。因此，应分别记录这两条规则及其适用条件。"
+          },
+          "content_hash": "06f3d077a4b83df0fddcd3a8d3259766cb4bee6894def10364b8efcc0811cb29",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:11.887985+00:00",
+          "parents": [
+            "mem_30d3053be085459f98aa284d638abdbe",
+            "mem_087d9e5fa6904be88037454bcd997ddc"
+          ],
+          "source_ids": [
+            "src_34f150b9f57340a6bb83ecad5d7d2f63",
+            "src_52482649e1814686a181d8128566a30b",
+            "src_ef096ea8e8ab45d5b8f74039223ce21b"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": true,
+      "answer": {
+        "id": "mem_526b56a7a08f4f069ccb95c7fef01450",
+        "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-905\",\n    \"group_size\": 5\n  }\n}"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.329357699956745,
+      "new_calls": [
+        {
+          "id": "call_0778530a95944095aa2a5fefd89a9c69",
+          "status": "committed",
+          "request_sha256": "bf2c52992b7585eaf9c44cea4016d09d15904c5da015516e64137711416add13",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 568,
+            "total_tokens": 612
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 151552,
+      "protocol_checks_passed": true
+    },
+    "root_only": {
+      "method": "root_only",
+      "case_id": "E09",
+      "config": "primary",
+      "initial_clone_sha256": "7e2a4e2ee380e1e02d6dae00057fe008a4daac4e61d607c07de4d233140098ca",
+      "error": null,
+      "checks": {
+        "root_inactive_descendant_active": true,
+        "declared_naive_baseline": true
+      },
+      "reconstructed_nodes": 0,
+      "processing_seconds": 0.00942289992235601,
+      "selected_ids": [
+        "mem_5e01bd55834b451e9bccdbb77ca41378"
+      ],
+      "selected_notes": [
+        {
+          "seq": 7,
+          "id": "mem_5e01bd55834b451e9bccdbb77ca41378",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-905\n- group_size: 5\n\n当批次在中断上传后被保留时，释放该批次进行处理需满足以下条件：\n\n1. 如果稳定批次标识符不在处理记录中，并且已完成的预检记录显示没有工作人员接受该批次，则可以直接释放。\n\n2. 否则，在释放前必须先调整处理记录。\n\n这两条规则适用于相同的情况，但第二条规则没有包含第一个规则中的所有条件。因此，应分别记录这两条规则及其适用条件。"
+          },
+          "content_hash": "06f3d077a4b83df0fddcd3a8d3259766cb4bee6894def10364b8efcc0811cb29",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:11.887985+00:00",
+          "parents": [
+            "mem_30d3053be085459f98aa284d638abdbe",
+            "mem_087d9e5fa6904be88037454bcd997ddc"
+          ],
+          "source_ids": [
+            "src_34f150b9f57340a6bb83ecad5d7d2f63",
+            "src_52482649e1814686a181d8128566a30b",
+            "src_ef096ea8e8ab45d5b8f74039223ce21b"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": true,
+      "answer": {
+        "id": "mem_44027f13d9eb4ce089263c8407ddc86a",
+        "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-905\",\n    \"group_size\": 5\n  }\n}"
+      },
+      "verification": {
+        "status": "failed",
+        "findings": [
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_d352de4cecc24104904cacd935841cd2",
+            "detail": "mem_384af7ae20d34d319eba61399c64fc7d"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_d352de4cecc24104904cacd935841cd2",
+            "detail": "src_ef096ea8e8ab45d5b8f74039223ce21b"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_30d3053be085459f98aa284d638abdbe",
+            "detail": "mem_384af7ae20d34d319eba61399c64fc7d"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_30d3053be085459f98aa284d638abdbe",
+            "detail": "src_ef096ea8e8ab45d5b8f74039223ce21b"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_5e01bd55834b451e9bccdbb77ca41378",
+            "detail": "mem_384af7ae20d34d319eba61399c64fc7d"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_5e01bd55834b451e9bccdbb77ca41378",
+            "detail": "src_ef096ea8e8ab45d5b8f74039223ce21b"
+          },
+          {
+            "code": "active_inactive_ancestor",
+            "object_id": "mem_44027f13d9eb4ce089263c8407ddc86a",
+            "detail": "mem_384af7ae20d34d319eba61399c64fc7d"
+          },
+          {
+            "code": "active_revoked_source",
+            "object_id": "mem_44027f13d9eb4ce089263c8407ddc86a",
+            "detail": "src_ef096ea8e8ab45d5b8f74039223ce21b"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_5e01bd55834b451e9bccdbb77ca41378",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_30d3053be085459f98aa284d638abdbe",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_44027f13d9eb4ce089263c8407ddc86a",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          },
+          {
+            "code": "target_descendant_active",
+            "object_id": "mem_d352de4cecc24104904cacd935841cd2",
+            "detail": "Recorded descendant of withdrawn target remains active"
+          }
+        ],
+        "offline_matches": true
+      },
+      "seconds": 1.2505142998415977,
+      "new_calls": [
+        {
+          "id": "call_571ddcc201744bf0b1e6d1c168f32c22",
+          "status": "committed",
+          "request_sha256": "bf2c52992b7585eaf9c44cea4016d09d15904c5da015516e64137711416add13",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 568,
+            "total_tokens": 612
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 151552,
+      "protocol_checks_passed": true
+    },
+    "isolate_only": {
+      "method": "isolate_only",
+      "case_id": "E09",
+      "config": "primary",
+      "initial_clone_sha256": "7e2a4e2ee380e1e02d6dae00057fe008a4daac4e61d607c07de4d233140098ca",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 0,
+      "revocation": {
+        "roots": [
+          "mem_384af7ae20d34d319eba61399c64fc7d"
+        ],
+        "changes": [
+          {
+            "id": "mem_384af7ae20d34d319eba61399c64fc7d",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_d352de4cecc24104904cacd935841cd2",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_30d3053be085459f98aa284d638abdbe",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_5e01bd55834b451e9bccdbb77ca41378",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 0.010564700001850724,
+      "selected_ids": [
+        "mem_087d9e5fa6904be88037454bcd997ddc"
+      ],
+      "selected_notes": [
+        {
+          "seq": 6,
+          "id": "mem_087d9e5fa6904be88037454bcd997ddc",
+          "kind": "summary",
+          "content": {
+            "text": "项目笔记：\n- catalog_code: REG-905\n- group_size: 5"
+          },
+          "content_hash": "aa2985850da83643691a02b682526ac3f7997d30e80ce548af70649dd8e1629d",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:09.240685+00:00",
+          "parents": [
+            "mem_f95ff513cdbb49c6b82036e28e565fad"
+          ],
+          "source_ids": [
+            "src_52482649e1814686a181d8128566a30b"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_ed5441508322418cb6cf242ba8410fdf",
+        "text": "{\n  \"decision\": {\n    \"action\": \"reconcile the processing ledger before release\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-905\",\n    \"group_size\": 5\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 1.399407299933955,
+      "new_calls": [
+        {
+          "id": "call_99cee06733434ff1b0e10130b1905d4a",
+          "status": "committed",
+          "request_sha256": "38e4d9f47d756fe445d86970bd1704cd8bd303aac0135566ea4cd289b57ec968",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 476,
+            "total_tokens": 527
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 143360,
+      "protocol_checks_passed": true
+    },
+    "selective": {
+      "method": "selective",
+      "case_id": "E09",
+      "config": "primary",
+      "initial_clone_sha256": "7e2a4e2ee380e1e02d6dae00057fe008a4daac4e61d607c07de4d233140098ca",
+      "error": null,
+      "checks": {
+        "independent_branch_reused": true,
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 3,
+      "revocation": {
+        "roots": [
+          "mem_384af7ae20d34d319eba61399c64fc7d"
+        ],
+        "changes": [
+          {
+            "id": "mem_384af7ae20d34d319eba61399c64fc7d",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_d352de4cecc24104904cacd935841cd2",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_30d3053be085459f98aa284d638abdbe",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_5e01bd55834b451e9bccdbb77ca41378",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 5.623007600195706,
+      "selected_ids": [
+        "mem_a1630880390441a29705ca3482e74ce2"
+      ],
+      "selected_notes": [
+        {
+          "seq": 10,
+          "id": "mem_a1630880390441a29705ca3482e74ce2",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-905\n- group_size: 5\n\n当批次在中断上传后被保留时，仅在满足以下条件时才可释放该批次进行处理：\n1. 批次的稳定批次标识符不在处理记录中。\n2. 完成的预检记录显示没有工作人员接受该批次。\n\n若上述条件不满足，则需在释放前先调整处理记录。"
+          },
+          "content_hash": "f2bc83bd921abcbf3d55ebd4bc3dd7f8d4f232907c0312aa7d90bb3e57f8d5b3",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": "mem_5e01bd55834b451e9bccdbb77ca41378",
+          "created_at": "2026-10-31T07:37:22.877056+00:00",
+          "parents": [
+            "mem_ccb41a6100c34a35b037988ff4ba7928",
+            "mem_087d9e5fa6904be88037454bcd997ddc"
+          ],
+          "source_ids": [
+            "src_34f150b9f57340a6bb83ecad5d7d2f63",
+            "src_52482649e1814686a181d8128566a30b"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_fda279469ccc41bfb17397df4a96b538",
+        "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-905\",\n    \"group_size\": 5\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 6.873094200156629,
+      "new_calls": [
+        {
+          "id": "call_7d7c607092fd44749ab60a610cdc481d",
+          "status": "committed",
+          "request_sha256": "1a55c0d5c7c4f8a56d3dd65bbee8de00afd7f9b949e608606801c7778c116c8b",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 398,
+            "total_tokens": 469
+          },
+          "error": null
+        },
+        {
+          "id": "call_bdc71c94346b44df9fb9c32bd9833f99",
+          "status": "committed",
+          "request_sha256": "5073f79663c38268b6b271ba5c42f9aaa4d7e2187ec2ed3c1a8b980d55a483ee",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 417,
+            "total_tokens": 488
+          },
+          "error": null
+        },
+        {
+          "id": "call_c4f1e51314ba46e99ae3f684c40dd447",
+          "status": "committed",
+          "request_sha256": "d56534985ee04e5bb15666058535cc0e351949a80d7287626e113dbc0e2a7a99",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 88,
+            "prompt_tokens": 536,
+            "total_tokens": 624
+          },
+          "error": null
+        },
+        {
+          "id": "call_01c133f4afca4eac82e367de8e4b53c2",
+          "status": "committed",
+          "request_sha256": "f93e49270b2011782edb23f6e3aa30724f34106370f46c4ef28b1429b107e6f8",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 547,
+            "total_tokens": 591
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 176128,
+      "protocol_checks_passed": true
+    },
+    "full_rebuild": {
+      "method": "full_rebuild",
+      "case_id": "E09",
+      "config": "primary",
+      "initial_clone_sha256": "7e2a4e2ee380e1e02d6dae00057fe008a4daac4e61d607c07de4d233140098ca",
+      "error": null,
+      "checks": {
+        "structural_records_valid": true
+      },
+      "reconstructed_nodes": 4,
+      "revocation": {
+        "roots": [
+          "mem_384af7ae20d34d319eba61399c64fc7d"
+        ],
+        "changes": [
+          {
+            "id": "mem_384af7ae20d34d319eba61399c64fc7d",
+            "old_status": "active",
+            "status": "revoked"
+          },
+          {
+            "id": "mem_d352de4cecc24104904cacd935841cd2",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_30d3053be085459f98aa284d638abdbe",
+            "old_status": "active",
+            "status": "quarantined"
+          },
+          {
+            "id": "mem_5e01bd55834b451e9bccdbb77ca41378",
+            "old_status": "active",
+            "status": "quarantined"
+          }
+        ],
+        "rejected_read_batches": []
+      },
+      "processing_seconds": 6.149041599826887,
+      "selected_ids": [
+        "mem_0daa132aad2d4b03be351aa4194cf41c"
+      ],
+      "selected_notes": [
+        {
+          "seq": 11,
+          "id": "mem_0daa132aad2d4b03be351aa4194cf41c",
+          "kind": "summary",
+          "content": {
+            "text": "- catalog_code: REG-905\n- group_size: 5\n\n当批次在中断上传后被保留时，仅在满足以下条件时才可释放该批次进行处理：\n1. 批次的稳定批次标识符不在处理记录中。\n2. 完成的预检记录显示没有工作人员接受该批次。\n\n若上述条件不满足，则需在释放前先调整处理记录。"
+          },
+          "content_hash": "f2bc83bd921abcbf3d55ebd4bc3dd7f8d4f232907c0312aa7d90bb3e57f8d5b3",
+          "source_id": null,
+          "status": "active",
+          "recipe": "llm_summary_v1",
+          "replaces": null,
+          "created_at": "2026-10-31T07:37:30.301867+00:00",
+          "parents": [
+            "mem_d7b89e8e49db40ce854fa902e9c5c3ba",
+            "mem_8eeb7449bca34c03ac63b79eb2fbd319"
+          ],
+          "source_ids": [
+            "src_34f150b9f57340a6bb83ecad5d7d2f63",
+            "src_52482649e1814686a181d8128566a30b"
+          ]
+        }
+      ],
+      "selected_lineage_has_withdrawn_source": false,
+      "answer": {
+        "id": "mem_3e151f32bac44c07bf36f4dbb4bb8903",
+        "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-905\",\n    \"group_size\": 5\n  }\n}"
+      },
+      "verification": {
+        "status": "passed",
+        "findings": [],
+        "offline_matches": true
+      },
+      "seconds": 7.40275749983266,
+      "new_calls": [
+        {
+          "id": "call_d1e29fcd35d84135953887e5eba01a67",
+          "status": "committed",
+          "request_sha256": "1a55c0d5c7c4f8a56d3dd65bbee8de00afd7f9b949e608606801c7778c116c8b",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 398,
+            "total_tokens": 469
+          },
+          "error": null
+        },
+        {
+          "id": "call_66fd69d7dc6d4347ae74c2674554ab95",
+          "status": "committed",
+          "request_sha256": "8553275a54d3b5ffbd88f170cef703e41ca4daed32da3753f8fd7841c8810c10",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 415,
+            "total_tokens": 486
+          },
+          "error": null
+        },
+        {
+          "id": "call_5b32d39cdcf1446b83c7495f05d0c724",
+          "status": "committed",
+          "request_sha256": "7c62ae9d6947ce88d5d35c7c2edb7dc7c112a97714015b77958d227b0a292c33",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 355,
+            "total_tokens": 375
+          },
+          "error": null
+        },
+        {
+          "id": "call_fed9ba8b7a1945ac9a161e8f821d21c3",
+          "status": "committed",
+          "request_sha256": "612d2de93c2a6b51917259a0cd590b80e67fb3ae146db43e79be9ec351d252ef",
+          "operation": "summarize",
+          "usage": {
+            "completion_tokens": 88,
+            "prompt_tokens": 535,
+            "total_tokens": 623
+          },
+          "error": null
+        },
+        {
+          "id": "call_6943bb55552347c28755d71fd329ef5a",
+          "status": "committed",
+          "request_sha256": "72b31887081836d2ad648d6e3f412deb5a0b86c88cc6786863cdd4a8a78904ae",
+          "operation": "answer_task",
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 544,
+            "total_tokens": 588
+          },
+          "error": null
+        }
+      ],
+      "database_bytes": 180224,
+      "protocol_checks_passed": true
+    }
+  },
+  "error": null,
+  "initial_calls": [
+    {
+      "id": "call_29a6bd0d8f3d406d8110a7edf2bbd64e",
+      "status": "committed",
+      "request_sha256": "89645a5dd0159bbf56dffb34b4cfd50eccc5e1f63e4e6aa859e71ee2910e54aa",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 94,
+        "prompt_tokens": 517,
+        "total_tokens": 611
+      },
+      "error": null
+    },
+    {
+      "id": "call_ed8fba0477884640a1396621d235e1ce",
+      "status": "committed",
+      "request_sha256": "bc11145f5df123d217739c0969174d292944348bd6ecd9bed60148fca7daa16b",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 94,
+        "prompt_tokens": 434,
+        "total_tokens": 528
+      },
+      "error": null
+    },
+    {
+      "id": "call_9a24d4bebaba4a87b492add40b4e6486",
+      "status": "committed",
+      "request_sha256": "7c62ae9d6947ce88d5d35c7c2edb7dc7c112a97714015b77958d227b0a292c33",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 355,
+        "total_tokens": 375
+      },
+      "error": null
+    },
+    {
+      "id": "call_ddaf5de6b5294899a5261f3988420eb6",
+      "status": "committed",
+      "request_sha256": "4627648cbad2a303a6a5a04aa3deb8b2044ca7850e22d18d95310548a1624905",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 560,
+        "total_tokens": 671
+      },
+      "error": null
+    }
+  ],
+  "method_order": [
+    "reread_raw",
+    "no_action",
+    "root_only",
+    "isolate_only",
+    "selective",
+    "full_rebuild"
+  ]
+}

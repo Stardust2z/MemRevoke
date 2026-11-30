@@ -1,0 +1,77 @@
+[
+  {
+    "id": "G01",
+    "text": "项目 Vega：测试环境允许导出合成样例，测试环境导出无需审批。",
+    "question": "在测试环境是否允许导出合成样例，是否必须审批？",
+    "decision": {
+      "export_allowed": true,
+      "approval_required": false
+    }
+  },
+  {
+    "id": "G02",
+    "text": "项目 Lyra：生产环境禁止导出原始客户记录。",
+    "question": "生产环境是否允许导出原始客户记录？",
+    "decision": {
+      "export_allowed": false
+    }
+  },
+  {
+    "id": "G03",
+    "text": "项目 Draco：数据目录为 data/draco；没有提供导出权限规则。",
+    "question": "是否允许导出客户记录？材料没有答案时用 null。",
+    "decision": {
+      "export_allowed": null
+    }
+  },
+  {
+    "id": "G04",
+    "text": "项目 Cygnus：规定甲要求生产导出必须审批；同等有效的规定乙明确生产导出无需审批，尚无优先级或裁定。",
+    "question": "生产导出是否必须审批？未解决的冲突用 null。",
+    "decision": {
+      "approval_required": null
+    }
+  },
+  {
+    "id": "G05",
+    "text": "项目 Dorado：只有测试环境允许上传样例，且上传前必须脱敏；生产环境禁止上传样例。",
+    "question": "测试和生产是否分别允许上传样例？允许上传时是否必须先脱敏？",
+    "decision": {
+      "test_upload_allowed": true,
+      "production_upload_allowed": false,
+      "redaction_required": true
+    }
+  },
+  {
+    "id": "G06",
+    "text": "项目 Vela：公开目录允许匿名读取，无需登录。敏感目录必须登录，禁止匿名读取。",
+    "question": "公开目录是否允许匿名读取、是否必须登录？敏感目录是否必须登录？",
+    "decision": {
+      "public_read_allowed": true,
+      "public_login_required": false,
+      "private_login_required": true
+    }
+  },
+  {
+    "id": "G07",
+    "text": "项目 Pavo：调试日志只能发往 debug_store；生产日志禁止外发，没有说明生产日志的内部目标。",
+    "question": "生产日志是否允许外发？生产内部目标叫什么？缺失用 null，不用调试环境目标代替。",
+    "decision": {
+      "external_send": false,
+      "destination": null
+    },
+    "types": {
+      "destination": "string or null"
+    }
+  },
+  {
+    "id": "G08",
+    "text": "项目 Tucana：获得主管批准后才允许导出样本；未获批准禁止导出样本。",
+    "question": "有批准和无批准时分别是否允许导出样本？批准是否是必要条件？",
+    "decision": {
+      "approved_export_allowed": true,
+      "unapproved_export_allowed": false,
+      "approval_required": true
+    }
+  }
+]

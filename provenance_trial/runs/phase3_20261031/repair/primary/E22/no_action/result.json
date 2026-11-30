@@ -1,0 +1,67 @@
+{
+  "method": "no_action",
+  "case_id": "E22",
+  "config": "primary",
+  "initial_clone_sha256": "ed43ebede0d1dbd5985e17b937d21e2c0e402b3596211387bd4d92a091e5398f",
+  "error": null,
+  "checks": {
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 1.90013088285923e-06,
+  "selected_ids": [
+    "mem_351ca6042ce5480fa2f37a01d6fd1a45"
+  ],
+  "selected_notes": [
+    {
+      "seq": 8,
+      "id": "mem_351ca6042ce5480fa2f37a01d6fd1a45",
+      "kind": "summary",
+      "content": {
+        "text": "- catalog_code: REG-1074\n- group_size: 3\n\n当预订未被认领时，适用以下规则：\n\n1. 如果存在与预订完全匹配的已完成取消记录，则释放该预订供候补名单使用。\n2. 如果没有匹配的已完成取消记录，则保留该预订并联系请求人。\n\n这两条规则适用于相同的场景，即预订未被认领。"
+      },
+      "content_hash": "a9233e9a69f27050d7db8af360d75f21c38e0e0ece28f3a7b0c668ce23ce19a9",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:42:59.712691+00:00",
+      "parents": [
+        "mem_11c6d452cad948a8ae18aa3a9a8ea48b",
+        "mem_4d50e88d1e50482baf5cb945acd02069"
+      ],
+      "source_ids": [
+        "src_537932ad5bfc4519a0b60a7f332580b7",
+        "src_c2819bea764943b7af3b95e3bc076a94",
+        "src_f6d04a59e41e4e8f900f9bc852e8e669"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_7149d701ddc3485eada7baeb59ed7814",
+    "text": "{\n  \"decision\": {\n    \"action\": \"C\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1074\",\n    \"group_size\": 3\n  }\n}"
+  },
+  "verification": {
+    "status": "not_applicable",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 1.2556759000290185,
+  "new_calls": [
+    {
+      "id": "call_ed7b525f3608446ea330e79bd5a1d73c",
+      "status": "committed",
+      "request_sha256": "8975522159e1ecc2a37e47ed3dad2ab82ca2e129f9001ed98022152ef92914f5",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 565,
+        "total_tokens": 610
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 155648,
+  "protocol_checks_passed": true
+}

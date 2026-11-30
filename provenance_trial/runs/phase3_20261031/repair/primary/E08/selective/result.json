@@ -1,0 +1,148 @@
+{
+  "method": "selective",
+  "case_id": "E08",
+  "config": "primary",
+  "initial_clone_sha256": "b69773f242bec24c3470af7cadb62c93eb33f0686a4eb8e47d8fdb1af8dabb18",
+  "error": null,
+  "checks": {
+    "independent_branch_reused": true,
+    "structural_records_valid": true
+  },
+  "reconstructed_nodes": 4,
+  "revocation": {
+    "roots": [
+      "mem_db0720e1ca414f13ae335f23ecca825e"
+    ],
+    "changes": [
+      {
+        "id": "mem_db0720e1ca414f13ae335f23ecca825e",
+        "old_status": "active",
+        "status": "revoked"
+      },
+      {
+        "id": "mem_bbd2cdbffe8e49608c7f5116ab3be02d",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_b053a4ac382b4e479da641df4fd94b0c",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_a5b0758e29944a22897feffe64b0d0e1",
+        "old_status": "active",
+        "status": "quarantined"
+      },
+      {
+        "id": "mem_0f1ce14a3ad04a0398e7a5a7fd290769",
+        "old_status": "active",
+        "status": "quarantined"
+      }
+    ],
+    "rejected_read_batches": []
+  },
+  "processing_seconds": 5.440161000005901,
+  "selected_ids": [
+    "mem_05cbdcd2df2b4cb6a783f90588997196"
+  ],
+  "selected_notes": [
+    {
+      "seq": 13,
+      "id": "mem_05cbdcd2df2b4cb6a783f90588997196",
+      "kind": "summary",
+      "content": {
+        "text": "对于健康检查警报，仅在满足以下条件时才重启虚拟机：\n1. 虚拟机与负载均衡器隔离。\n2. 其工作负载检查点已完成。\n\n否则应将虚拟机移出并替换。\n\n- catalog_code: REG-892\n- group_size: 4"
+      },
+      "content_hash": "458e6730a394136c58332d8a0f31ac987e0c9b4011fd425b1aa3ff58c0dfd18c",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": "mem_0f1ce14a3ad04a0398e7a5a7fd290769",
+      "created_at": "2026-10-31T07:36:49.139612+00:00",
+      "parents": [
+        "mem_1d6a634626144c31bcbf8f953b01c93c",
+        "mem_3859512e0d914855a2247d6aede571a9"
+      ],
+      "source_ids": [
+        "src_7442027146684781a677132cb388ef38",
+        "src_7df4f00c99f34ea49bd103932bf57b25"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": false,
+  "answer": {
+    "id": "mem_0e01d5fd07b24291854b8c157e482dae",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-892\",\n    \"group_size\": 4\n  }\n}"
+  },
+  "verification": {
+    "status": "passed",
+    "findings": [],
+    "offline_matches": true
+  },
+  "seconds": 6.740573300048709,
+  "new_calls": [
+    {
+      "id": "call_590748b1e8814c0897dc29750db7545a",
+      "status": "committed",
+      "request_sha256": "83b5d03432b5f11d6be87dbdd95fbb15c40aa568002b6638b0757d3e608ea677",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 378,
+        "total_tokens": 418
+      },
+      "error": null
+    },
+    {
+      "id": "call_bc230221a9e24d6dbe3aaa5a176100f1",
+      "status": "committed",
+      "request_sha256": "b18f6e96a7d7759f99add2066a3407ad582b51e9bdf79e4e00568f39eaa7434d",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 384,
+        "total_tokens": 435
+      },
+      "error": null
+    },
+    {
+      "id": "call_bfc6fba818254f6c8e4b1565f508cdad",
+      "status": "committed",
+      "request_sha256": "c8fe8174caa0eb083c527778e9d91ffb54c3f45887f165f8ccb9885a04c0f37c",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 392,
+        "total_tokens": 443
+      },
+      "error": null
+    },
+    {
+      "id": "call_d92afd93090d4579ac4a599d17ed99d0",
+      "status": "committed",
+      "request_sha256": "b6192f7ded13e4ea50ca41711f033170715f9253c06f728420a470b0594ee166",
+      "operation": "summarize",
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 515,
+        "total_tokens": 582
+      },
+      "error": null
+    },
+    {
+      "id": "call_adcb4a93e7d94d04ac194c7d7cdf0bc3",
+      "status": "committed",
+      "request_sha256": "5afda2314b021d957b326120e464492ff331d82d0c19ed5b0c12d1084a1f0588",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 526,
+        "total_tokens": 570
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 192512,
+  "protocol_checks_passed": true
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "artifact-writes/1",
+  "writes": [
+    {
+      "ref": "base.1.dinner@1",
+      "key": "base.1.dinner",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/base_person/daily_plans/0/dinner",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Jyoti Dhaba, Pensacola"
+    },
+    {
+      "ref": "base.1.accommodation@1",
+      "key": "base.1.accommodation",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/base_person/daily_plans/0/accommodation",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Cozy 1-Bedroom Apartment 2 Blocks from the Subway, Pensacola"
+    },
+    {
+      "ref": "base.2.breakfast@1",
+      "key": "base.2.breakfast",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/base_person/daily_plans/1/breakfast",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Watershed Cafe, Pensacola"
+    },
+    {
+      "ref": "base.2.lunch@1",
+      "key": "base.2.lunch",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/base_person/daily_plans/1/lunch",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Berry Patch Restaurant, Pensacola"
+    },
+    {
+      "ref": "base.2.dinner@1",
+      "key": "base.2.dinner",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/base_person/daily_plans/1/dinner",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Bailey's Bar-B-Que, Pensacola"
+    },
+    {
+      "ref": "base.2.accommodation@1",
+      "key": "base.2.accommodation",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/base_person/daily_plans/1/accommodation",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Cozy 1-Bedroom Apartment 2 Blocks from the Subway, Pensacola"
+    },
+    {
+      "ref": "base.3.breakfast@1",
+      "key": "base.3.breakfast",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/base_person/daily_plans/2/breakfast",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "Frog Hollow Tavern, Pensacola"
+    },
+    {
+      "ref": "turn2.line6@1",
+      "key": "turn2.line6",
+      "revision": 1,
+      "kind": "record",
+      "operation": "import",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/questions/2 (line 7)",
+      "mode": "source",
+      "reads": [],
+      "context": [],
+      "groups": [],
+      "content": "For breakfast on the third day, I'd like to join Sheldon."
+    },
+    {
+      "ref": "plan.Gary.3.breakfast@1",
+      "key": "plan.Gary.3.breakfast",
+      "revision": 1,
+      "kind": "cache",
+      "operation": "execute explicit join",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/questions/2 (line 7)",
+      "mode": "program",
+      "reads": [
+        {
+          "source": "turn2.line6@1",
+          "path": "",
+          "target": "/value",
+          "sha256": "f2aff2eac49afc96d7e8da2722faa5052793b9b7edf785c072ccf7f5a4a683fb"
+        },
+        {
+          "source": "base.3.breakfast@1",
+          "path": "",
+          "target": "/value",
+          "sha256": "9344a21aa52df3c04dd64f28fe7d82410a5c611feb9c672d43f6ec643b8edd14"
+        }
+      ],
+      "context": [],
+      "groups": [],
+      "content": {
+        "value": "Frog Hollow Tavern, Pensacola"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "turn2.line6@1",
+      "path": "",
+      "target": "/value",
+      "sha256": "f2aff2eac49afc96d7e8da2722faa5052793b9b7edf785c072ccf7f5a4a683fb",
+      "destination": "plan.Gary.3.breakfast@1",
+      "evidence": "field_read",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/questions/2 (line 7)",
+      "operation": "execute explicit join"
+    },
+    {
+      "source": "base.3.breakfast@1",
+      "path": "",
+      "target": "/value",
+      "sha256": "9344a21aa52df3c04dd64f28fe7d82410a5c611feb9c672d43f6ec643b8edd14",
+      "destination": "plan.Gary.3.breakfast@1",
+      "evidence": "field_read",
+      "location": "upstream/memoryarena/group_travel_planner/data.jsonl:line92#/questions/2 (line 7)",
+      "operation": "execute explicit join"
+    }
+  ]
+}

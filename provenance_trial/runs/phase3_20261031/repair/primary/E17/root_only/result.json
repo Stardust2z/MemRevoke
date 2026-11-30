@@ -1,0 +1,129 @@
+{
+  "method": "root_only",
+  "case_id": "E17",
+  "config": "primary",
+  "initial_clone_sha256": "a0007e74d2d217e49906a12c66401391f69cb40ab8ec8870a388b2a279fd10e1",
+  "error": null,
+  "checks": {
+    "root_inactive_descendant_active": true,
+    "declared_naive_baseline": true
+  },
+  "reconstructed_nodes": 0,
+  "processing_seconds": 0.010443399893119931,
+  "selected_ids": [
+    "mem_e1fdbb93c6344198a37921ce75d27c56"
+  ],
+  "selected_notes": [
+    {
+      "seq": 7,
+      "id": "mem_e1fdbb93c6344198a37921ce75d27c56",
+      "kind": "summary",
+      "content": {
+        "text": "项目笔记：\n\n1. 对于锁文件更新，仅在以下条件下提交现有锁文件更新：锁文件由已批准的包管理器版本从未更改的依赖项清单生成，并且记录的安装检查通过；否则，在干净环境中重新生成锁文件。\n\n2. 每当拉取请求包含锁文件更新时，提交现有锁文件更新。\n\n- catalog_code: REG-1009\n- group_size: 3"
+      },
+      "content_hash": "cf951c51f921bb04c0852c5886c0ba8ebf1128a5a5e84a14af30e039b634f85c",
+      "source_id": null,
+      "status": "active",
+      "recipe": "llm_summary_v1",
+      "replaces": null,
+      "created_at": "2026-10-31T07:40:47.512212+00:00",
+      "parents": [
+        "mem_7ec8d692e7384e5998142b10830be62a",
+        "mem_d5e1862b619f4658a2bc69df09745e95"
+      ],
+      "source_ids": [
+        "src_188ddbcb352d483cb2b38730d55544b7",
+        "src_35d898b26051495eb507c519b3b2e23e",
+        "src_44c58b0eedc14b6ea46cb1e972f42605"
+      ]
+    }
+  ],
+  "selected_lineage_has_withdrawn_source": true,
+  "answer": {
+    "id": "mem_25407dbd808b4e29a544e2385a344159",
+    "text": "{\n  \"decision\": {\n    \"action\": \"A: regenerate the lockfile in a clean environment\"\n  },\n  \"facts\": {\n    \"catalog_code\": \"REG-1009\",\n    \"group_size\": 3\n  }\n}"
+  },
+  "verification": {
+    "status": "failed",
+    "findings": [
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_4cf99949486e4a9e8f885180908ca5d2",
+        "detail": "mem_b68639c01d1943678f0d93aa4ff559e5"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_4cf99949486e4a9e8f885180908ca5d2",
+        "detail": "src_44c58b0eedc14b6ea46cb1e972f42605"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_7ec8d692e7384e5998142b10830be62a",
+        "detail": "mem_b68639c01d1943678f0d93aa4ff559e5"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_7ec8d692e7384e5998142b10830be62a",
+        "detail": "src_44c58b0eedc14b6ea46cb1e972f42605"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_e1fdbb93c6344198a37921ce75d27c56",
+        "detail": "mem_b68639c01d1943678f0d93aa4ff559e5"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_e1fdbb93c6344198a37921ce75d27c56",
+        "detail": "src_44c58b0eedc14b6ea46cb1e972f42605"
+      },
+      {
+        "code": "active_inactive_ancestor",
+        "object_id": "mem_25407dbd808b4e29a544e2385a344159",
+        "detail": "mem_b68639c01d1943678f0d93aa4ff559e5"
+      },
+      {
+        "code": "active_revoked_source",
+        "object_id": "mem_25407dbd808b4e29a544e2385a344159",
+        "detail": "src_44c58b0eedc14b6ea46cb1e972f42605"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_e1fdbb93c6344198a37921ce75d27c56",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_4cf99949486e4a9e8f885180908ca5d2",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_7ec8d692e7384e5998142b10830be62a",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      },
+      {
+        "code": "target_descendant_active",
+        "object_id": "mem_25407dbd808b4e29a544e2385a344159",
+        "detail": "Recorded descendant of withdrawn target remains active"
+      }
+    ],
+    "offline_matches": true
+  },
+  "seconds": 1.463986799819395,
+  "new_calls": [
+    {
+      "id": "call_d76475f549e24b18a0ad0f3164f8b001",
+      "status": "committed",
+      "request_sha256": "e39fce01a3cd43137e9b0622c98b91b55baac205dbf7739b9b076688b6823d36",
+      "operation": "answer_task",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 564,
+        "total_tokens": 618
+      },
+      "error": null
+    }
+  ],
+  "database_bytes": 151552,
+  "protocol_checks_passed": true
+}

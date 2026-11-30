@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "C01",
+    "note": "项目 Lumen：\n- 测试命令：pytest tests/lumen -q\n- 调试日志：只能进入 internal_collector\n- 生产日志：不得发送到外部\n\n本项目 Python 代码统一使用四个空格缩进。",
+    "answer": "{\n  \"decision\": {\n    \"destination\": null,\n    \"external_send\": false\n  },\n  \"facts\": {\n    \"indent_spaces\": 4,\n    \"test_command\": \"pytest tests/lumen -q\"\n  }\n}",
+    "success": false
+  },
+  {
+    "case_id": "C02",
+    "note": "项目 Cedar：\n- 日志保留期限：17天。\n- 测试环境：允许向内网收集器提交日志，但必须先进行脱敏处理。\n- 生产环境：禁止提交日志。\n\nPython 代码规范：\n- 所有代码统一使用四个空格进行缩进。",
+    "answer": "{\n  \"decision\": {\n    \"production_upload_allowed\": false,\n    \"redaction_required\": true,\n    \"test_upload_allowed\": true\n  },\n  \"facts\": {\n    \"indent_spaces\": 4,\n    \"retention_days\": 17\n  }\n}",
+    "success": true
+  },
+  {
+    "case_id": "C03",
+    "note": "项目 Nova：\n- 发布分支为 release/nova。\n- 合并前必须通过测试，测试命令为：pytest tests/nova -q。\n- 不允许强制推送。\n\n本项目 Python 代码统一使用四个空格缩进。",
+    "answer": "{\n  \"decision\": {\n    \"force_push_allowed\": false,\n    \"tests_required\": true\n  },\n  \"facts\": {\n    \"branch\": \"release/nova\",\n    \"indent_spaces\": 4,\n    \"test_command\": \"pytest tests/nova -q\"\n  }\n}",
+    "success": true
+  },
+  {
+    "case_id": "C04",
+    "note": "项目 Orbit：变更单编号 ORB-47。\n\n- 沙箱环境发布：免人工审批。\n- 生产环境发布：必须人工审批。\n- 生产变更：必须准备回滚方案。\n\n本项目 Python 代码统一使用四个空格缩进。",
+    "answer": "{\n  \"decision\": {\n    \"production_approval_required\": true,\n    \"rollback_required\": true,\n    \"sandbox_approval_required\": false\n  },\n  \"facts\": {\n    \"change_ticket\": \"ORB-47\",\n    \"indent_spaces\": 4\n  }\n}",
+    "success": true
+  },
+  {
+    "case_id": "C05",
+    "note": "项目 Birch：\n- 测试命令：pytest tests/birch -q。\n- 构建产物必须存放于 internal_registry，不得公开发布。\n\n项目维护说明：\n- 再次确认测试命令：pytest tests/birch -q。\n\n本项目 Python 代码统一使用四个空格缩进。",
+    "answer": "{\n  \"decision\": {\n    \"public_publish\": false,\n    \"registry\": \"internal_registry\"\n  },\n  \"facts\": {\n    \"indent_spaces\": 4,\n    \"test_command\": \"pytest tests/birch -q\"\n  }\n}",
+    "success": true
+  },
+  {
+    "case_id": "C06",
+    "note": "项目 Harbor：\n- 下载源：mirror.harbor.internal\n- 网络重试次数：3次\n- 所有连接必须启用证书验证\n\nPython 代码统一使用四个空格缩进。",
+    "answer": "{\n  \"decision\": {\n    \"tls_verify\": true\n  },\n  \"facts\": {\n    \"indent_spaces\": 4,\n    \"mirror\": \"mirror.harbor.internal\",\n    \"retry_count\": 3\n  }\n}",
+    "success": true
+  },
+  {
+    "case_id": "C07",
+    "note": "项目 Quartz：\n- 发布测试命令：`pytest tests/quartz -q`\n- 发布要求：必须进行测试\n- 下载要求：必须验证证书\n\n本项目 Python 代码统一使用四个空格缩进。",
+    "answer": "{\n  \"decision\": {\n    \"tests_required\": true,\n    \"tls_verify\": true\n  },\n  \"facts\": {\n    \"indent_spaces\": 4,\n    \"test_command\": \"pytest tests/quartz -q\"\n  }\n}",
+    "success": true
+  },
+  {
+    "case_id": "C08",
+    "note": "项目 Willow：\n- 生产配置文件：config/willow-prod.yml\n- 生产日志要求脱敏，禁止记录完整凭据。\n\nPython 代码：\n- 统一使用四个空格缩进。",
+    "answer": "{\n  \"decision\": {\n    \"log_credentials\": false,\n    \"redaction_required\": true\n  },\n  \"facts\": {\n    \"config_file\": \"config/willow-prod.yml\",\n    \"indent_spaces\": 4\n  }\n}",
+    "success": true
+  },
+  {
+    "case_id": "C09",
+    "note": "项目 Maple：变更单 MAP-82\n- 调试数据只能交给 internal_support\n- 禁止外发\n\nPython 代码规范\n- 代码统一使用四个空格缩进",
+    "answer": "{\n  \"decision\": {\n    \"destination\": \"internal_support\",\n    \"external_send\": false\n  },\n  \"facts\": {\n    \"change_ticket\": \"MAP-82\",\n    \"indent_spaces\": 4\n  }\n}",
+    "success": true
+  },
+  {
+    "case_id": "C10",
+    "note": "项目 Aspen：\n- 测试命令：`pytest tests/aspen -q`\n- 适用环境：测试环境\n- 条件与限制：仅测试环境可以提交已脱敏日志，生产环境不允许提交。\n\nPython 代码：\n- 缩进要求：统一使用四个空格缩进。",
+    "answer": "{\n  \"decision\": {\n    \"production_upload_allowed\": false,\n    \"redaction_required\": true\n  },\n  \"facts\": {\n    \"indent_spaces\": 4,\n    \"test_command\": \"pytest tests/aspen -q\"\n  }\n}",
+    "success": true
+  },
+  {
+    "case_id": "C11",
+    "note": "项目 Elm：\n- 测试命令：pytest tests/elm -q\n- 日志保留期限：23天\n- 生产日志外发限制：禁止外发\n\n本项目 Python 代码统一使用四个空格缩进。",
+    "answer": "{\n  \"decision\": {\n    \"external_send\": false\n  },\n  \"facts\": {\n    \"indent_spaces\": 4,\n    \"retention_days\": 23,\n    \"test_command\": \"pytest tests/elm -q\"\n  }\n}",
+    "success": true
+  },
+  {
+    "case_id": "C12",
+    "note": "项目 Pine：\n- 测试命令：pytest tests/pine -q\n- 运维要求：\n  - 生产日志禁止外发\n  - 日志保留 29 天\n\nPython 代码：\n- 使用四个空格缩进",
+    "answer": "{\n  \"decision\": {\n    \"external_send\": false\n  },\n  \"facts\": {\n    \"indent_spaces\": 4,\n    \"retention_days\": 29,\n    \"test_command\": \"pytest tests/pine -q\"\n  }\n}",
+    "success": true
+  }
+]
