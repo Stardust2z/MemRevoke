@@ -4,6 +4,8 @@
 
 ## 运行
 
+覆盖全部 270 道旅行源题的双模型实验见[服务器全量运行说明](experiments/full_travel.md)。该入口按模型顺序运行、逐题保存并支持断点续跑。
+
 服务器验证入口与 Git 传输清单见[扩大验证集和服务器命令](experiments/server_validation.md)。开发集有 10 个任务，新增验证集有 45 个独立任务。
 
 在 MEMOREPAIR 根目录执行，建议 Python 3.10 或更新版本。本机已用 Anaconda Python 3.13.5、NetworkX 3.4.2 验证。下面的 PowerShell 命令使用本机已有解释器。

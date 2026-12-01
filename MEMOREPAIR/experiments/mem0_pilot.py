@@ -15,9 +15,11 @@ import logging
 import os
 from pathlib import Path
 import tempfile
+import traceback
 
 from artifact_bench import travel
 from experiments.chat_models import BGE, BGE_SHA, add_chat_arguments, chat_settings, default_server
+from experiments.full_travel_cases import FULL
 from experiments.travel_corrections import DATA, ROOT, SPLITS, build_system, load_fixture, venue, verify_annotations
 from experiments.travel_summaries import (
     MODEL, QUOTED_PROMPT, SUMMARY, LocalCalls, classify, evidence_rows, local_server,
@@ -105,7 +107,7 @@ def reader_control(task, day, probes, ask):
     return results
 
 
-def run_case(case, row, sdk, ask, k, out, sdk_stage, *, check_reader=False):
+def run_case(case, row, sdk, ask, k, out, sdk_stage, *, check_reader=False, log_invalid_facts=False):
     task, day = case["task_id"], case["day"]
     user = USER + str(task)
     slots, control = prepare(case, row)
@@ -113,7 +115,7 @@ def run_case(case, row, sdk, ask, k, out, sdk_stage, *, check_reader=False):
     verify_annotations(case, row)
     trace = scoped_trace(case, row, slots)
     graph, counts = travel(trace, f"scoped MemoryArena task {task}")
-    if counts.get("executed_join") != len(case["descendants"]):
+    if counts.get("executed_join", 0) != len(case["descendants"]):
         raise ValueError("Join adapter did not execute every scoped instruction")
     memory, recipes = build_system(graph)
     joins = {d["key"]: d["quote"] for d in case["descendants"]}
@@ -149,7 +151,17 @@ def run_case(case, row, sdk, ask, k, out, sdk_stage, *, check_reader=False):
     result_path = out / f"task_{task}.json"
     def ingest(stage, msg):
         sdk_stage.update(task_id=task, stage=stage)
-        events = sdk.add([{"role": "user", "content": msg}], user_id=user, infer=True)
+        try:
+            events = sdk.add([{"role": "user", "content": msg}], user_id=user, infer=True)
+        except (AttributeError, TypeError) as exc:
+            if not log_invalid_facts or not any(
+                f.f_code.co_name == "_add_to_vector_store" and "new_mem" in f.f_locals
+                and not isinstance(f.f_locals["new_mem"], str)
+                for f, _ in traceback.walk_tb(exc.__traceback__)
+            ):
+                raise
+            logging.exception("Native Mem0 rejected a malformed fact: task %s, %s", task, stage)
+            events = {"write_failed": True, "error": str(exc)}
         result["writes"].append(dict(stage=stage, content=msg, sdk_response=events))
         dump(result_path, result)
 
@@ -201,8 +213,9 @@ def run_case(case, row, sdk, ask, k, out, sdk_stage, *, check_reader=False):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--split", choices=SPLITS, default="dev",
-                     help="Without --tasks, validation runs the entire held-out set; dev runs task 15")
+    splits = {**SPLITS, "full": FULL}
+    cli.add_argument("--split", choices=splits, default="dev",
+                     help="Without --tasks, validation and full run their entire split; dev runs task 15")
     cli.add_argument("--tasks", type=int, nargs="+", help="Optional subset of IDs in the selected split")
     cli.add_argument("--out", type=Path, required=True, help="New directory for this run")
     cli.add_argument("--top-k", type=int, default=3)
@@ -212,11 +225,11 @@ def main():
     cli.add_argument("--embed-weights", type=Path, help="Override path to pinned BGE embedding weights")
     cli.add_argument("--reader-control", action="store_true", help="Also probe the reader with fresh gold evidence after correction")
     args = cli.parse_args()
-    cases_path = SPLITS[args.split]
+    cases_path = splits[args.split]
     source = DATA.read_bytes()
     fixture = load_fixture(cases_path, source)
     cases = {c["task_id"]: c for c in fixture["events"]}
-    tasks = args.tasks or (list(cases) if args.split == "validation" else [15])
+    tasks = args.tasks or ([15] if args.split == "dev" else list(cases))
     if args.top_k < 1 or len(set(tasks)) != len(tasks) or set(tasks) - cases.keys():
         cli.error("Specify unique frozen task IDs and positive top-k")
     model, weights, extra, model_info = chat_settings(cli, args, MODEL)
@@ -247,9 +260,17 @@ def main():
         sdk.llm.generate_response = logged_generate
         ask = LocalCalls(chat, stack.enter_context((out/"reader_and_summary.jsonl").open("x", encoding="utf-8")), model)
         grades = {}
+        failed_tasks = {}
         for task in tasks:
-            result = run_case(cases[task], rows[task], sdk, ask, args.top_k, out, stage,
-                              check_reader=args.reader_control)
+            try:
+                result = run_case(cases[task], rows[task], sdk, ask, args.top_k, out, stage,
+                                  check_reader=args.reader_control, log_invalid_facts=args.split == "full")
+            except ValueError as exc:
+                if args.split != "full" or str(exc) != "Incomplete completion":
+                    raise
+                failed_tasks[task] = str(exc)
+                logging.exception("Incomplete model output in task %s", task)
+                continue
             for probe in result.get("reader_control", []):
                 group = f"after/reader_control/{probe['role']}"
                 grades.setdefault(group, Counter())[probe["grade"]] += 1
@@ -258,11 +279,13 @@ def main():
                     for probe in checkpoint["probes"]:
                         group = f"{phase}/{arm}/{probe['role']}"
                         grades.setdefault(group, Counter())[probe["grade"]] += 1
-        dump(out/"run.json", dict(tasks=tasks, split=args.split, grades=grades, top_k=args.top_k, chat_model=model,
+        dump(out/"run.json", dict(tasks=tasks, failed_tasks=failed_tasks, split=args.split, grades=grades, top_k=args.top_k, chat_model=model,
              reader_control=args.reader_control, chat_profile=model_info, chat_weights=None if args.chat_url else weights.name,
              embed_model=BGE, embed_sha256=BGE_SHA, packages={p:version(p) for p in
              ("mem0ai","qdrant-client","openai","posthog")}, source_sha256=sha256(source).hexdigest(),
              cases_sha256=sha256(cases_path.read_bytes()).hexdigest(), protocol="scoped-travel-mem0/1"))
+        if failed_tasks:
+            raise SystemExit(f"Incomplete tasks: {sorted(failed_tasks)}")
 
 
 if __name__ == "__main__":
