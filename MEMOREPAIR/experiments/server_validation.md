@@ -66,6 +66,8 @@ common=(--server "$LLAMA_SERVER" --chat-url http://127.0.0.1:8000 --model YOUR_S
 
 摘要发布时，程序从修复后的父记录读取每条预订的人物、日期、活动和完整地点，逐条核对候选文本。缺失预订、无依据的预订以及无法解析的英文表述都会使候选摘要保持隔离。`summary_validation` 记录校验器版本、判定及原因。发布率会受到英文表述覆盖范围的影响。旧版本是否仍可见以及读者是否回答旧地点，分别由修复快照和实际问答测量。
 
+`booking-bindings/2` 支持句首或句尾的同日指代、餐次插入语、完整地点的城市介词改写，以及完整地点中部分文字加引号的写法。`final day` 和 `last day` 根据源题完整行程的结束日期解析，调用方通过 `itinerary_days` 提供这一上下文。已支持的表达仍逐条检查四个预订字段。该规则校验器的范围是预订关系，新的自由英文表述仍可能需要补充解析支持。
+
 ## 双 V100 上的两个模型
 
 服务器拉取此版本后，在 `MemRevoke/MEMOREPAIR` 下用 Bash 运行。两个实验顺序使用两张 GPU。先用 `nvidia-smi --query-gpu=index,name,memory.total,memory.free --format=csv` 确认调度给本次作业的两张卡有足够的空闲显存。若集群已设置 `CUDA_VISIBLE_DEVICES`，沿用分配结果。聊天上下文为 8192，GPU 按层分配，关闭 Flash Attention，BGE 在 CPU 上运行。Q4_K_M 权重约 19.85 GB（Qwen2.5-32B-Instruct）和 14.33 GB（Mistral-Small-3.2-24B-Instruct-2506）。还需要上下文缓存和计算显存。每次只运行一个聊天模型，建议为权重和下载缓存预留至少 45 GB 磁盘。

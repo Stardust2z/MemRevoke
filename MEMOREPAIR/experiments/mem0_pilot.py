@@ -136,7 +136,8 @@ def run_case(case, row, sdk, ask, k, out, sdk_stage, *, check_reader=False, log_
     validation = {"validator": VALIDATOR}
 
     def validate_brief(text, values, ctx):
-        errors = booking_errors(text, evidence_rows(day, slots, values))
+        errors = booking_errors(text, evidence_rows(day, slots, values),
+                                itinerary_days=[p["days"] for p in row["base_person"]["daily_plans"]])
         validation.update(errors=errors, accepted=not errors)
         return not errors
 

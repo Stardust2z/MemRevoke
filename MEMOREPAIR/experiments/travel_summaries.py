@@ -196,7 +196,8 @@ def event(case, row, graph, ask, profile="plain"):
         def validate(text, values, context):
             required = evidence_rows(day, slots, values)
             regen_record["missing_required_mentions"] = missing_mentions(text, required)
-            errors = booking_errors(text, required)
+            errors = booking_errors(text, required,
+                                    itinerary_days=[p["days"] for p in row["base_person"]["daily_plans"]])
             regen_record.update(errors=errors, accepted=not errors)
             return not errors
 
