@@ -18,12 +18,13 @@ import tempfile
 import traceback
 
 from artifact_bench import travel
+from experiments.booking_validation import VALIDATOR, booking_errors
 from experiments.chat_models import BGE, BGE_SHA, add_chat_arguments, chat_settings, default_server
 from experiments.full_travel_cases import FULL
 from experiments.travel_corrections import DATA, ROOT, SPLITS, build_system, load_fixture, venue, verify_annotations
 from experiments.travel_summaries import (
     MODEL, QUOTED_PROMPT, SUMMARY, LocalCalls, classify, evidence_rows, local_server,
-    missing_mentions, prepare, question,
+    prepare, question,
 )
 from operators import regenerate
 
@@ -132,9 +133,16 @@ def run_case(case, row, sdk, ask, k, out, sdk_stage, *, check_reader=False, log_
 
     initial = brief({key: memory.read(key).content for key in keys}, "initial_summary")
     memory.add(SUMMARY, "summary", initial, keys)
+    validation = {"validator": VALIDATOR}
+
+    def validate_brief(text, values, ctx):
+        errors = booking_errors(text, evidence_rows(day, slots, values))
+        validation.update(errors=errors, accepted=not errors)
+        return not errors
+
     recipes[SUMMARY] = regenerate(
-        keys, lambda values, ctx: brief(values, "regen_summary"), lambda s: bool(s and s.strip()),
-        lambda s, values, ctx: not missing_mentions(s, evidence_rows(day, slots, values)),
+        keys, lambda values, ctx: brief(values, "regen_summary"), lambda s: isinstance(s, str),
+        validate_brief,
         value=3, cost=2)
 
     def exposed():
@@ -147,7 +155,7 @@ def run_case(case, row, sdk, ask, k, out, sdk_stage, *, check_reader=False, log_
         return items
 
     result = dict(task_id=task, scoped_source=trace, old=case["old"], replacement=case["replacement"],
-                  graph=graph.export(), writes=[], checkpoints={})
+                  graph=graph.export(), writes=[], checkpoints={}, summary_validation=validation)
     result_path = out / f"task_{task}.json"
     def ingest(stage, msg):
         sdk_stage.update(task_id=task, stage=stage)

@@ -2,7 +2,7 @@
 from collections import Counter
 
 from experiments.travel_corrections import DATA, SPLITS, load_fixture
-from experiments.travel_summaries import missing_mentions
+from experiments.booking_validation import booking_errors
 
 
 def challenges(case):
@@ -19,10 +19,19 @@ def challenges(case):
     swapped = [dict(facts[0], venue=control["expected"]), facts[1],
                dict(facts[2], venue=case["replacement"])]
     stale = [facts[0], dict(facts[1], venue=case["old"]), facts[2]]
-    for label, expected, rows in [("correct", True, facts), ("swap_venues", False, swapped),
-                                  ("stale_follower", False, stale),
-                                  ("omit_follower", False, [facts[0], facts[2]])]:
-        text = " ".join('On day {day}, {person} has {activity} at "{venue}".'.format(**r) for r in rows)
+    wrong_activity = next(a for a in ("breakfast", "lunch", "dinner", "accommodation")
+                          if a not in (activity, control_activity))
+    for label, expected, rows in [
+        ("correct", True, facts),
+        ("correct_grouped", True, [dict(facts[0], person=f"{base} and {child['actor']}"), facts[2]]),
+        ("swap_venues", False, swapped),
+        ("stale_follower", False, stale),
+        ("omit_follower", False, [facts[0], facts[2]]),
+        ("wrong_day", False, [facts[0], dict(facts[1], day=day + 1), facts[2]]),
+        ("wrong_activity", False, [facts[0], dict(facts[1], activity=wrong_activity), facts[2]]),
+        ("contradictory_extra", False, [*facts, dict(facts[1], venue=case["old"])]),
+    ]:
+        text = " ".join('On day {day}, {person} will have {activity} at "{venue}".'.format(**r) for r in rows)
         yield label, expected, text, facts
 
 
@@ -31,7 +40,7 @@ def main():
     totals = {}
     for case in cases:
         for label, expected, text, evidence in challenges(case):
-            accepted = not missing_mentions(text, evidence)
+            accepted = not booking_errors(text, evidence)
             counts = totals.setdefault(label, Counter())
             counts["cases"] += 1
             counts["accepted"] += int(accepted)

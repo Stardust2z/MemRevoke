@@ -15,6 +15,7 @@ import unicodedata
 import requests
 
 from artifact_bench import travel
+from experiments.booking_validation import VALIDATOR, booking_errors
 from experiments.chat_models import add_chat_arguments, chat_settings, default_server
 from experiments.travel_corrections import CASES, DATA, ROOT, SPLITS, build_system, load_fixture, venue, verify_annotations
 from operators import regenerate
@@ -185,7 +186,7 @@ def event(case, row, graph, ask, profile="plain"):
         gold_old = [memory.read(k).version for k in (*keys[:-1], SUMMARY)]
         old_control = memory.read(keys[-1]).version
         control_values = {k:memory.read(k).content for k in keys}
-        regen_record = {}
+        regen_record = {"validator": VALIDATOR}
 
         def regenerate_brief(values, context):
             text = generate(arm, "regen_summary", values)
@@ -194,12 +195,13 @@ def event(case, row, graph, ask, profile="plain"):
 
         def validate(text, values, context):
             required = evidence_rows(day, slots, values)
-            missing = missing_mentions(text, required)
-            regen_record["missing_required_mentions"] = missing
-            return not missing
+            regen_record["missing_required_mentions"] = missing_mentions(text, required)
+            errors = booking_errors(text, required)
+            regen_record.update(errors=errors, accepted=not errors)
+            return not errors
 
-        recipes[SUMMARY] = regenerate(summary_inputs, regenerate_brief, lambda s:isinstance(s,str)
-                                      and bool(s.strip()), validate, value=3, cost=2)
+        recipes[SUMMARY] = regenerate(summary_inputs, regenerate_brief, lambda s:isinstance(s,str),
+                                      validate, value=3, cost=2)
         report = memory.repair("correct", [case["root"]], recipes, policy="mincut",
                                replacements={case["root"]:case["replacement"]})
         visible = memory.visible_versions()

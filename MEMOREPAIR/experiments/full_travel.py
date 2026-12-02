@@ -122,7 +122,7 @@ def run(args, cases):
     runtime_files = [Path(__file__), FULL, DATA, *[ROOT / f for f in (
         "artifact_bench.py","artifact_graph.py","memorepair.py","selection.py","operators.py",
         "experiments/chat_models.py","experiments/chat_models.json","experiments/mem0_pilot.py",
-        "experiments/travel_summaries.py","experiments/travel_corrections.py")]]
+        "experiments/travel_summaries.py","experiments/travel_corrections.py","experiments/booking_validation.py")]]
     settings = dict(protocol="scoped-travel/full270-v1", ids=list(cases), models=list(PROFILES),
                     fingerprints={p.name:digest(p) for p in runtime_files}, gpu_layers=args.gpu_layers,
                     llama_server_sha256=digest(Path(server)),

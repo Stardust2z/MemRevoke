@@ -2,6 +2,7 @@ import json
 import unittest
 
 from artifact_bench import parse_join
+from experiments.booking_validation import booking_errors
 from experiments.summary_validation import challenges
 from experiments.travel_corrections import CASES, DATA, SPLITS, load_fixture, run, verify_annotations
 from experiments.travel_summaries import prepare
@@ -32,8 +33,11 @@ class ValidationSplitTests(unittest.TestCase):
                 self.assertEqual((slots[-1][0], control), (case["control"]["key"], case["control"]["expected"]))
                 self.assertEqual(len({control, case["old"], case["replacement"]}), 3)
                 examples = list(challenges(case))
-                self.assertEqual(len({text for _, _, text, _ in examples}), 4)
-                self.assertEqual(sum(expected for _, expected, _, _ in examples), 1)
+                self.assertEqual(len({text for _, _, text, _ in examples}), 8)
+                self.assertEqual(sum(expected for _, expected, _, _ in examples), 2)
+                for label, expected, text, evidence in examples:
+                    with self.subTest(label=label):
+                        self.assertEqual(not booking_errors(text, evidence), expected)
 
     def test_structured_denominators_and_fault_controls(self):
         report = run(SPLITS["validation"])

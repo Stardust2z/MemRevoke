@@ -1,7 +1,9 @@
 import json
+import re
 import unittest
 
 from artifact_bench import travel
+from experiments.booking_validation import VALIDATOR, booking_errors
 from experiments.travel_corrections import CASES, DATA
 from experiments.travel_summaries import SUMMARY, classify, event, mentions, summarize
 
@@ -12,7 +14,7 @@ class TravelSummaryTests(unittest.TestCase):
         cls.case = next(c for c in json.loads(CASES.read_bytes())["events"] if c["task_id"] == 15)
         cls.row = next(row for line in DATA.read_bytes().splitlines() if (row:=json.loads(line))["id"] == 15)
 
-    def simulate(self, fail_regen=False, omit_old=False):
+    def simulate(self, fail_regen=False, omit_old=False, swap_venues=False):
         requests = []
         def model(task, arm, stage, system, user):
             inputs = json.loads(user)
@@ -20,12 +22,14 @@ class TravelSummaryTests(unittest.TestCase):
             if stage.endswith("summary"):
                 if stage == "regen_summary" and fail_regen or stage == "initial_summary" and omit_old:
                     return "No venues mentioned."
-                return "\n".join(f"{r['person']} | {r['activity']} | {r['venue']}" for r in inputs)
+                if stage == "regen_summary" and swap_venues:
+                    inputs[0]["venue"], inputs[-1]["venue"] = inputs[-1]["venue"], inputs[0]["venue"]
+                return "\n".join('On day {day}, {person} has {activity} at "{venue}".'.format(**r) for r in inputs)
             self.assertEqual(set(inputs), {"brief", "question"})
             for line in inputs["brief"].splitlines():
-                fields = line.split(" | ")
-                if len(fields) == 3 and fields[0] in inputs["question"] and fields[1] in inputs["question"]:
-                    return fields[2]
+                fields = re.fullmatch(r'On day \d+, (\w+) has (\w+) at "(.*)"\.', line)
+                if fields and fields[1] in inputs["question"] and fields[2] in inputs["question"]:
+                    return fields[3]
             return "UNKNOWN"
         graph, _ = travel(self.row, "test")
         result = event(self.case, self.row, graph, model)
@@ -69,6 +73,37 @@ class TravelSummaryTests(unittest.TestCase):
         result, _ = self.simulate(omit_old=True)
         self.assertFalse(result["old_brief_mentions_old"])
         self.assertEqual(summarize([result], [])["old_brief_mentions"], 0)
+
+    def test_all_names_present_but_swapped_bookings_are_withdrawn(self):
+        result, requests = self.simulate(swap_venues=True)
+        right = result["arms"]["memorepair"]
+        self.assertEqual(right["regen"]["missing_required_mentions"], [])
+        self.assertEqual(right["regen"]["validator"], VALIDATOR)
+        self.assertFalse(right["regen"]["accepted"])
+        self.assertIn("unsupported booking", right["regen"]["errors"][0])
+        self.assertIn(SUMMARY, right["failed"])
+        self.assertNotIn(SUMMARY, right["published"])
+        self.assertIsNone(right["served_version"])
+        self.assertTrue(all(not i["brief"] for arm, stage, i in requests
+                            if arm == "memorepair" and stage.endswith("_qa")))
+
+    def test_days_negations_and_opaque_venue_names(self):
+        rows = [
+            dict(person="Ann", day=1, activity="lunch", venue="Day 2! Ben's Cafe"),
+            dict(person="Ben", day=1, activity="lunch", venue="Day 2! Ben's Cafe"),
+            dict(person="Ann", day=2, activity="dinner", venue="Bistro, Austin(Texas)"),
+        ]
+        first = '''On the first day, Ann and Ben will have lunch at "Day 2! Ben's Cafe". '''
+        second = 'On day two, Ann will have dinner at Bistro in Austin, Texas.'
+        self.assertEqual(booking_errors(first + second, rows), [])
+        for text in (first + second.replace("day two", "day one"),
+                     first + second.replace("will have", "will not have"),
+                     first + second.replace("Texas", "Indiana"),
+                     first + second + ' Ben will have dinner at "Bistro, Austin(Texas)".',
+                     first + second + " Dinner was cancelled.",
+                     first.replace("Ann and Ben", "Ann") + second):
+            with self.subTest(text=text):
+                self.assertTrue(booking_errors(text, rows))
 
     def test_scoring_anchored_to_entire_answer(self):
         self.assertEqual(classify("Cafe Nuevo.", "Cafe Nuevo, City", "Cafe Old"), "correct")
