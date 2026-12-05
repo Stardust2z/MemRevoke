@@ -1,4 +1,4 @@
-"""Run both pinned models sequentially. Resume completed cases from isolated attempts."""
+"""Run selected pinned models sequentially. Resume completed cases from isolated attempts."""
 import argparse
 from collections import Counter, defaultdict
 from importlib.metadata import version
@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 
-from experiments.chat_models import BGE_SHA, MODELS_DIR, PROFILES, default_server, digest
+from experiments.chat_models import BGE_SHA, DEFAULT_PROFILES, MODELS_DIR, PROFILES, default_server, digest
 from experiments.full_travel_cases import FULL
 from experiments.travel_corrections import DATA, ROOT, load_fixture
 from experiments.travel_summaries import SUMMARY, classify, mentions
@@ -123,7 +123,7 @@ def run(args, cases):
         "artifact_bench.py","artifact_graph.py","memorepair.py","selection.py","operators.py",
         "experiments/chat_models.py","experiments/chat_models.json","experiments/mem0_pilot.py",
         "experiments/travel_summaries.py","experiments/travel_corrections.py","experiments/booking_validation.py")]]
-    settings = dict(protocol="scoped-travel/full270-v1", ids=list(cases), models=list(PROFILES),
+    settings = dict(protocol="scoped-travel/full270-v1", ids=list(cases), models=list(args.profiles),
                     fingerprints={p.name:digest(p) for p in runtime_files}, gpu_layers=args.gpu_layers,
                     llama_server_sha256=digest(Path(server)),
                     embed_sha256=BGE_SHA, top_k=3, reader_control=True,
@@ -134,7 +134,7 @@ def run(args, cases):
             raise SystemExit("Existing experiment configuration differs. Choose a new --out directory.")
         write_json(manifest, settings)
         reports = {}
-        for profile in PROFILES:
+        for profile in args.profiles:
             directory = out/profile
             directory.mkdir(exist_ok=True)
             report = collect(directory, cases)
@@ -162,11 +162,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", action="store_true", help="Check source and show denominators without loading models")
     parser.add_argument("--tasks", type=int, nargs="+", help="Optional smoke IDs; use a separate --out")
-    parser.add_argument("--out", type=Path, default=ROOT/"runs/full270")
+    parser.add_argument("--out", type=Path, default=ROOT/"runs/full270-three-models")
+    parser.add_argument("--profiles", nargs="+", choices=PROFILES, default=list(DEFAULT_PROFILES),
+                        help="Models to run in order (default: %(default)s)")
     parser.add_argument("--models-dir", type=Path, default=MODELS_DIR)
     parser.add_argument("--server", type=Path, default=default_server())
     parser.add_argument("--gpu-layers", type=int, default=99)
     args = parser.parse_args()
+    if len(set(args.profiles)) != len(args.profiles):
+        parser.error("Duplicate model profiles")
     fixture = load_fixture(FULL, DATA.read_bytes())
     cases = {c["task_id"]:c for c in fixture["events"]}
     if len(fixture["events"]) != 270 or set(cases) != set(range(1,271)):
@@ -178,6 +182,7 @@ def main():
     if args.gpu_layers < 0:
         parser.error("--gpu-layers must be nonnegative")
     n_probes = sum(2+len(c["descendants"]) for c in cases.values())
+    print(f"Profiles: {', '.join(args.profiles)}; {n_probes * 5 * len(args.profiles)} answers total", flush=True)
     print(f"{len(cases)} source tasks per model, {n_probes * 5} answers per model; "
           f"follower depths {dict(Counter(len(c['descendants']) for c in cases.values()))}", flush=True)
     if not args.plan:

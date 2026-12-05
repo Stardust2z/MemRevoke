@@ -4,11 +4,38 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from experiments.full_travel import collect, rates
+from experiments.full_travel import collect, rates, main
 from experiments.full_travel_cases import FULL, build
 
 
 class FullTravelTests(unittest.TestCase):
+    def test_cli_dispatches_default_three_or_requested_subset(self):
+        import contextlib
+        import io
+        for argv, expected in (([], ["qwen7b-fp16", "qwen14b", "mistral24b"]),
+                               (["--profiles", "qwen14b"], ["qwen14b"]),
+                               (["--profiles", "qwen32b"], ["qwen32b"])):
+            with self.subTest(argv=argv), patch("sys.argv", ["full_travel", *argv]), \
+                 patch("experiments.full_travel.run") as worker, contextlib.redirect_stdout(io.StringIO()):
+                main()
+                args, cases = worker.call_args.args
+                self.assertEqual(args.profiles, expected)
+                self.assertEqual(len(cases), 270)
+
+    def test_cli_plan_and_duplicate_profiles(self):
+        import contextlib
+        import io
+        output = io.StringIO()
+        with patch("sys.argv", ["full_travel", "--plan"]), \
+             patch("experiments.full_travel.run") as worker, contextlib.redirect_stdout(output):
+            main()
+            worker.assert_not_called()
+        self.assertIn("9000 answers total", output.getvalue())
+        with patch("sys.argv", ["full_travel", "--profiles", "qwen14b", "qwen14b"]), \
+             contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+            main()
+        self.assertEqual(error.exception.code, 2)
+
     def test_frozen_dataset_rebuilds_from_source(self):
         fixture = build()
         self.assertEqual(fixture, json.loads(FULL.read_bytes()))

@@ -4,9 +4,9 @@
 
 ## 运行
 
-55 道带同行依赖的旅行纠正题，比较全量修复和选择性修复，见[修复策略对照与服务器命令](experiments/paired_repair.md)。包含已完成的本地 7B 结果，以及两个服务器模型的运行顺序。
+55 道带同行依赖的旅行纠正题，比较全量修复和选择性修复，见[修复策略对照与服务器命令](experiments/paired_repair.md)。包含已完成的本地 7B Q4 结果，以及服务器 Qwen7B FP16、Qwen14B Q4、Mistral24B Q4 的运行顺序。
 
-覆盖全部 270 道旅行源题的双模型实验见[服务器全量运行说明](experiments/full_travel.md)。该入口按模型顺序运行、逐题保存并支持断点续跑。
+覆盖全部 270 道旅行源题的三模型实验见[服务器全量运行说明](experiments/full_travel.md)。该入口按模型顺序运行、逐题保存并支持断点续跑。
 
 服务器验证入口与 Git 传输清单见[扩大验证集和服务器命令](experiments/server_validation.md)。开发集有 10 个任务，新增验证集有 45 个独立任务。
 

@@ -8,6 +8,7 @@ import shutil
 from experiments.travel_corrections import ROOT
 
 PROFILES = json.loads(Path(__file__).with_suffix(".json").read_text(encoding="utf-8"))
+DEFAULT_PROFILES = ("qwen7b-fp16", "qwen14b", "mistral24b")
 MODELS_DIR = ROOT.parent / "models"
 BGE = "bge-small-en-v1.5-q8_0"
 BGE_SHA = "ec38e8da142596baa913124ae50550de284b6916bf59577ef2f0cb9660c2f514"
@@ -38,7 +39,9 @@ def resolve_profile(name, models_dir, gpu_layers=99):
     weights = []
     for f in profile["files"]:
         path = directory / f["name"]
-        if not path.is_file() or path.stat().st_size != f["size"] or digest(path) != f["sha256"]:
+        # Byte size is an optional fast check; every file must match its pinned SHA-256.
+        if (not path.is_file() or ("size" in f and path.stat().st_size != f["size"])
+                or digest(path) != f["sha256"]):
             raise ValueError(f"Missing or invalid pinned model file: {path}")
         if path.suffix == ".jinja":
             extra.extend(["--chat-template-file", str(path)])
@@ -92,7 +95,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("action", choices=("download",))
     cli.add_argument("--models-dir", type=Path, default=MODELS_DIR)
-    cli.add_argument("--profiles", nargs="+", choices=PROFILES, default=list(PROFILES))
+    cli.add_argument("--profiles", nargs="+", choices=PROFILES, default=list(DEFAULT_PROFILES))
     args = cli.parse_args()
     download(args.profiles, args.models_dir)
 
