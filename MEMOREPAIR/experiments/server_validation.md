@@ -67,7 +67,31 @@ common=(--server "$LLAMA_SERVER" --chat-url http://127.0.0.1:8000 --model YOUR_S
 
 摘要发布时，程序从修复后的父记录读取每条预订的人物、日期、活动和完整地点，逐条核对候选文本。缺失预订、无依据的预订以及无法解析的英文表述都会使候选摘要保持隔离。`summary_validation` 记录校验器版本、判定及原因。发布率会受到英文表述覆盖范围的影响。旧版本是否仍可见以及读者是否回答旧地点，分别由修复快照和实际问答测量。
 
-`booking-bindings/2` 支持句首或句尾的同日指代、餐次插入语、完整地点的城市介词改写，以及完整地点中部分文字加引号的写法。`final day` 和 `last day` 根据源题完整行程的结束日期解析，调用方通过 `itinerary_days` 提供这一上下文。已支持的表达仍逐条检查四个预订字段。该规则校验器的范围是预订关系，新的自由英文表述仍可能需要补充解析支持。
+`booking-bindings/3` 保留同日指代、餐次插入语、完整地点的城市介词改写，以及完整地点中部分文字加引号的写法，并支持 `start her/his day with breakfast` 等表达。`final day` 和 `last day` 根据源题完整行程的结束日期解析，调用方通过 `itinerary_days` 提供这一上下文。已支持的表达仍逐条检查四个预订字段。
+
+版本 3 还支持 `Several participants have scheduled activities at specific venues.` 这类有限句式的概括句。程序核对证据中的人数与地点数量：`several` 至少 3 人，`multiple` 或 `the` 至少 2 人，复数地点至少 2 个。未建立日期的开场概括句使用全部输入预订，已有日期时只检查当日预订。概括句不计为任何具体预订，正文仍须覆盖全部输入事实；附加地点、取消声明或其他未支持的内容不会被直接忽略。该规则校验器的范围是预订关系，新的自由英文表述仍可能误拒。
+
+## 版本 3 的两模型小规模重跑
+
+目前服务器的仓库嵌套在 `/root/MemRevoke/MemRevoke`，模型与运行库在外层。已有模型和运行库可直接复用，只运行 Qwen7B FP16 与 Qwen14B Q4，不下载或运行 Mistral。在原来的 `cvpr_env` 环境执行：
+
+```bash
+cd /root/MemRevoke/MemRevoke
+git -c http.version=HTTP/1.1 pull --ff-only origin main
+cd MEMOREPAIR
+python -c "from experiments.booking_validation import VALIDATOR; print(VALIDATOR)"
+
+RUNTIME_DIR=/root/MemRevoke/runtime/llama-b11778-cuda12
+export LD_LIBRARY_PATH="$RUNTIME_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+python -u -m experiments.full_travel \
+  --profiles qwen7b-fp16 qwen14b \
+  --models-dir /root/MemRevoke/models \
+  --server "$RUNTIME_DIR/llama-server" \
+  --tasks 2 1 15 \
+  --out runs/qwen-two-models-smoke-bindings3
+```
+
+确认打印 `booking-bindings/3` 后开始实验。新目录将旧版本结果保留供比较，代码指纹不同的运行不可在同一目录续跑。这轮只修改摘要校验器，保留问答提示词、评分、检索和模型参数；检查 `comparison.json` 的发布率、版本泄漏、问答准确率及正确证据对照，并查看逐题的 `summary_validation`。版本 3 在本地通过 68 项单元及集成测试，冻结的 360 份构造摘要中 90 份正确样例通过、270 份带错样例拒绝。这些检查不代表真实模型摘要已全部通过；实际发布率和读者回答必须以服务器重跑为准。
 
 ## 双 V100 上的三个模型
 

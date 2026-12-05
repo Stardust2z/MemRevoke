@@ -14,7 +14,7 @@ class TravelSummaryTests(unittest.TestCase):
         cls.case = next(c for c in json.loads(CASES.read_bytes())["events"] if c["task_id"] == 15)
         cls.row = next(row for line in DATA.read_bytes().splitlines() if (row:=json.loads(line))["id"] == 15)
 
-    def simulate(self, fail_regen=False, omit_old=False, swap_venues=False):
+    def simulate(self, fail_regen=False, omit_old=False, swap_venues=False, paraphrase=False):
         requests = []
         def model(task, arm, stage, system, user):
             inputs = json.loads(user)
@@ -24,7 +24,12 @@ class TravelSummaryTests(unittest.TestCase):
                     return "No venues mentioned."
                 if stage == "regen_summary" and swap_venues:
                     inputs[0]["venue"], inputs[-1]["venue"] = inputs[-1]["venue"], inputs[0]["venue"]
-                return "\n".join('On day {day}, {person} has {activity} at "{venue}".'.format(**r) for r in inputs)
+                text = "\n".join('On day {day}, {person} has {activity} at "{venue}".'.format(**r) for r in inputs)
+                if stage == "regen_summary" and paraphrase:
+                    text = text.replace(f"{inputs[0]['person']} has breakfast",
+                                        f"{inputs[0]['person']} will start his day with breakfast")
+                    text = "Several participants have scheduled activities at specific venues.\n" + text
+                return text
             self.assertEqual(set(inputs), {"brief", "question"})
             for line in inputs["brief"].splitlines():
                 fields = re.fullmatch(r'On day \d+, (\w+) has (\w+) at "(.*)"\.', line)
@@ -104,6 +109,22 @@ class TravelSummaryTests(unittest.TestCase):
                      first.replace("Ann and Ben", "Ann") + second):
             with self.subTest(text=text):
                 self.assertTrue(booking_errors(text, rows))
+
+    def test_overview_and_start_day_are_validated_before_publication(self):
+        for swapped in (False, True):
+            with self.subTest(swapped=swapped):
+                result, _ = self.simulate(paraphrase=True, swap_venues=swapped)
+                repaired = result["arms"]["memorepair"]
+                self.assertFalse(repaired["leaked"])
+                self.assertEqual(repaired["regen"]["validator"], VALIDATOR)
+                self.assertEqual(repaired["regen"]["accepted"], not swapped)
+                self.assertEqual(SUMMARY in repaired["published"], not swapped)
+                if swapped:
+                    self.assertIsNone(repaired["served_version"])
+                    self.assertIn(SUMMARY, repaired["failed"])
+                else:
+                    self.assertEqual(repaired["served_version"]["revision"], 2)
+                    self.assertEqual(repaired["probes"]["target"]["status"], "correct")
 
     def test_scoring_anchored_to_entire_answer(self):
         self.assertEqual(classify("Cafe Nuevo.", "Cafe Nuevo, City", "Cafe Old"), "correct")

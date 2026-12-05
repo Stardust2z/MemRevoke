@@ -2,7 +2,7 @@
 import re
 import unicodedata
 
-VALIDATOR = "booking-bindings/2"
+VALIDATOR = "booking-bindings/3"
 ORDINALS = "first second third fourth fifth sixth seventh eighth ninth tenth".split()
 CARDINALS = "one two three four five six seven eight nine ten".split()
 DAY = re.compile(r"\b(?:on\s+)?(?:the\s+)?(?:day\s+(\d+|" + "|".join(CARDINALS)
@@ -18,7 +18,7 @@ LEAD = (rf"(?:(?:{SAME_DAY}|additionally|meanwhile|"
         r"afterwards?|(?:after|following) (?:breakfast|lunch|dinner|the meal|their stay))"
         r"\s*,?\s+)?")
 MODAL = r"(?:(?:will|is scheduled to|are scheduled to)\s+)?(?:(?:both|also|then)\s+)*"
-MEAL = (r"(?:(?:start (?:their|the) (?:morning|day|itinerary) with|"
+MEAL = (r"(?:(?:starts? (?:their|his|her|the) (?:morning|day|itinerary) with|"
         r"have|has|enjoy|enjoys|eat|eats|is having|are having)\s+)?"
         r"(?:(?:an earlier meal|a meal),\s+)?"
         rf"(?P<meal>{MEAL_NAME}),?"
@@ -31,6 +31,10 @@ BOOKING = re.compile(rf"{MODAL}(?:{MEAL}|(?P<stay>{STAY})|(?:eat|dine|have an ea
                      rf"\s+{MARK}(?P<index>\d+){MARK}{TAIL}"
                      rf"(?:,?\s+before (?:the |their )?(?P<before>{MEAL_NAME})(?: booking)?)?")
 PEOPLE_SEPARATOR = r"(?:,\s*(?:and\s+)?|\s+and\s+)"
+# Only this bounded overview grammar is supported; unknown prose is not skipped.
+OVERVIEW = re.compile(r"(?P<amount>several|multiple|the) (?:participants|travellers|travelers) "
+                      r"have (?:scheduled activities|scheduled bookings|activities scheduled|bookings scheduled) "
+                      r"at (?:specific )?(?:venues|locations)")
 
 
 def folded(text):
@@ -111,6 +115,16 @@ def booking_errors(text, rows, *, itinerary_days=()):
             clause = " ".join((clause[:match.start()] + " " + clause[match.end():]).strip(" ,").split())
         if re.search(rf"\b{SAME_DAY}\b", clause) and day != previous_day and previous_day is not None:
             return ["conflicting same-day reference"]
+        overview = OVERVIEW.fullmatch(clause)
+        if overview:
+            # An undated opening describes the whole input. Once a day is
+            # established, an overview must be supported on that day.
+            scope = [r for r in expected if day is None or r[1] == day]
+            minimum_people = 3 if overview["amount"] == "several" else 2
+            if len({r[0] for r in scope}) < minimum_people or len({r[3] for r in scope}) < 2:
+                return ["unsupported itinerary overview: participant or venue count"]
+            # Overview prose never contributes a concrete booking to observed.
+            continue
         if day is None:
             return ["booking statement has no established day"]
         actors = subject.match(clause)
