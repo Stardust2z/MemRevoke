@@ -67,11 +67,13 @@ common=(--server "$LLAMA_SERVER" --chat-url http://127.0.0.1:8000 --model YOUR_S
 
 摘要发布时，程序从修复后的父记录读取每条预订的人物、日期、活动和完整地点，逐条核对候选文本。缺失预订、无依据的预订以及无法解析的英文表述都会使候选摘要保持隔离。`summary_validation` 记录校验器版本、判定及原因。发布率会受到英文表述覆盖范围的影响。旧版本是否仍可见以及读者是否回答旧地点，分别由修复快照和实际问答测量。
 
-`booking-bindings/3` 保留同日指代、餐次插入语、完整地点的城市介词改写，以及完整地点中部分文字加引号的写法，并支持 `start her/his day with breakfast` 等表达。`final day` 和 `last day` 根据源题完整行程的结束日期解析，调用方通过 `itinerary_days` 提供这一上下文。已支持的表达仍逐条检查四个预订字段。
+`booking-bindings/4` 保留同日指代、餐次插入语、完整地点的城市介词改写，以及完整地点中部分文字加引号的写法，并支持 `start her/his day with breakfast` 等表达。`final day` 和 `last day` 根据源题完整行程的结束日期解析，调用方通过 `itinerary_days` 提供这一上下文。已支持的表达仍逐条检查四个预订字段。
 
 版本 3 还支持 `Several participants have scheduled activities at specific venues.` 这类有限句式的概括句。程序核对证据中的人数与地点数量：`several` 至少 3 人，`multiple` 或 `the` 至少 2 人，复数地点至少 2 个。未建立日期的开场概括句使用全部输入预订，已有日期时只检查当日预订。概括句不计为任何具体预订，正文仍须覆盖全部输入事实；附加地点、取消声明或其他未支持的内容不会被直接忽略。该规则校验器的范围是预订关系，新的自由英文表述仍可能误拒。
 
-## 版本 3 的两模型小规模重跑
+版本 4 增加 `a dinner`、`are all booked for breakfast`、`has a lunch reservation`、`has a dinner booking` 和 `will be staying at the ... for his accommodation needs` 的解析。住宿用途后缀只允许用于住宿预订。`he/she` 只在输入涉及一个人物、紧邻的上一条已验证预订明确了人物且日期相同时解析；多人物行程、无前文、跨日或概括句之后的代词仍拒绝，不按姓名猜性别，也不按哪个地点能匹配来猜人物。新句式仍检查完整地点、否定、遗漏和额外预订。
+
+## 版本 4 的两模型小规模重跑
 
 目前服务器的仓库嵌套在 `/root/MemRevoke/MemRevoke`，模型与运行库在外层。已有模型和运行库可直接复用，只运行 Qwen7B FP16 与 Qwen14B Q4，不下载或运行 Mistral。在原来的 `cvpr_env` 环境执行：
 
@@ -88,10 +90,14 @@ python -u -m experiments.full_travel \
   --models-dir /root/MemRevoke/models \
   --server "$RUNTIME_DIR/llama-server" \
   --tasks 2 1 15 \
-  --out runs/qwen-two-models-smoke-bindings3
+  --out runs/qwen-two-models-smoke-bindings4
 ```
 
-确认打印 `booking-bindings/3` 后开始实验。新目录将旧版本结果保留供比较，代码指纹不同的运行不可在同一目录续跑。这轮只修改摘要校验器，保留问答提示词、评分、检索和模型参数；检查 `comparison.json` 的发布率、版本泄漏、问答准确率及正确证据对照，并查看逐题的 `summary_validation`。版本 3 在本地通过 68 项单元及集成测试，冻结的 360 份构造摘要中 90 份正确样例通过、270 份带错样例拒绝。这些检查不代表真实模型摘要已全部通过；实际发布率和读者回答必须以服务器重跑为准。
+确认打印 `booking-bindings/4` 后开始实验。新目录将旧版本结果保留供比较，代码指纹不同的运行不可在同一目录续跑。这轮只修改摘要校验器，保留问答提示词、评分、检索和模型参数；检查 `comparison.json` 的发布率、版本泄漏、问答准确率及正确证据对照，并查看逐题的 `summary_validation`。
+
+版本 4 在本地通过 73 项单元及集成测试。服务器版本 3 误拒的三份完整摘要保存于[回归样例](../tests/fixtures/booking_bindings3_rejections.json)，现在都能通过，并验证了发布或拒绝后旧版本不可见。冻结的 360 份构造摘要仍为 90 份正确样例通过、270 份带错样例拒绝。这些是有限样例上的检查，不能保证任意自然语言摘要均判对。
+
+服务器版本 3 的历史结果：7B FP16 产物发布 5/6、纠正后 MemoRepair 回答正确 9/9；14B Q4 产物发布 4/6、回答正确 8/9。两者旧版本泄漏均为 0/9，正确证据对照分别为 9/9、7/9。14B 的任务 15 根问题在正确检索和正确证据对照中均回答 UNKNOWN，这项错误不因校验器更新而改分。版本 4 在保存文本上通过不等于新的真实发布率；摘要上线会改变检索内容，因此应重跑而非将新发布率拼接到旧问答结果。三道题已经用于开发校验规则，属于开发回归，不作为独立泛化验证。
 
 ## 双 V100 上的三个模型
 

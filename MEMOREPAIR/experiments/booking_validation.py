@@ -2,7 +2,7 @@
 import re
 import unicodedata
 
-VALIDATOR = "booking-bindings/3"
+VALIDATOR = "booking-bindings/4"
 ORDINALS = "first second third fourth fifth sixth seventh eighth ninth tenth".split()
 CARDINALS = "one two three four five six seven eight nine ten".split()
 DAY = re.compile(r"\b(?:on\s+)?(?:the\s+)?(?:day\s+(\d+|" + "|".join(CARDINALS)
@@ -19,16 +19,18 @@ LEAD = (rf"(?:(?:{SAME_DAY}|additionally|meanwhile|"
         r"\s*,?\s+)?")
 MODAL = r"(?:(?:will|is scheduled to|are scheduled to)\s+)?(?:(?:both|also|then)\s+)*"
 MEAL = (r"(?:(?:starts? (?:their|his|her|the) (?:morning|day|itinerary) with|"
-        r"have|has|enjoy|enjoys|eat|eats|is having|are having)\s+)?"
+        r"have|has|enjoy|enjoys|eat|eats|is having|are having|"
+        r"(?:is|are|be) (?:all )?booked for)\s+)?"
         r"(?:(?:an earlier meal|a meal),\s+)?"
-        rf"(?P<meal>{MEAL_NAME}),?"
+        rf"(?:a\s+)?(?P<meal>{MEAL_NAME})(?:\s+(?:booking|reservation))?,?"
         rf"(?:\s+(?:together|earlier(?: in the day)?|{SAME_DAY}|(?:that|the same) morning))?\s+at")
-STAY = (r"(?:stay|stays|is staying|are staying|be accommodated|"
+STAY = (r"(?:stay|stays|is staying|are staying|be staying|be accommodated|"
         r"have (?:their|his|her) accommodation|has accommodation|have accommodation)"
-        r"\s+at(?:\s+the accommodation)?")
+        r"\s+at(?:\s+the(?: accommodation)?)?")
 TAIL = rf"(?:\s+(?:together|later in the day|for their respective bookings|{SAME_DAY}))?"
 BOOKING = re.compile(rf"{MODAL}(?:{MEAL}|(?P<stay>{STAY})|(?:eat|dine|have an early start) at)"
                      rf"\s+{MARK}(?P<index>\d+){MARK}{TAIL}"
+                     r"(?:\s+for (?P<stay_owner>his|her|their) accommodation needs)?"
                      rf"(?:,?\s+before (?:the |their )?(?P<before>{MEAL_NAME})(?: booking)?)?")
 PEOPLE_SEPARATOR = r"(?:,\s*(?:and\s+)?|\s+and\s+)"
 # Only this bounded overview grammar is supported; unknown prose is not skipped.
@@ -88,11 +90,14 @@ def booking_errors(text, rows, *, itinerary_days=()):
     masked = mask_venues(folded(text), venues)
     # Split "A eats at X and B eats at Y", but retain the subjects in "A and B eat at X".
     masked = re.sub(rf"({MARK}\d+{MARK}{TAIL}),?\s+(?:and|while|whereas)\s+", r"\1; ", masked)
-    people = "|".join(re.escape(p) for p in sorted({r[0] for r in expected}, key=lambda p: (-len(p), p)))
+    known_people = {r[0] for r in expected}
+    people = "|".join(re.escape(p) for p in sorted(known_people, key=lambda p: (-len(p), p)))
     subject = re.compile(rf"{LEAD}(?:for (?P<topic>{MEAL_NAME}),\s+)?"
-                         rf"(?P<people>(?:{people})(?:{PEOPLE_SEPARATOR}(?:{people}))*)\s+")
+                         rf"(?:(?P<people>(?:{people})(?:{PEOPLE_SEPARATOR}(?:{people}))*)|"
+                         r"(?P<pronoun>he|she))\s+")
     observed = set()
     day = None
+    previous_actors = None
     for clause in re.split(r"[.;!\n]+", masked):
         clause = " ".join(clause.split())
         if not clause:
@@ -124,6 +129,7 @@ def booking_errors(text, rows, *, itinerary_days=()):
             if len({r[0] for r in scope}) < minimum_people or len({r[3] for r in scope}) < 2:
                 return ["unsupported itinerary overview: participant or venue count"]
             # Overview prose never contributes a concrete booking to observed.
+            previous_actors = None
             continue
         if day is None:
             return ["booking statement has no established day"]
@@ -132,12 +138,23 @@ def booking_errors(text, rows, *, itinerary_days=()):
         if not predicate:
             original = re.sub(rf"{MARK}(\d+){MARK}", lambda m: venues[int(m[1])], clause)
             return ["unrecognized or unverified booking statement: " + original]
+        if actors["people"]:
+            actor_names = re.split(PEOPLE_SEPARATOR, actors["people"])
+        else:
+            # Restrict pronouns to a single-traveller input and an adjacent,
+            # same-day booking. Never infer identity from gender or venue.
+            if len(known_people) != 1 or not previous_actors or len(previous_actors) != 1 or day != previous_day:
+                return ["ambiguous or unestablished traveller pronoun"]
+            actor_names = previous_actors
+        if predicate["stay_owner"] and (not predicate["stay"] or (
+                predicate["stay_owner"] != "their" and len(actor_names) != 1)):
+            return ["unsupported accommodation purpose"]
         topic = actors["topic"]
         activity = predicate["meal"] or ("accommodation" if predicate["stay"] else topic)
         if activity is None or (topic and activity != topic):
             return ["missing or conflicting meal in booking statement"]
         place = venues[int(predicate["index"])]
-        for actor in re.split(PEOPLE_SEPARATOR, actors["people"]):
+        for actor in actor_names:
             later = predicate["before"]
             if later and (activity not in MEALTIMES or MEALTIMES.index(activity) >= MEALTIMES.index(later)
                           or not any(row[:3] == (actor, day, later) for row in expected)):
@@ -146,4 +163,5 @@ def booking_errors(text, rows, *, itinerary_days=()):
             if fact not in expected:
                 return [f"unsupported booking: {fact!r}"]
             observed.add(fact)
+        previous_actors = actor_names
     return [f"missing booking: {fact!r}" for fact in sorted(expected - observed)]
